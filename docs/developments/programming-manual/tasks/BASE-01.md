@@ -51,3 +51,7 @@ dotnet build src/DesignLanguages/AntDesign/AtomUI.Desktop.Controls.Themes.AntDes
 ### 2026-12-09 · 第 3 章接入取材
 
 开写时，框架本地 `release/6.0` 为 `99a964eb3e7c67fb25ccc0c2b296a8571cc25274`。从该提交核对 AtomUI `6.3.3`、Avalonia `12.2.1` 与 Gallery 运行时 `10.0.14`。接入示例使用 `v6.3.3@26058128edbaf83deb0116e916d0978ed78512ee` 的正式 NuGet 包，实际验证环境与结果见 [CH-03](CH-03.md)。
+
+### 2026-12-09 · 第 37 章取材
+
+开写时，框架本地 `release/6.0` 为 `6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed`，项目属性为 AtomUI `6.3.4`、Avalonia `12.2.1`。第 37 章按第 2 章的已发布依赖接续，实际使用 `v6.3.3@26058128edbaf83deb0116e916d0978ed78512ee` 的 NuGet 包并对照公开 6.3.3 AgentDocs。证据见 [CH-37](CH-37.md)。

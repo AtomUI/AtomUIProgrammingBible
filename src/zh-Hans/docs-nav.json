@@ -31,6 +31,20 @@
             ]
         },
         {
+            "text": "AI 支持",
+            "path": "ai-support",
+            "items": [
+                {
+                    "text": "概述",
+                    "isIndex": true
+                },
+                {
+                    "text": "AI 辅助开发",
+                    "path": "ai-assisted-development.md"
+                }
+            ]
+        },
+        {
             "text": "控件参考",
             "items": [
                 {

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="500" viewBox="0 0 840 500"
+     role="img" aria-labelledby="flow-title flow-description">
+  <title id="flow-title">用项目版本验证助手的改动</title>
+  <desc id="flow-description">依次核对 AtomUI 与 Avalonia 版本、查阅进度条属性、编译示例，并验证进度从 0 / 3 到 3 / 3 后可重置。</desc>
+
+  <rect width="840" height="500" fill="#f7f9fd" />
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <text x="36" y="53" font-size="30" font-weight="600" fill="#182e4e">用项目版本验证助手的改动</text>
+
+    <g fill="#ffffff" stroke="#d0deed" stroke-width="2">
+      <rect x="38" y="77" width="764" height="68" rx="14" />
+      <rect x="38" y="172" width="764" height="68" rx="14" />
+      <rect x="38" y="267" width="764" height="68" rx="14" />
+      <rect x="38" y="362" width="764" height="68" rx="14" />
+    </g>
+    <g fill="#175297">
+      <rect x="38" y="77" width="9" height="68" rx="4.5" />
+      <rect x="38" y="172" width="9" height="68" rx="4.5" />
+      <rect x="38" y="267" width="9" height="68" rx="4.5" />
+    </g>
+    <rect x="38" y="362" width="9" height="68" rx="4.5" fill="#0b6674" />
+
+    <g stroke="#6580a0" stroke-width="3">
+      <path d="M420 146v20 M420 241v20 M420 336v20" />
+    </g>
+    <path d="M414 162h12l-6 9z M414 257h12l-6 9z M414 352h12l-6 9z" fill="#6580a0" />
+
+    <g font-size="25" font-weight="600" fill="#175297">
+      <text x="67" y="120">核对依赖</text>
+      <text x="67" y="215">对照资料</text>
+      <text x="67" y="310">编译示例</text>
+      <text x="67" y="405" fill="#0b6674">回验界面</text>
+    </g>
+    <g fill="#273f5c" font-size="23">
+      <text x="268" y="120">AtomUI 6.3.3 · Avalonia 12.2.1</text>
+      <text x="268" y="405">核对 0 / 3 → 3 / 3，再重置到 0 / 3</text>
+      <g font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="21">
+        <text x="268" y="215">ProgressBar.IsProgressInfoVisible</text>
+        <text x="268" y="310">dotnet build</text>
+      </g>
+    </g>
+  </g>
+</svg>
