@@ -66,6 +66,10 @@
                 {
                     "text": "设计语言与资源包",
                     "path": "extensions-and-deployment/design-language-and-resource-packs.md"
+                },
+                {
+                    "text": "发布与裁剪",
+                    "path": "extensions-and-deployment/deployment-and-trimming.md"
                 }
             ]
         }
