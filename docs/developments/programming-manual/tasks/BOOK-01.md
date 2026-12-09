@@ -32,3 +32,9 @@
 - 依据用户要求，对照 `a4a89430` 首页的品牌横幅与特性结构。新版首页写明可用平台、桌面控件组合与设计语言，给出进入项目介绍、开始接入和查看变更日志的路径。品牌横幅取自 [BASE-01](BASE-01.md) 框架快照的 `controlgallery/AtomUIGallery/Assets/atomui-oss-release-banner.png`，转码为 `images/atomui-oss-cover.webp`。手册内的变更日志接入前，首页指向框架 `release/6.0` 的中文日志。
 - 「项目入门」分别写新建、接入、依赖核对和首次验证。`get-started/images/intro-progress-check.webp` 由 macOS arm64 上的 Avalonia Headless/Skia 临时演示实际渲染。使用正式发行 AtomUI `6.3.3`、Avalonia `12.2.1` 与 `net10.0`，通过指针输入依次验证 0%、20%、40%，在 40% 取图后重置回 0%。导读使用正式发行包举例，CH-02 的完整样稿按该章节卡的快照和宿主条件另验。
 - 两页经本地 Markdown 渲染检查，920 px 与 430 px 视口下 WebP 均能解码且页面无横向溢出，桌面预览已查看。以后验收入口页和篇首导读时，逐页核对读者任务、适用条件、可用入口以及配图传达的实际信息。DocsKit 候选读回在成稿阶段执行。
+
+### 2026-12-09 · 首页特性说明与 Gallery 插图
+
+参考用户指定的 [Gitee 旧版首页](https://gitee.com/atomui/AtomUIProgrammingBible/blob/release/5.0/src/zh_CN/index.md)，把现有首页的特性展开为跨平台、业务控件、设计语言、主题定制和按需引用，并补上入门分流与社区入口。正文按 AtomUI 6.x 和 Ant Design 6.0 写明适用范围，主题定制入口按本轮公开契约使用 `ThemeConfigProvider`。
+
+「跨平台桌面开发」小节引用 `images/atomui-gallery.svg`。原件取自当前框架仓库 `resources/images/readme/Gallery.zh-CN.svg`，核对文件内容与源 SVG 一致，按图注明确移动界面属于独立的 AtomUI.Mobile。本地预览核对桌面与窄屏下的横幅和 SVG 解码、图文位置以及链接。现有 DocsKit 同步器支持 SVG 资源，候选站点验收仍归成稿阶段。
