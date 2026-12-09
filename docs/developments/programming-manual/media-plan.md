@@ -6,7 +6,7 @@
 
 | 现有材料 | 本版处理 |
 | --- | --- |
-| 旧手册 `src/zh-Hans/` 有 385 张图片，其中 223 张 WebP、161 张 PNG 和 1 张 JPG。 | 385 张旧图全部列入移除清单。新版图片、图注和取图示例均基于目标发行版重新制作。 [全量清理任务](tasks/BASE-02.md) |
+| 旧手册 `src/zh-Hans/` 有 385 张图片，其中 223 张 WebP、161 张 PNG 和 1 张 JPG。 | 385 张旧图全部列入移除清单。正文、图片、图注与示例代码均基于目标发行版重新制作。 [全量清理任务](tasks/BASE-02.md) |
 | AtomUI.ManualExamples 的 `origin/release/6.0@6f044fb` 与本地 `e85af35` 各登记一个 `Button_Basic`。已有工程展示五种按钮外观。 | 仅用来核对 Browser 工程与发布链路。新稿用当前 API 重做外观图，另建保存交互案例。 |
 | 2026-12-09 匿名查询 `Button_Basic` 返回 HTTP 200、`Unavailable`（值 3）、诊断 `AtomIdea.Showcase:050101`、`runtime=null`。 | 优先用一条真实候选验证解析、启动与嵌入链路。登记 case key 和取得 HTTP 响应各自只代表登记或查询成功。 [公开案例查询](https://www.atomui.net/api/public/showcase/examples/release-6.0/AtomUIManualExamples/Button_Basic) |
 | AtomUI 生态手册本地首验记录已有局部 Drawer 截图、保存次数从 0 变为 1 的 Browser 交互、6.2.15 → 6.3.3 工作台样例。 | 把可复核的断言和操作序列用到新示例中，按目标版本重新取稿图。首验记录用于核对可行性，正式图文和目标站点另行签收。首验依据位于 AtomUI 仓库 `docs/developments/specs/2026-12-08-product-manual-acceptance-cases.md`。 |
@@ -147,7 +147,7 @@
 | --- | --- |
 | 样章打样 | 固定目标包与场景。先完成 8 张样章截图。第 2 章取进度一张，第 5 章取两张取消对照，第 9 章取按钮外观与计数两张，第 20 章取首批订单和编辑中两张，第 22 章取局部抽屉一张。并行用 `Button_SaveCommand` 验证 Browser → Showcase → DocsKit 链路。 |
 | 分篇制作 | 按章制作基础演示与对应教学图。首批的 DataGrid 行编辑和订单编辑分别验证。逐控件规划中的进阶动作在基础例通过后分批验收，原生桌面部分按声明宿主另验。 |
-| 全书联校 | 按文件名核对图和归属页，记下实拍环境、替代文本和引用。按 key 核对在线候选实际结论。旧图及其引用按清理表移除或替换为新版图，以新稿引用复核。 |
+| 全书联校 | 按文件名核对图和归属页，记下实拍环境、替代文本和引用。按 key 核对在线候选实际结论。旧正文与图片按清理表全量替换或移除，以新导航和新稿引用复核。 |
 | 候选交接 | 只登记实际随稿的图、通过运行验收的案例及各自身份。站点读回用同一稿件和案例快照，核对窄屏、源码、动作和离页行为。 |
 
 本规划细化 [编写与交付规范](../../manual-guidelines.md) 的教学截图与在线演示要求。站点契约沿用 AtomUI 仓库 `docs/developments/specs/2026-12-07-atomui-manual-website-implementation.md`，需求与验收归属见 [需求覆盖](requirements.md) 与 [交付与验收](deliverables.md)。
