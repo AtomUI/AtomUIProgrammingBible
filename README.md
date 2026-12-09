@@ -6,6 +6,8 @@
 ## Contribution
 Everyone is welcome to help improve the documentation. To contribute to the AtomUI documentation, you need to fork this repository and submit a pull request for your proposed markdown or image changes.
 
+See the [AtomUI 编程手册编写与交付规范](docs/manual-guidelines.md) for the book structure, article and example requirements, and release checks.
+
 ## DocsKit Layout
 
 This repository uses the AtomIdea DocsKit manual layout compatible with ABP Docs:
