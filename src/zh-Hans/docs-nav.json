@@ -25,6 +25,36 @@
                     "path": "first-application.md"
                 }
             ]
+        },
+        {
+            "text": "控件参考",
+            "items": [
+                {
+                    "text": "字段校验",
+                    "path": "controls/forms/validation.md"
+                },
+                {
+                    "text": "抽屉",
+                    "path": "controls/overlays-and-dialogs/drawer.md"
+                }
+            ]
+        },
+        {
+            "text": "订单工作台",
+            "items": [
+                {
+                    "text": "订单查询",
+                    "path": "order-workbench/order-query.md"
+                },
+                {
+                    "text": "订单编辑",
+                    "path": "order-workbench/order-editing.md"
+                },
+                {
+                    "text": "异步操作与反馈",
+                    "path": "order-workbench/async-operations-and-feedback.md"
+                }
+            ]
         }
     ]
 }

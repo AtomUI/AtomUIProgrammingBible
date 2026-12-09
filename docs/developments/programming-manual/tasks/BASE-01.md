@@ -39,3 +39,7 @@ dotnet build src/DesignLanguages/AntDesign/AtomUI.Desktop.Controls.Themes.AntDes
 | 基础与共享 | `src/AtomUI.Core`、`src/AtomUI.Controls.Shared`、`src/AtomUI.Controls`、`src/AtomUI.Native` |
 | 桌面与可选控件 | `src/AtomUI.Desktop.Controls` 和同层 `AtomUI.Desktop.Controls.DataGrid`、`AtomUI.Desktop.Controls.ColorPicker`、`AtomUI.Desktop.Controls.Extras` |
 | 设计语言与取值 | `src/DesignLanguages/{AntDesign,PrimeNG,Shadcn}`。每组有 `AtomUI.DesignLanguages.*` 和共享、桌面、DataGrid、ColorPicker 对应的 `*.Themes.*` 项目。 |
+
+### 2026-12-09 · 订单编辑复验快照
+
+订单编辑进程检验期间，框架本地维护线已更新到 `0255b1168cc3f7229ad15a4093c7ec77a022e31f`。`build/Versions.props` 仍为 AtomUI `6.3.3`、Avalonia `12.2.1`。在 SDK `11.0.100` 上以源码项目引用构建 Release `net10.0`，实际载入的 Core 程序集标识为 `6.3.3+0255b1168cc3f7229ad15a4093c7ec77a022e31f`。阴影前后对照使用同一框架快照，详细结果见 [CH-31](CH-31.md)。
