@@ -70,6 +70,10 @@
                 {
                     "text": "发布与裁剪",
                     "path": "extensions-and-deployment/deployment-and-trimming.md"
+                },
+                {
+                    "text": "迁移与兼容性",
+                    "path": "extensions-and-deployment/migration-and-compatibility.md"
                 }
             ]
         }

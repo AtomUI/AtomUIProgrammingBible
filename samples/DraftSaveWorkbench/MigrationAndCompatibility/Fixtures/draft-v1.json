@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "orderNumber": "ORD-1001",
+  "draftName": "办公耗材",
+  "algorithms": ["Default", "Dark", "Compact"]
+}

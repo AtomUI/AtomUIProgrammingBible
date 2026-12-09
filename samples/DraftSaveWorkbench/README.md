@@ -17,3 +17,5 @@ dotnet run --project Workbench.Consumer -c Release
 重新打包已安装的示例包时，使用新的版本号。同步更新两个包项目的 `Version` 与消费项目中的取值包版本，再按相同顺序打包和运行。
 
 第 34 章沿用本目录的控件包、Ant Design 取值包和保存命令。派生语言、资源包和消费验证工程位于 [DesignLanguageAndResources](DesignLanguageAndResources/README.md)。
+
+第 36 章在 [MigrationAndCompatibility](MigrationAndCompatibility/README.md) 保留 6.2.15 与 6.3.3 的迁移对照工程、草稿样本和回退步骤。

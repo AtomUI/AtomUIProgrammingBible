@@ -43,3 +43,7 @@ dotnet build src/DesignLanguages/AntDesign/AtomUI.Desktop.Controls.Themes.AntDes
 ### 2026-12-09 · 订单编辑复验快照
 
 订单编辑进程检验期间，框架本地维护线已更新到 `0255b1168cc3f7229ad15a4093c7ec77a022e31f`。`build/Versions.props` 仍为 AtomUI `6.3.3`、Avalonia `12.2.1`。在 SDK `11.0.100` 上以源码项目引用构建 Release `net10.0`，实际载入的 Core 程序集标识为 `6.3.3+0255b1168cc3f7229ad15a4093c7ec77a022e31f`。阴影前后对照使用同一框架快照，详细结果见 [CH-31](CH-31.md)。
+
+### 2026-12-09 · 第 36 章迁移取材
+
+开写时，框架本地 `release/6.0` 为 `0785e1925ebb81ac6d3e457d7efbf9535836425b`。从该提交核对 AtomUI `6.3.3`、Avalonia `12.2.1` 与 Gallery 运行时 `10.0.14`。第 36 章以发行标签和已发布 NuGet 制品为迁移端点，分别使用 `v6.2.15@690c40593971d2166308c13659b32da83e523e11` 和 `v6.3.3@26058128edbaf83deb0116e916d0978ed78512ee`。实际依赖及两端运行结果见 [CH-36](CH-36.md)。

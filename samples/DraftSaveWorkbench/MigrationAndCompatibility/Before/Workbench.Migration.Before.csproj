@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
+        <PackageReference Include="AtomUI.Desktop.Controls" Version="6.2.15" />
+        <PackageReference Include="AtomUI.Generator" Version="6.2.15" PrivateAssets="all" />
+    </ItemGroup>
+</Project>
