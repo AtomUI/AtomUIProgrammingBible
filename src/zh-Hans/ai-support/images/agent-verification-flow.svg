@@ -1,42 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="500" viewBox="0 0 840 500"
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="350" viewBox="0 0 920 350"
      role="img" aria-labelledby="flow-title flow-description">
   <title id="flow-title">用项目版本验证助手的改动</title>
-  <desc id="flow-description">依次核对 AtomUI 与 Avalonia 版本、查阅进度条属性、编译示例，并验证进度从 0 / 3 到 3 / 3 后可重置。</desc>
+  <desc id="flow-description">先核对 AtomUI 和 Avalonia 依赖，再对照 ProgressBar.IsProgressInfoVisible，随后编译示例，并回验核对进度和重置。</desc>
 
-  <rect width="840" height="500" fill="#f7f9fd" />
-  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
-    <text x="36" y="53" font-size="30" font-weight="600" fill="#182e4e">用项目版本验证助手的改动</text>
+  <rect width="920" height="350" fill="#ffffff" />
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, system-ui, sans-serif">
+    <g fill="none" stroke="#b5b4b0" stroke-width="1.25" stroke-dasharray="6 6">
+      <rect x="23" y="22" width="410" height="306" rx="19" />
+      <rect x="487" y="22" width="410" height="306" rx="19" />
+    </g>
+    <g fill="#222321" font-size="24" font-weight="650">
+      <text x="42" y="56">依赖与 API 核对</text>
+      <text x="506" y="56">编译与界面回验</text>
+    </g>
 
-    <g fill="#ffffff" stroke="#d0deed" stroke-width="2">
-      <rect x="38" y="77" width="764" height="68" rx="14" />
-      <rect x="38" y="172" width="764" height="68" rx="14" />
-      <rect x="38" y="267" width="764" height="68" rx="14" />
-      <rect x="38" y="362" width="764" height="68" rx="14" />
+    <g fill="#efedfd" stroke="#7c6dd1" stroke-width="1.25">
+      <rect x="42" y="75" width="372" height="80" rx="11" />
+      <rect x="42" y="211" width="372" height="96" rx="11" />
     </g>
-    <g fill="#175297">
-      <rect x="38" y="77" width="9" height="68" rx="4.5" />
-      <rect x="38" y="172" width="9" height="68" rx="4.5" />
-      <rect x="38" y="267" width="9" height="68" rx="4.5" />
+    <g fill="#e3f4ef" stroke="#438b77" stroke-width="1.25">
+      <rect x="506" y="75" width="372" height="80" rx="11" />
+      <rect x="506" y="211" width="372" height="96" rx="11" />
     </g>
-    <rect x="38" y="362" width="9" height="68" rx="4.5" fill="#0b6674" />
 
-    <g stroke="#6580a0" stroke-width="3">
-      <path d="M420 146v20 M420 241v20 M420 336v20" />
+    <g fill="none" stroke="#8a8983" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M228 164v37m-5-6 5 6 5-6" />
+      <path d="M692 164v37m-5-6 5 6 5-6" />
+      <path d="M419 259h41V115h40m-6-5 6 5-6 5" />
     </g>
-    <path d="M414 162h12l-6 9z M414 257h12l-6 9z M414 352h12l-6 9z" fill="#6580a0" />
 
-    <g font-size="25" font-weight="600" fill="#175297">
-      <text x="67" y="120">核对依赖</text>
-      <text x="67" y="215">对照资料</text>
-      <text x="67" y="310">编译示例</text>
-      <text x="67" y="405" fill="#0b6674">回验界面</text>
+    <g text-anchor="middle" font-size="23" font-weight="650">
+      <g fill="#3d327f">
+        <text x="228" y="106">核对依赖</text>
+        <text x="228" y="248">ProgressBar</text>
+      </g>
+      <g fill="#135b4e">
+        <text x="692" y="106">编译示例</text>
+        <text x="692" y="248">回验界面</text>
+      </g>
     </g>
-    <g fill="#273f5c" font-size="23">
-      <text x="268" y="120">AtomUI 6.3.3 · Avalonia 12.2.1</text>
-      <text x="268" y="405">核对 0 / 3 → 3 / 3，再重置到 0 / 3</text>
-      <g font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="21">
-        <text x="268" y="215">ProgressBar.IsProgressInfoVisible</text>
-        <text x="268" y="310">dotnet build</text>
+    <g text-anchor="middle" font-size="19">
+      <text x="228" y="133" fill="#50458f">AtomUI 6.3.3 · Avalonia 12.2.1</text>
+      <text x="692" y="280" fill="#226a5a">核对 0 / 3 → 3 / 3，再重置到 0 / 3</text>
+      <g font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="18">
+        <text x="228" y="280" fill="#50458f">IsProgressInfoVisible</text>
+        <text x="692" y="133" fill="#226a5a">dotnet build</text>
       </g>
     </g>
   </g>
