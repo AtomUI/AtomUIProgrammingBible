@@ -2,8 +2,6 @@
 title: 项目概览
 ---
 
-**AtomUI 项目介绍**
-
 AtomUI 为使用 C# 和 AXAML 的 Avalonia 桌面应用提供控件、设计语言与主题工具。如果你要做一个工作台，可以用导航菜单切换页面，用数据表格查询订单，再在抽屉里编辑订单详情。读完本章，你可以判断项目需要哪些 AtomUI 包、应该在哪种宿主上验证界面，并找到下一步的接入示例。
 
 ## 1.1 项目定位
@@ -46,4 +44,7 @@ AtomUI 提供 Ant Design、PrimeNG 和 Shadcn 三种平级的设计语言。为�
 - **新建桌面应用。** 从空目录安装模板和控件包，打开窗口并验证 AtomUI 按钮。[安装 Avalonia 和 AtomUI](./installation.md)
 - **接入已有项目。** 从应用的 `AppBuilder` 入手，按所选语言加入取值包，根据界面需要启用 DataGrid 等可选控件。[启用 AtomUI 库](https://github.com/AtomUI/AtomUI/blob/v6.3.3/README.zh-CN.md#启用-atomui-库)
 - **查看可运行示例。** 在桌面 Gallery 中体验控件及其状态，在手册示例库查看独立工程的源码与依赖。[运行桌面 Gallery](https://github.com/AtomUI/AtomUI/blob/v6.3.3/README.zh-CN.md#体验所有控件) · [手册示例](https://github.com/AtomUI/AtomUI.ManualExamples)
-- **查询 API 或升级信息。** 先核对应用引用的 AtomUI 版本，再查 API 或版本变更。API 快照早于应用依赖时，从对应发行标签的源码核对成员。[API Reference](https://www.atomui.net/reference/AtomUIOSS/6.0-snapshot) · [框架发布记录](https://github.com/AtomUI/AtomUI/releases)
+- **查询 API 或升级信息。** 先核对应用引用的 AtomUI 版本，再查 API 或版本变更。[API Reference](https://www.atomui.net/reference/AtomUIOSS/6.0-snapshot) · [框架发布记录](https://github.com/AtomUI/AtomUI/releases)
+
+> [!TIP]
+> API 快照早于应用依赖时，可以在对应发行标签的源码中核对成员。

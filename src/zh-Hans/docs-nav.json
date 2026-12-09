@@ -19,6 +19,10 @@
                 {
                     "text": "安装 Avalonia 和 AtomUI",
                     "path": "installation.md"
+                },
+                {
+                    "text": "第一个应用",
+                    "path": "first-application.md"
                 }
             ]
         }

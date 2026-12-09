@@ -6,7 +6,7 @@
 
 | 来源 | 核对版本与用途 |
 | --- | --- |
-| [本仓库编写与交付规范](../../manual-guidelines.md) | 2026-12-09 更新，SHA-256 `4e05050595135261a8ba1a2e7291bfe9d0c6d853e818721ff2100f6b42813e6e`。用于页面说明、GFM 正文、媒体、分阶段签收和站点交付。 |
+| [本仓库编写与交付规范](../../manual-guidelines.md) | 2026-12-09 更新，SHA-256 `5863eb185a8ec3a8c04552d594984997b9cb2349d1c9a6f755f3ebd460212913`。用于页面说明、GFM 正文与提示块、媒体、分阶段签收和站点交付。 |
 | AtomUI 本手册内容方案与独立目录 | `docs/developments/specs/2026-12-07-atomui-programming-manual.md` 和同目录 `2026-12-07-programming-manual-table-of-contents.md`，目录已定稿。以两者的篇章和小节逐项对照，加上五个附录和升级资料。 |
 | AtomUI 网站技术实施方案 | `docs/developments/specs/2026-12-07-atomui-manual-website-implementation.md`。用于 DocsKit、Showcase、教学图和候选联验。 |
 | AtomUI 升级页面规划及发行资料 | `docs/developments/plans/2026-12-07-programming-manual-upgrade-pages.md`。以已定位的 `v6.3.3@26058128edbaf83deb0116e916d0978ed78512ee` 下 `CHANGELOG.zh-CN.md`、版本指南和正式标签交叉核对。 |

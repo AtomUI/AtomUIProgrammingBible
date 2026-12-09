@@ -23,7 +23,10 @@ dotnet --version
 
 ## 2. 安装 Avalonia 模板并运行窗口
 
-在准备存放项目的目录中运行以下命令。`-f` 选择目标框架，`-av` 将模板生成的 Avalonia 包引用设为 `12.2.1`。安装模板本身只会添加 `dotnet new` 的项目类型，创建项目时才会还原工程依赖。已有模板时，可先用 `dotnet new avalonia.app --help` 核对 `-f` 和 `-av`，确认支持本文的参数后跳过第一条命令。[Avalonia 模板安装说明](https://docs.avaloniaui.net/docs/get-started/install-avalonia)
+在准备存放项目的目录中运行以下命令。`-f` 选择目标框架，`-av` 将新项目的 Avalonia 包引用设为 `12.2.1`。创建项目时会还原工程依赖。[Avalonia 模板安装说明](https://docs.avaloniaui.net/docs/get-started/install-avalonia)
+
+> [!TIP]
+> 已装过 Avalonia 模板时，先运行 `dotnet new avalonia.app --help`。若模板支持 `-f` 和 `-av`，可直接从创建项目的命令开始。
 
 ```sh
 dotnet new install Avalonia.Templates@12.0.2
@@ -44,6 +47,9 @@ dotnet list package --include-transitive
 ```
 
 将 `Program.cs` 替换为下方内容。`UseAtomUIPlatformDetect()` 配置桌面宿主。`UseDesktopControls()` 注册桌面控件，`UseAntDesign()` 启用 Ant Design 并选用 DaybreakBlue 主题。
+
+> [!IMPORTANT]
+> 保留模板中 `App.axaml.cs` 的 `partial` 声明和创建主窗口的代码。AtomUI 生成器通过这个声明把控件初始化接入应用启动流程。
 
 ```csharp
 using System;
@@ -73,7 +79,7 @@ internal class Program
 }
 ```
 
-模板生成的 `App.axaml.cs` 已将 `App` 声明为 `partial`。保留这个声明和创建主窗口的代码，AtomUI 的生成器会把控件初始化接入应用启动流程。`App.axaml` 中的 `FluentTheme` 继续为模板使用的 Avalonia 控件提供样式。[AtomUI 应用入口配置](https://github.com/AtomUI/AtomUI/blob/v6.3.3/README.zh-CN.md#配置程序入口文件)
+保留 `App.axaml` 中的 `FluentTheme`，它继续为模板使用的 Avalonia 控件提供样式。[AtomUI 应用入口配置](https://github.com/AtomUI/AtomUI/blob/v6.3.3/README.zh-CN.md#配置程序入口文件)
 
 ## 4. 验证控件和点击事件
 
@@ -137,4 +143,4 @@ public partial class MainWindow : Window
 | AXAML 无法解析 `atom:Button` | 检查启动项目是否引用了取值包，然后核对 `xmlns:atom="https://atomui.net"` 和包还原结果。 |
 | 启动时报 AtomUI 尚未挂接 | 核对 `App` 的 `partial` 声明，以及 `Program.cs` 是否调用了 `UseAtomUI()`。 |
 
-安装完成后，可以把这个窗口中的控件替换为复选框、进度条和重置按钮，开始[发货核对单练习](./index.md)。
+安装完成后，按[第一个应用](./first-application.md)将验证窗口改成发货核对单。
