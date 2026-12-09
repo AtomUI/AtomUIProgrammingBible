@@ -38,6 +38,8 @@ AtomUI 6.0 系列（6.x）简体中文首版。全书含六篇正文和 AI 支�
 
 ### 第 2 章 第一个应用
 
+从空目录开始的读者先完成[安装 Avalonia 和 AtomUI](../../../src/zh-Hans/get-started/installation.md)，再沿用验证项目开发发货核对单。
+
 - 2.1 开发环境
 - 2.2 创建项目
 - 2.3 启用 AtomUI

@@ -1,32 +1,22 @@
 ---
-title: AtomUI 是一个什么样的项目
+title: AtomUI 编程手册
 ---
 
-AtomUI 是基于 .NET 的 Ant Design 6.0 实现，致力于将优秀高效的设计语言和控件体验带到 Avalonia/.NET 跨平台桌面软件研发领域，最大限度释放研发工程师的开发效率。
+AtomUI 是基于 Avalonia 的开源控件库。使用 C# 和 AXAML，你可以为 Windows、macOS 和 Linux 桌面应用构建导航、表单、表格和对话框，并通过设计语言统一这些控件的外观。本手册面向 AtomUI 6.x，从启动第一个应用讲起，也帮助你在已有项目中接入控件、定制主题和处理版本升级。
 
-![AtomUIOSSBanner](./images/AtomUIOSS.png)
+![AtomUI OSS 品牌横幅，展示 AtomUI 标识和跨平台标志](./images/atomui-oss-cover.webp)
 
-#### AtomUI 主要特性
-##### 跨平台
-AtomUI 基于 Avalonia 强大的跨平台特性，实现在 Windows、Linux 和 macOS 等不同平台渲染出统一的 UI 效果，帮助软件研发团队以最小的代价高效地实现跨平台一致的用户体验，大大提升生产效率。
+- [AtomUI 项目介绍](./get-started/project-overview.md) · 了解 AtomUI 与 Avalonia 的分工，以及各控件包和平台的适用范围。
+- [变更日志](https://github.com/AtomUI/AtomUI/blob/release/6.0/CHANGELOG.zh-CN.md) · 按版本查看框架变更和迁移说明。
 
-##### 丰富的组件库
-AtomUI 提供了大量的高质量组件，涵盖了常见的 UI 元素和交互组件。这些组件不仅在多平台下有统一的外观与强大的功能，更提供了丰富的配置选项，满足了各种复杂的界面需求。
+## 用 AtomUI 开发桌面应用
 
-##### 美观的设计
-AtomUI 最大限度的复现了 Ant Design 6.0 设计语言到桌面软件研发领域，具有现代化和清晰的外观风格，使得用户界面看起来非常专业和吸引人。
+**在目标系统上运行同一套应用。** 界面和业务代码可以共用。涉及系统文件选择、窗口装饰或键盘操作时，在应用实际发布的系统上验证这些交互。
 
-##### 高度可定制
-AtomUI 通过 Design Token 体系实现灵活配置。支持动态主题切换，可自定义颜色、字体、间距等全局变量，并通过算法生成衍生色系，提供 ConfigProvider 统一管理组件样式，实现多作用域的主题定制能力。
+**用控件解决具体的界面任务。** 以订单工作台为例，用户先通过菜单进入订单列表，在数据表格中筛选和选择订单，再打开抽屉编辑详情。基础桌面控件覆盖导航、表单和浮层，DataGrid 与 ColorPicker 按需接入。
 
-##### 模块化设计
-AtomUI 允许开发者在特定交互事件发生时，定义自定义行为，提供丰富的 API 和配置选项，允许开发者根据不同的使用场景进行功能扩展，让跨平台桌面软件主题更换成本不再高昂。
+**让多处界面遵循同一套样式。** 在 Ant Design、PrimeNG 或 Shadcn 中选择一套设计语言，由颜色、圆角和间距等设计令牌统一控件外观。需要突出某个区域时，可以在局部范围调整主题，例如只改变订单详情区的品牌色。
 
-##### 完善的文档
-AtomUI 提供全面、结构清晰的用户手册，涵盖组件库、设计规范和开发实践。手册详细展示每个组件的属性、方法及使用场景，配合可交互的代码示例和实时预览，降低上手门槛。同时，包含主题定制、国际化配置等进阶指南，并针对常见问题提供解决方案。
+## 从你的项目开始
 
-#### 感谢 Gitee 对我们 AtomUI OSS 的认可
-
-<div style="margin: 10px auto; width: 60%">
-    <img src="./images/atomui-gvp.png" alt="AtomUIOSS GVP"/>
-</div>
+第一次使用 AtomUI，先[安装 Avalonia 和 AtomUI](./get-started/installation.md)并运行验证窗口，再做一张发货核对单。已有 Avalonia 应用可以从一张现有视图开始接入，保留它的视图模型和命令，再按业务需要加入可选控件包。[项目入门](./get-started/index.md)

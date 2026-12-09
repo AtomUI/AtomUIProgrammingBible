@@ -3,7 +3,7 @@
 | 字段 | 值 |
 | --- | --- |
 | 类型与负责方 | 共享。主编与技术审校。 |
-| 状态 | 待开始 |
+| 状态 | 完成 |
 | 需求 | [R01](../requirements.md) |
 | 前置产物 | 现有规范和定稿目录 |
 
@@ -19,4 +19,23 @@
 
 ## 证据
 
-待执行后登记。
+### 2026-12-09 · 首轮撰写
+
+| 核对项 | 结果 |
+| --- | --- |
+| R01 · 框架快照 | 通过。本机 AtomUI `refs/heads/release/6.0` 为 `59522218987fe677789e324a05945b19e792b6c7`。以这个维护分支的最新提交作为本轮写作基线。`git ls-remote origin refs/heads/release/6.0` 返回 `26058128edbaf83deb0116e916d0978ed78512ee`，同 `v6.3.3` 标签。两者相差一个提交，本机提交调整了 Core 的主题 XML Schema 嵌入路径，并同步 Toolchain。 |
+| R01 · 依赖与目标 | 通过。`build/Versions.props` 为 AtomUI `6.3.3`、Avalonia `12.2.1`、Gallery 运行时 `10.0.14`、Gallery 参考的字体包 `6.3.2`。`global.json` 要求 SDK `10.0.300`，`rollForward` 为 `latestMajor`。`build/ProjectDefaults.props` 定义 `net10.0` 开发目标和 Release 的 `net8.0`、`net10.0`，SDK 11 以上增加 `net11.0`。共享、桌面和可选包的项目入口见下表。 |
+| R01 · 同源构建 | 通过。在 macOS 27.2.1 arm64、SDK `11.0.100` 下运行下方命令，退出码 0，0 警告、0 错误。构建路径及相应项目依赖中的 Git 跟踪文件与上述 SHA 一致。Core 输出的 `AssemblyInformationalVersion` 为 `6.3.3+59522218987fe677789e324a05945b19e792b6c7`，程序集依赖元数据为 Avalonia `12.2.1`。本轮以同源项目构建为依据，历史升级仍使用 6.2.15 与 `v6.3.3` 的发行包。 |
+| R01 · 宿主入口 | 通过源码核对。桌面入口为 `controlgallery/AtomUIGallery.Desktop/AtomUIGallery.Desktop.csproj`，Browser 入口为 `controlgallery/AtomUIGallery.Browser/AtomUIGallery.Browser.csproj`（`net10.0-browser`）。实际运行场景由相应章卡和平台卡签收。 |
+
+从上述 AtomUI 提交的仓库根目录运行。输出使用仓库的 `.artifacts`，本次检验使用 Core 的 `obj/Release/net10.0/AtomUI.Core.AssemblyInfo.cs` 和目标项目的 `Release/net10.0` 产物。
+
+```sh
+dotnet build src/DesignLanguages/AntDesign/AtomUI.Desktop.Controls.Themes.AntDesign/AtomUI.Desktop.Controls.Themes.AntDesign.csproj -c Release -p:AtomUITargetFrameworks=net10.0 -p:ContinuousIntegrationBuild=true -v:quiet
+```
+
+| 来源 | 查找入口 |
+| --- | --- |
+| 基础与共享 | `src/AtomUI.Core`、`src/AtomUI.Controls.Shared`、`src/AtomUI.Controls`、`src/AtomUI.Native` |
+| 桌面与可选控件 | `src/AtomUI.Desktop.Controls` 和同层 `AtomUI.Desktop.Controls.DataGrid`、`AtomUI.Desktop.Controls.ColorPicker`、`AtomUI.Desktop.Controls.Extras` |
+| 设计语言与取值 | `src/DesignLanguages/{AntDesign,PrimeNG,Shadcn}`。每组有 `AtomUI.DesignLanguages.*` 和共享、桌面、DataGrid、ColorPicker 对应的 `*.Themes.*` 项目。 |

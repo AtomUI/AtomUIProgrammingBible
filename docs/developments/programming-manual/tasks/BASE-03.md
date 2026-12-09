@@ -3,7 +3,7 @@
 | 字段 | 值 |
 | --- | --- |
 | 类型与负责方 | 共享。技术审校。 |
-| 状态 | 待开始 |
+| 状态 | 完成 |
 | 需求 | [R03](../requirements.md) |
 | 前置产物 | [BASE-01](BASE-01.md) |
 
@@ -17,4 +17,8 @@
 
 ## 证据
 
-待执行后登记。
+### 2026-12-09 · 控件归属交付
+
+- **通过 R03。** 用 [BASE-01](BASE-01.md) 的 `59522218987fe677789e324a05945b19e792b6c7` 核对 [公开控件与用法归属](../public-control-inventory.md)。在 macOS arm64、SDK `11.0.100` 上，对桌面主包和 Ant Design 取值构建复用 BASE-01 结果。DataGrid、ColorPicker、Extras 分别按同一 Release `net10.0` 配置执行 `dotnet build`，三项均退出 0，各 0 警告、0 错误。
+- **程序集与主讲节。** 临时 .NET 文件程序经 `Assembly.GetExportedTypes()` 读取 Release `net10.0` 的 Core、Controls.Shared、Controls、Desktop.Controls、DataGrid、ColorPicker、Extras、Icons.AntDesign 八个实际程序集。逐个校验 `AssemblyInformationalVersion` 与完整框架 SHA 一致。定稿 90 节的 154 个标识都能解析，结合补充类型，284 个名称有唯一主讲节，涵盖图标包之外 241 个具体公开控件。`DataGrid` 主讲为 20.1，`Form` 主讲为 16.1。图标字形共用 17.3 的检索与示例入口。
+- **抽查与媒体。** 可选包、图标、消息和通知的代表 Gallery 页面在该 SHA 中可读。Extras 的公开注册在 Desktop 和 Browser 的 Gallery 配置中均可定位。补充应用类型和可观察状态已挂到[配图判据](../control-media-coverage.md#本轮快照补充判据)。相关图、脚本运行及平台结论由相应章卡和平台卡验收。

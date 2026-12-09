@@ -6,11 +6,12 @@
 
 | 来源 | 核对版本与用途 |
 | --- | --- |
-| [本仓库编写与交付规范](../../manual-guidelines.md) | SHA-256 `2b6ea8caea3c60362543677c3f02edbf77374d6d78aa529b5c398a09c4ba7413`。用于写作、资源、验收和站点交付。 |
+| [本仓库编写与交付规范](../../manual-guidelines.md) | 2026-12-09 更新，SHA-256 `4e05050595135261a8ba1a2e7291bfe9d0c6d853e818721ff2100f6b42813e6e`。用于页面说明、GFM 正文、媒体、分阶段签收和站点交付。 |
 | AtomUI 本手册内容方案与独立目录 | `docs/developments/specs/2026-12-07-atomui-programming-manual.md` 和同目录 `2026-12-07-programming-manual-table-of-contents.md`，目录已定稿。以两者的篇章和小节逐项对照，加上五个附录和升级资料。 |
 | AtomUI 网站技术实施方案 | `docs/developments/specs/2026-12-07-atomui-manual-website-implementation.md`。用于 DocsKit、Showcase、教学图和候选联验。 |
 | AtomUI 升级页面规划及发行资料 | `docs/developments/plans/2026-12-07-programming-manual-upgrade-pages.md`。以已定位的 `v6.3.3@26058128edbaf83deb0116e916d0978ed78512ee` 下 `CHANGELOG.zh-CN.md`、版本指南和正式标签交叉核对。 |
-| AtomUI 生态通用规范与本地首验 | `docs/developments/specs/2026-12-08-product-manual-content-standard.md`、`2026-12-08-product-manual-delivery-standard.md`、`2026-12-08-product-manual-acceptance-cases.md`。本地首验据实复用。 |
+| AtomUI 生态产品手册内容规范 | `docs/developments/specs/2026-12-08-product-manual-content-standard.md` 的 2026-12-08 评审稿，SHA-256 `c66d10e903b9f393a510606c532aea39b92b13043664467ad462c8357f247908`。2026-12-09 同步至本仓规范。 |
+| AtomUI 生态技术交付规范与本地首验 | `docs/developments/specs/2026-12-08-product-manual-delivery-standard.md`、`2026-12-08-product-manual-acceptance-cases.md`。本地首验据实复用。 |
 | 用户的旧稿处置与执行约束 | 旧手册内容全量退出新版。正文、代码片段与图重新制作，旧发布路径按新稿接入范围重写、迁移或移除。分支与工作目录按现有授权执行。 |
 | 用户指定的写作基线 | 现行用法取 AtomUI 仓库 `release/6.0` 分支在开写时的最新提交。按 R01 固定本轮框架快照，历史发行事实按 R09 追溯。 |
 | 用户的目录修订 | 变更日志前移，「AI 支持」作为一级专题紧接「项目入门」。按 AgentDocs、Skills、CLI、AI Controls 的实际可用能力编写。行业依据见 [UI 框架 AI 文档调研](ai-documentation-research.md)。 |
@@ -23,7 +24,7 @@
 | R01 | 本仓规范的产品范围与版本依据 | 每轮登记 AtomUI `release/6.0` 最新提交的完整 SHA。写作者能复现同一快照的代码和依赖，区分框架 SHA、手册提交、NuGet、API 和案例身份。 | [BASE-01](tasks/BASE-01.md)。附录 E 写读者入口。 |
 | R02 | 六篇定稿、目录修订与旧稿处置决定 | 六篇和 AI 专题合计 38 章、182 节，按[全书目录](table-of-contents.md)落位。首页前两项直达项目介绍与变更日志。变更日志在正文之前，AI 专题紧接「项目入门」，并可从「控件参考」直达会话界面。旧正文、代码和插图全量替换或移除。 | [BOOK-01](tasks/BOOK-01.md) 验导航和清理，[BASE-02](tasks/BASE-02.md) 供旧稿台账。 |
 | R03 | 内容方案的控件覆盖与包边界 | 每个适用公开类型有主讲节，使用旧名也能检索。包装类、宿主和配套取值不混淆。 | [BASE-03](tasks/BASE-03.md) 验能力映射，[APP-B](tasks/APP-B.md) 验读者检索。 |
-| R04 | 正文目录和本仓规范的文种 | 182 节各有作者、读者任务、内容位置和章级签收标准。代码给出文件落点，行为注明成立条件和结果。 | [正文任务索引](plan.md#正文任务)，各章签收自己的节。 |
+| R04 | 正文目录和本仓规范的文种 | 182 节各有作者、读者任务、内容位置和章级签收标准。页面明确起点、条件、操作和结果。正文按 GFM 编写，通用阅读器中的步骤与代码足以复现，在线演示按 R07 选用。 | [正文任务索引](plan.md#正文任务)，各章签收自己的节。 |
 | R05 | 内容方案的五份样稿和全书读者路径 | 代码可据稿还原、编译并完成相应代表操作。30.1 在打样前交付共用订单，首批验证绑定取消、两种设计语言的命令与部件样式。不同验证级别据实登记。 | [CH-30](tasks/CH-30.md#首批订单样本) 验样本，各章验本章示例，[SAMPLE-01](tasks/SAMPLE-01.md) 验独立试读。 |
 | R06 | 教学图规范与已定稿样稿 | 以[控件参考覆盖表](control-media-coverage.md)逐节核对 90 节的图和关键状态。其他篇按[教学图清单](media-plan.md#教学图清单)核对。截图来自声明宿主，脚本到达目标态。示意图与公开契约一致，WebP 和相对引用可读，临时材料清理完毕。 | 该图所属章节验收。[BOOK-02](tasks/BOOK-02.md) 验最终图文组合。 |
 | R07 | Showcase 方案及逐控件演示 | [逐控件清单](control-demo-plan.md)登记基础演示、进阶场景、唯一主入口和原生桌面分界。对在线候选按 key 记录实际版本、预览、公开源码、操作、重置及离页。正文可本地复现。 | 控件作者验基础与进阶，平台卡验原生场景，[DEMO-01](tasks/DEMO-01.md) 按 key 签收在线结果。 |

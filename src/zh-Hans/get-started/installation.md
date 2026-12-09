@@ -1,64 +1,140 @@
 ---
-title: 安装 AtomUI
+title: 安装 Avalonia 和 AtomUI
 ---
 
-> [!NOTE]
-> AtomUI OSS 底层是基于 Avalonia 技术打造，同时也是使用 Avalonia 标准方式进行研发，所以开发者如果对 Avalonia 不熟悉，可以去
-> Avalonia 官方学习
->
-> [Avalonia 快速入门](https://docs.avaloniaui.net/docs/get-started)
+从空目录创建一个 Avalonia 桌面应用，再给它装上 AtomUI 控件。先确认模板自带的窗口可以打开，最后点击窗口里的蓝色「验证 AtomUI」按钮，看到反馈文字改变。这样可以分别检验 .NET 环境、Avalonia 宿主和 AtomUI 的控件注册。
 
-### 前置准备
+## 1. 准备 .NET SDK
 
-#### 开发工具推荐
+本文使用 .NET 10 SDK，项目目标框架为 `net10.0`。从 .NET 下载页选择与你的系统和 CPU 架构对应的 **SDK**。Linux 可按下载页提供的发行版说明安装。安装后重新打开终端，运行下面的命令，确认 SDK 列表中有 `10.0`，当前目录使用的版本可构建 `net10.0` 项目。[.NET 10 SDK 下载](https://dotnet.microsoft.com/download/dotnet/10.0)
 
-AtomUI 支持 Visual Studio、Rider 和 Visual Studio Code。但是如果您是进行跨平台软件的研发，推荐使用 Rider 和 Visual Studio
-Code
-
-#### .NET 版本
-
-AtomUI 目前将最低的版本提升到 .NET 8，目前滚动的版本支持为 .NET 8 和 .NET 9，请确认您机器上的 .NET SDK 版本信息。
-
-您可以用以下命令进行确认
-
-```bash
+```sh
 dotnet --list-sdks
-
-8.0.117 [/usr/lib/dotnet/sdk]
-9.0.107 [/usr/lib/dotnet/sdk]
+dotnet --version
 ```
 
-#### AtomUI 与 Avalonia 版本说明
+本文用到的版本如下。Avalonia 模板负责生成项目文件，项目实际引用的 Avalonia 版本在创建项目时单独指定。
 
-目前 AtomUI 正在属于快速开发迭代阶段，所以每次小版本发布我们大概率会锚定 Avalonia 已经发布的最新的版本。目前 Avalonia
-也没有发布长期支持版，所以这种策略是可以接受的。
-> 比如 AtomUI 1.0.0 就锚定了 Avalonia 11.3.6 版本
+| 用途 | 包与版本 |
+| --- | --- |
+| 生成 Avalonia 桌面工程 | `Avalonia.Templates` `12.0.2` |
+| 运行桌面窗口 | `Avalonia` 和 `Avalonia.Desktop` `12.2.1` |
+| 使用 AtomUI 桌面控件及 Ant Design 取值 | `AtomUI.Desktop.Controls.Themes.AntDesign` `6.3.3` |
 
-> [!IMPORTANT]
-> 因为 AtomUI 是基于 Avalonia 的深度定制，所以 AtomUI 跟 Avalonia 版本是一个强绑定，您在开发的时候需要注意，这样强绑定的好处可以用
-> Avalonia 的内部接口和类，不足之处就是 AtomUI 无法同时多个版本，会导致使用 AtomUI 做开发的项目也会形成对 Avalonia
-> 特定版本的绑定。
->
-> 但是这个情况其实影响不大，因为 Avalonia 编程接口还是比较稳定，不同版本间只需要重新编译即可，一般不会涉及接口的调整。
+## 2. 安装 Avalonia 模板并运行窗口
 
-#### 安装方式
+在准备存放项目的目录中运行以下命令。`-f` 选择目标框架，`-av` 将模板生成的 Avalonia 包引用设为 `12.2.1`。安装模板本身只会添加 `dotnet new` 的项目类型，创建项目时才会还原工程依赖。已有模板时，可先用 `dotnet new avalonia.app --help` 核对 `-f` 和 `-av`，确认支持本文的参数后跳过第一条命令。[Avalonia 模板安装说明](https://docs.avaloniaui.net/docs/get-started/install-avalonia)
 
-AtomUI 推荐的以 nuget 包的方式进行安装，我们已经将 AtomUI OSS 相关的包上传到 nuget.org，目前 AtomUI
-没有发布长期支持版，所以推荐安装我们发布的最新版本
-
-目前我们已经发布的包如下：
-
-| 包名称                         | 描述                                                   |
-|-----------------------------|------------------------------------------------------|
-| AtomUI                      | 主库，包含了主题系统和 AtomUI OSS 版本所有的控件                       |
-| AtomUI.Controls.DataGrid    | 数据表格控件，如果不用可以不引入                                     |
-| AtomUI.Controls.ColorPicker | 颜色选择控件，如果不用可以不引入                                     |
-| AtomUI.Generator            | 自定义控件需要的一些源码生成器定义，您如果在自定义控件的时候需要接入 AtomUI 主题系统，需要引入此包 |
-| AtomUI.IconPkg.Generator    | 如果您需要自定义 Icon 包，需要引入此包                               |
-
-#### nuget 包安装
-
-```bash
-dotnet add package AtomUI --version 5.0.0
+```sh
+dotnet new install Avalonia.Templates@12.0.2
+dotnet new avalonia.app -n AtomUIQuickStart -o AtomUIQuickStart -f net10.0 -av 12.2.1
+cd AtomUIQuickStart
+dotnet run
 ```
 
+看到显示 `Welcome to Avalonia!` 的窗口后，关闭窗口。后面的命令均在包含 `AtomUIQuickStart.csproj` 的目录执行。
+
+## 3. 安装并启用 AtomUI
+
+安装桌面控件的 Ant Design 取值包。它会引入桌面控件及所需的设计语言包。还原后可列出直接与传递依赖，检查 `Avalonia` 解析到 `12.2.1`，`AtomUI.Desktop.Controls` 与取值包解析到 `6.3.3`。[AtomUI 6.3.3 NuGet 包](https://www.nuget.org/packages/AtomUI.Desktop.Controls.Themes.AntDesign/6.3.3)
+
+```sh
+dotnet add package AtomUI.Desktop.Controls.Themes.AntDesign --version 6.3.3
+dotnet list package --include-transitive
+```
+
+将 `Program.cs` 替换为下方内容。`UseAtomUIPlatformDetect()` 配置桌面宿主。`UseDesktopControls()` 注册桌面控件，`UseAntDesign()` 启用 Ant Design 并选用 DaybreakBlue 主题。
+
+```csharp
+using System;
+using AtomUI;
+using AtomUI.DesignLanguages.AntDesign;
+using AtomUI.Desktop.Controls;
+using Avalonia;
+
+namespace AtomUIQuickStart;
+
+internal class Program
+{
+    [STAThread]
+    public static void Main(string[] args) => BuildAvaloniaApp()
+        .StartWithClassicDesktopLifetime(args);
+
+    public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App>()
+        .UseAtomUIPlatformDetect()
+        .WithAtomUIDefaultOptions()
+        .WithInterFont()
+        .UseAtomUI(builder =>
+        {
+            builder.UseDesktopControls();
+            builder.UseAntDesign(static ant => ant.WithDefaultTheme(AntDesignThemes.DaybreakBlue));
+        })
+        .LogToTrace();
+}
+```
+
+模板生成的 `App.axaml.cs` 已将 `App` 声明为 `partial`。保留这个声明和创建主窗口的代码，AtomUI 的生成器会把控件初始化接入应用启动流程。`App.axaml` 中的 `FluentTheme` 继续为模板使用的 Avalonia 控件提供样式。[AtomUI 应用入口配置](https://github.com/AtomUI/AtomUI/blob/v6.3.3/README.zh-CN.md#配置程序入口文件)
+
+## 4. 验证控件和点击事件
+
+替换 `MainWindow.axaml`。`atom` 前缀用于引用 AtomUI 控件，`atom:Button` 是这次验证的主按钮。窗口和状态文字仍使用 Avalonia 自带控件。
+
+```xml
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:atom="https://atomui.net"
+        x:Class="AtomUIQuickStart.MainWindow"
+        Title="AtomUI 安装验证"
+        Width="480"
+        Height="240">
+    <StackPanel Margin="32" Spacing="16" VerticalAlignment="Center">
+        <TextBlock Text="验证 AtomUI 安装" FontSize="24" FontWeight="SemiBold" />
+        <TextBlock x:Name="StatusText"
+                   Text="点击按钮确认控件可以使用。"
+                   TextWrapping="Wrap" />
+        <atom:Button Content="验证 AtomUI"
+                     ButtonType="Primary"
+                     HorizontalAlignment="Left"
+                     Click="OnVerifyClick" />
+    </StackPanel>
+</Window>
+```
+
+替换 `MainWindow.axaml.cs`。点击事件只更新窗口内的确认文字。
+
+```csharp
+using Avalonia.Controls;
+using Avalonia.Interactivity;
+
+namespace AtomUIQuickStart;
+
+public partial class MainWindow : Window
+{
+    public MainWindow()
+    {
+        InitializeComponent();
+    }
+
+    private void OnVerifyClick(object? sender, RoutedEventArgs e)
+    {
+        StatusText.Text = "已收到 AtomUI 按钮的点击事件。";
+    }
+}
+```
+
+再次运行 `dotnet run`。窗口应显示蓝色的「验证 AtomUI」按钮。点击后，窗口内的文字更新为「已收到 AtomUI 按钮的点击事件。」
+
+![安装验证窗口中蓝色的 AtomUI 主按钮，以及点击后显示的确认文字](./images/installation-verified.webp)
+
+*macOS 桌面运行画面。按钮使用 Ant Design 的 DaybreakBlue 主题。*
+
+## 遇到安装问题时
+
+| 现象 | 先检查哪里 |
+| --- | --- |
+| `dotnet new` 找不到 `avalonia.app` | 运行 `dotnet new list avalonia`，确认模板安装成功。模板与工程的 NuGet 包引用各有自己的版本。 |
+| 还原提示 `NU1605` 或包版本冲突 | 用 `dotnet list package --include-transitive` 查看解析结果。检查项目文件是否把部分 Avalonia 包固定到了更早的版本。已有项目也要检查 `Directory.Packages.props`。 |
+| AXAML 无法解析 `atom:Button` | 检查启动项目是否引用了取值包，然后核对 `xmlns:atom="https://atomui.net"` 和包还原结果。 |
+| 启动时报 AtomUI 尚未挂接 | 核对 `App` 的 `partial` 声明，以及 `Program.cs` 是否调用了 `UseAtomUI()`。 |
+
+安装完成后，可以把这个窗口中的控件替换为复选框、进度条和重置按钮，开始[发货核对单练习](./index.md)。

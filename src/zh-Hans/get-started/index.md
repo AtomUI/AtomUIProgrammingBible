@@ -1,9 +1,40 @@
 ---
-title: 快速入门
+title: 项目入门
 ---
 
-本章节主要让开发者快速入门 AtomUI 应用的开发
+新建项目时，先做一张「发货核对单」，用复选框记录核对结果，实时显示完成项数。已有 Avalonia 项目可以从一张正在使用的视图入手，验证 AtomUI 控件能与原控件一起工作。
 
-1. [AtomUI Gallery 体验程序](atomui-gallery.md)
-2. [快速安装 AtomUI OSS 包](installation.md)
-3. [编写您的第一个 AtomUI 应用](first-atomui-application/index.md)
+## 新建桌面应用
+
+先按[安装 Avalonia 和 AtomUI](./installation.md)创建桌面项目。确认窗口能打开、点击 AtomUI 按钮后文字能更新，再把验证窗口改成下面的发货核对单。
+
+### 发货核对单
+
+以示例订单 `ORD-1001`「办公耗材」为起点。经办人逐项确认收件信息、货品数量和运单。每项用一个复选框（`CheckBox`）记录，进度条（`ProgressBar`）的最大值是核对项总数，当前值是已勾选项数。底部文字也使用这两个数，因此发现一项需要重新检查时，取消勾选就能看到进度回退。
+
+![发货核对单的收件信息和货品数量已勾选，运单待确认，进度为 2 / 3](./images/shipping-checklist.webp)
+
+*发货核对单运行画面，使用 AtomUI 6.3.3 的 Ant Design 取值。*
+
+打开窗口后，可以用下面几步检查界面和状态是否一致。
+
+| 操作 | 预期结果 |
+| --- | --- |
+| 打开窗口 | 三项均未勾选，显示 `0 / 3`，「重新核对」不可用。 |
+| 勾选收件信息和货品数量 | 显示 `2 / 3`，进度条填充三分之二。 |
+| 取消一项，或补齐全部三项 | 分别显示 `1 / 3` 或 `3 / 3`，保留其他核对项的状态。 |
+| 点击「重新核对」（`Button`） | 清空所有勾选，回到 `0 / 3`。 |
+
+本例只记录当前窗口里的核对结果，发货业务由后续流程处理。
+
+## 接入已有 Avalonia 项目
+
+从一张能正常运行的现有视图开始。先查项目的 `TargetFramework` 和实际解析的 Avalonia 版本，再选择匹配的 AtomUI 发行版本。使用集中包管理时，也要检查 `Directory.Packages.props`。例如，在已有项目的目录中执行以下命令，把 `MyApp.csproj` 换成应用的项目文件。
+
+```sh
+dotnet list MyApp.csproj package --include-transitive
+```
+
+完成包引用和启动注册后，在原视图里新增一个 AtomUI 按钮，绑定现有命令。打开原窗口，连续操作原有控件和新按钮，确认命令仍触发预期动作。需要数据表格或颜色选择时，再启用对应可选包与取值包。[设计语言包指南](https://github.com/AtomUI/AtomUI/blob/v6.3.3/docs/guides/theming/design-language-packages.md)
+
+如果还在比较设计语言、控件包或桌面与移动端的边界，可以先读[项目概览](./project-overview.md)。
