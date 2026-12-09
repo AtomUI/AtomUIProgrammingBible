@@ -4,7 +4,7 @@ title: 迁移与兼容性
 
 本章把订单草稿应用从 AtomUI `6.2.15` 升到 `6.3.3`。同一笔 `ORD-1001` 在旧版保存后，先把主题偏好转换到新文件，再用新版打开、保存和重启。最后用旧版发布物打开升级前的备份，确认回退后仍能工作。
 
-示例位于手册根目录的 `samples/DraftSaveWorkbench/MigrationAndCompatibility/`。两个工程共用窗口、保存流程和样本数据，分别引用各自版本的框架。下文命令从该示例目录执行。[完整示例](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/DraftSaveWorkbench/MigrationAndCompatibility)
+示例位于手册根目录的 `samples/MigrationAndCompatibility/`。两个工程共用窗口、保存流程和样本数据，分别引用各自版本的框架。下文命令从该示例目录执行。[完整示例](https://github.com/AtomUI/AtomUIProgrammingBible/tree/9b475af813c3d07a3c995f2f1b8c47b0e93d9fca/samples/DraftSaveWorkbench/MigrationAndCompatibility)
 
 ## 36.1 确定升级范围
 
@@ -17,7 +17,7 @@ title: 迁移与兼容性
 | AtomUI.Generator | `6.2.15` | `6.3.3` |
 | 应用主题偏好 | 草稿 JSON 中的 `algorithms` | 草稿 JSON 中的 `theme.appearance` 和 `theme.density` |
 
-两份工程都以 `net10.0` 为目标，在 macOS arm64 上使用 SDK `10.0.403` 和运行时 `10.0.14` 构建。应用自己保存订单号、名称与主题偏好。两种 JSON 格式是本例的业务文件约定。实际应用若把 AtomUI 主题 XML 单独存盘，需要另外核对该主题文件的版本与转换步骤。[旧版项目文件](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DraftSaveWorkbench/MigrationAndCompatibility/Before/Workbench.Migration.Before.csproj) · [新版项目文件](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DraftSaveWorkbench/MigrationAndCompatibility/After/Workbench.Migration.After.csproj) · [草稿样本](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DraftSaveWorkbench/MigrationAndCompatibility/Fixtures/draft-v1.json)
+两份工程都以 `net10.0` 为目标，在 macOS arm64 上使用 SDK `10.0.403` 和运行时 `10.0.14` 构建。应用自己保存订单号、名称与主题偏好。两种 JSON 格式是本例的业务文件约定。实际应用若把 AtomUI 主题 XML 单独存盘，需要另外核对该主题文件的版本与转换步骤。[旧版项目文件](https://github.com/AtomUI/AtomUIProgrammingBible/blob/9b475af813c3d07a3c995f2f1b8c47b0e93d9fca/samples/DraftSaveWorkbench/MigrationAndCompatibility/Before/Workbench.Migration.Before.csproj) · [新版项目文件](https://github.com/AtomUI/AtomUIProgrammingBible/blob/9b475af813c3d07a3c995f2f1b8c47b0e93d9fca/samples/DraftSaveWorkbench/MigrationAndCompatibility/After/Workbench.Migration.After.csproj) · [草稿样本](https://github.com/AtomUI/AtomUIProgrammingBible/blob/9b475af813c3d07a3c995f2f1b8c47b0e93d9fca/samples/DraftSaveWorkbench/MigrationAndCompatibility/Fixtures/draft-v1.json)
 
 把旧版制品、当前依赖和原始数据放在可单独取回的位置。回验计划至少覆盖一条已经在旧版可用的业务路径。本例核对进入订单、显示实际主题、编辑并保存草稿和重新打开，并用同一套动作对照两个发布物。使用 DataGrid 或自定义主题的应用，还应从对应发行指南挑选会影响该业务路径的操作。
 
@@ -32,14 +32,14 @@ title: 迁移与兼容性
 | `6.3.2` | 生成启动清单升级，语言专用隐式主题改为类型键。使用 Alibaba 字族的应用核对独立字体包与注册方法。 | 同步更新 Generator 和消费项目，重新生成启动登记。已有隐式主题、字体或翻译的项目按实际引用核对。 [迁移指南](https://github.com/AtomUI/AtomUI/blob/v6.3.2/docs/releases/6.3.2-api-changes.zh-CN.md) |
 | `6.3.3` | Avalonia `12.2.1`，生成登记类型标识随包版本变化。 | 同步还原、重建并发布。依赖旧生成登记的应用及自定义包要按目标版本重建。 [迁移指南](https://github.com/AtomUI/AtomUI/blob/v6.3.3/docs/releases/6.3.3-api-changes.zh-CN.md) |
 
-旧版从草稿读出已校验的 `algorithms`，创建主题配置，并在启用桌面控件时传入它。[旧版完整启动代码](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DraftSaveWorkbench/MigrationAndCompatibility/Before/Program.cs)
+旧版从草稿读出已校验的 `algorithms`，创建主题配置，并在启用桌面控件时传入它。[旧版完整启动代码](https://github.com/AtomUI/AtomUIProgrammingBible/blob/9b475af813c3d07a3c995f2f1b8c47b0e93d9fca/samples/DraftSaveWorkbench/MigrationAndCompatibility/Before/Program.cs)
 
 ```csharp
 var algorithms = draft.Algorithms.Select(Enum.Parse<ThemeAlgorithm>).ToArray();
 var theme = new ThemeConfigBuilder().WithAlgorithms(algorithms).Build();
 ```
 
-新版先校验 JSON，再将明暗和密度映射到 `ThemeAppearance` 与 `DesignDensity` 的公共值。`DesignDensity` 是值类型，示例直接选择它的 `Default` 或 `Compact`。启动时用 `ThemeSelection` 应用这两个设置，并调用 `UseDesktopControls()` 和 `UseAntDesign(language => language.AddDesktopControls())`。[新版完整启动代码](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DraftSaveWorkbench/MigrationAndCompatibility/After/Program.cs)
+新版先校验 JSON，再将明暗和密度映射到 `ThemeAppearance` 与 `DesignDensity` 的公共值。`DesignDensity` 是值类型，示例直接选择它的 `Default` 或 `Compact`。启动时用 `ThemeSelection` 应用这两个设置，并调用 `UseDesktopControls()` 和 `UseAntDesign(language => language.AddDesktopControls())`。[新版完整启动代码](https://github.com/AtomUI/AtomUIProgrammingBible/blob/9b475af813c3d07a3c995f2f1b8c47b0e93d9fca/samples/DraftSaveWorkbench/MigrationAndCompatibility/After/Program.cs)
 
 ```csharp
 var appearance = draft.Theme.Appearance == "Dark" ? ThemeAppearance.Dark : ThemeAppearance.Light;
@@ -49,7 +49,7 @@ var theme = ThemeSelection.Of<AntDesignLanguage>()
     .WithDensity(density);
 ```
 
-转换程序保留订单号和已保存名称，从旧算法列表提取明暗与密度，写出 `schemaVersion: 2` 的独立文件。`overwrite: false` 让转换对已存在的输出路径报错，便于识别那里的既有数据。[完整数据校验和转换代码](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DraftSaveWorkbench/MigrationAndCompatibility/Shared/DraftStore.cs)
+转换程序保留订单号和已保存名称，从旧算法列表提取明暗与密度，写出 `schemaVersion: 2` 的独立文件。`overwrite: false` 让转换对已存在的输出路径报错，便于识别那里的既有数据。[完整数据校验和转换代码](https://github.com/AtomUI/AtomUIProgrammingBible/blob/9b475af813c3d07a3c995f2f1b8c47b0e93d9fca/samples/DraftSaveWorkbench/MigrationAndCompatibility/Shared/DraftStore.cs)
 
 ```csharp
 var original = ReadLegacy(oldFile);
@@ -74,7 +74,7 @@ dotnet publish After -c Release -r osx-arm64 --self-contained true \
   -p:RuntimeFrameworkVersion=10.0.14 -o ../artifacts/migration/osx-arm64/After
 ```
 
-从发布目录启动旧版，使用样本的工作副本。把订单名称改为「办公耗材（基线）」，将焦点移到「保存」并按空格。看到 `已保存：办公耗材（基线）` 与 `实际主题：Dark / Compact` 后关闭窗口。[完整共用窗口](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DraftSaveWorkbench/MigrationAndCompatibility/Shared/DraftWindow.cs)
+从发布目录启动旧版，使用样本的工作副本。把订单名称改为「办公耗材（基线）」，将焦点移到「保存」并按空格。看到 `已保存：办公耗材（基线）` 与 `实际主题：Dark / Compact` 后关闭窗口。[完整共用窗口](https://github.com/AtomUI/AtomUIProgrammingBible/blob/9b475af813c3d07a3c995f2f1b8c47b0e93d9fca/samples/DraftSaveWorkbench/MigrationAndCompatibility/Shared/DraftWindow.cs)
 
 ```sh
 publish_root=$(cd ../artifacts/migration/osx-arm64 && pwd)

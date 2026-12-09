@@ -2,13 +2,13 @@
 
 Harbor 派生自 Ant Design，复用第 33 章的草稿保存栏、取值包和保存命令。这个目录增加了 Harbor 语言包、Harbor 取值包及 Cedar 主题、字体与图标资源程序集、独立简体中文翻译包，以及消费端和测试项目。
 
-从上一级 `DraftSaveWorkbench/` 打包第 33 章的控件和取值，然后进入本目录。
+先在同级的 `samples/DraftSaveWorkbench/` 打包第 33 章的控件和取值，再进入本目录。两个示例共用 `samples/artifacts/packages/` 本地源。
 
 ```sh
-mkdir -p artifacts/packages
-dotnet pack Workbench.Extensions.Controls -c Release -o artifacts/packages
-dotnet pack Workbench.Extensions.Controls.Themes.AntDesign -c Release -o artifacts/packages
-cd DesignLanguageAndResources
+mkdir -p ../artifacts/packages
+dotnet pack Workbench.Extensions.Controls -c Release -o ../artifacts/packages
+dotnet pack Workbench.Extensions.Controls.Themes.AntDesign -c Release -o ../artifacts/packages
+cd ../DesignLanguageAndResources
 dotnet pack Workbench.Extensions.DesignLanguages.Harbor -c Release -o ../artifacts/packages
 dotnet pack Workbench.Extensions.Controls.Themes.Harbor -c Release -o ../artifacts/packages
 dotnet pack Workbench.Extensions.Resources -c Release -o ../artifacts/packages

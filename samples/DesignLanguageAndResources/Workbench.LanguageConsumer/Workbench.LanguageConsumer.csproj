@@ -5,7 +5,7 @@
         <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     </PropertyGroup>
     <ItemGroup>
-        <Compile Include="../../Workbench.Consumer/DraftViewModel.cs" Link="DraftViewModel.cs" />
+        <Compile Include="../../DraftSaveWorkbench/Workbench.Consumer/DraftViewModel.cs" Link="DraftViewModel.cs" />
         <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
         <PackageReference Include="AtomUI.Generator" Version="6.3.3" PrivateAssets="all" />
         <PackageReference Include="Workbench.Extensions.Controls.Themes.Harbor" Version="1.0.0" />

@@ -1,0 +1,42 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:ShippingChecklist"
+        x:Class="ShippingChecklist.MainWindow"
+        x:DataType="local:ShippingChecklistViewModel"
+        Title="发货核对单"
+        Width="720" Height="520" MinWidth="620" MinHeight="520">
+    <Grid Margin="24" RowDefinitions="Auto,Auto,*,Auto,Auto" RowSpacing="14">
+        <StackPanel Spacing="4">
+            <TextBlock FontSize="24" FontWeight="SemiBold" Text="发货核对单" />
+            <TextBlock Classes="shipping-secondary" Text="ORD-1001 · 办公耗材" />
+        </StackPanel>
+
+        <TextBlock Grid.Row="1" FontWeight="SemiBold" Text="核对明细" />
+        <ItemsControl Grid.Row="2" ItemsSource="{Binding Items}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="local:ChecklistItem">
+                    <Grid ColumnDefinitions="140,*,100" Margin="8,0,8,10">
+                        <TextBlock Text="{Binding Item}" />
+                        <TextBlock Grid.Column="1" Text="{Binding Detail}" />
+                        <TextBlock Grid.Column="2" Text="{Binding Status}" />
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <StackPanel Grid.Row="3" Spacing="6">
+            <TextBlock Text="发货备注" />
+            <TextBox x:Name="NoteBox" AutomationProperties.Name="发货备注"
+                     Text="{Binding DraftNote, Mode=TwoWay}" PlaceholderText="填写交接备注" />
+        </StackPanel>
+
+        <Grid Grid.Row="4" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <TextBlock x:Name="SaveStatus" VerticalAlignment="Center"
+                       Classes="shipping-secondary" Text="{Binding SaveStatus}" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button x:Name="ClearButton" Content="清空备注" Command="{Binding ClearCommand}" />
+                <Button x:Name="SaveButton" Content="保存备注" Command="{Binding SaveCommand}" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

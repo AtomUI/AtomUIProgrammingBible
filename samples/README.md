@@ -1,0 +1,12 @@
+# 手册示例
+
+每个一级示例目录包含完整源码、项目文件和运行说明。需要一起构建或用于接入前后对照的工程保存在同一个示例目录。
+
+| 示例 | 用途 |
+| --- | --- |
+| [ExistingApplication](ExistingApplication/README.md) | 第 3 章，在已有 Avalonia 发货核对单中接入 AtomUI。 |
+| [DraftSaveWorkbench](DraftSaveWorkbench/README.md) | 第 33 章，编写并验证草稿保存栏控件包。 |
+| [DesignLanguageAndResources](DesignLanguageAndResources/README.md) | 第 34、35 章，制作设计语言及资源包，并发布消费应用。 |
+| [MigrationAndCompatibility](MigrationAndCompatibility/README.md) | 第 36 章，验证两个发行版本之间的草稿迁移、保存与回退。 |
+
+这些工程共用本目录的 `global.json` 和 `NuGet.Config`。本地样例包及发布物放在 `artifacts/`，NuGet 缓存放在 `.packages/`。

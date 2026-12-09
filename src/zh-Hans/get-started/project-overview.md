@@ -46,7 +46,7 @@ AtomUI 提供 Ant Design、PrimeNG 和 Shadcn 三种平级的设计语言。为�
 ## 1.6 开发者资源
 
 - **新建桌面应用。** 从空目录安装模板和控件包，打开窗口并验证 AtomUI 按钮。[安装 Avalonia 和 AtomUI](./installation.md)
-- **接入已有项目。** 从应用的 `AppBuilder` 入手，按所选语言加入取值包，根据界面需要启用 DataGrid 等可选控件。[启用 AtomUI 库](https://github.com/AtomUI/AtomUI/blob/v6.3.3/README.zh-CN.md#启用-atomui-库)
+- **接入已有项目。** 从应用的 `AppBuilder` 入手，保留原有主题和视图模型，按需接入桌面控件与 DataGrid。[接入已有项目](./existing-application.md)
 - **查看可运行示例。** 在桌面 Gallery 中体验控件及其状态，在手册示例库查看独立工程的源码与依赖。[运行桌面 Gallery](https://github.com/AtomUI/AtomUI/blob/v6.3.3/README.zh-CN.md#体验所有控件) · [手册示例](https://github.com/AtomUI/AtomUI.ManualExamples)
 - **查询 API 或升级信息。** 先核对应用引用的 AtomUI 版本，再查 API 或版本变更。[API Reference](https://www.atomui.net/reference/AtomUIOSS/6.0-snapshot) · [框架发布记录](https://github.com/AtomUI/AtomUI/releases)
 

@@ -132,4 +132,4 @@ public partial class MainWindow : Window
 > [!NOTE]
 > 核对状态只保存在当前窗口中。关闭应用再打开时，会从空清单开始。
 
-需要将控件用到自己的应用时，可以从[项目入门的已有项目路径](./index.md)继续。
+需要将控件用到自己的应用时，可以从[接入已有项目](./existing-application.md)继续。

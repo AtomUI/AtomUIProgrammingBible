@@ -4,7 +4,7 @@ title: 发布与裁剪
 
 从[第 33 章的草稿保存栏](./custom-control-package.md)和[第 34 章的消费应用](./design-language-and-resource-packs.md)继续，把 `Workbench.LanguageConsumer` 发布成三种桌面产物。在输出目录直接启动，对照同一笔 `ORD-1001` 验证裁剪后还能切换 Cedar、读到中文译文并保存草稿。
 
-本文以 .NET SDK `10.0.403`、运行时及 ILCompiler `10.0.14`、AtomUI `6.3.3`、Avalonia `12.2.1` 为例，目标为 `osx-arm64`。实际宿主是 macOS 27.2.1 arm64，NativeAOT 构建使用 Xcode 26.6。先按第 33、34 章命令准备六个本地 NuGet 包，再进入 `samples/DraftSaveWorkbench/DesignLanguageAndResources/`。[完整消费应用源码](https://github.com/AtomUI/AtomUIProgrammingBible/tree/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.LanguageConsumer)
+本文以 .NET SDK `10.0.403`、运行时及 ILCompiler `10.0.14`、AtomUI `6.3.3`、Avalonia `12.2.1` 为例，目标为 `osx-arm64`。实际宿主是 macOS 27.2.1 arm64，NativeAOT 构建使用 Xcode 26.6。先按第 33、34 章命令准备六个本地 NuGet 包，再进入 `samples/DesignLanguageAndResources/`。[完整消费应用源码](https://github.com/AtomUI/AtomUIProgrammingBible/tree/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.LanguageConsumer)
 
 ## 35.1 桌面发布
 
@@ -27,7 +27,7 @@ title: 发布与裁剪
 | `Trimmed.pubxml` | `true` | `full` | `false` | `false` |
 | `NativeAot.pubxml` | `true` | `full` | `true` | `false` |
 
-先发布普通自包含版本，建立相同包、数据和主题操作的运行基线。每轮将 `-o` 指向本轮的空目录。示例目录下的 `artifacts/` 用于保存本地验证包和发布输出。
+先发布普通自包含版本，建立相同包、数据和主题操作的运行基线。每轮将 `-o` 指向本轮的空目录。`samples/artifacts/` 用于保存本地验证包和发布输出。
 
 ```sh
 dotnet publish Workbench.LanguageConsumer -c Release -r osx-arm64 \

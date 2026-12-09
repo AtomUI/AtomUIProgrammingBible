@@ -4,7 +4,7 @@ title: 设计语言与资源包
 
 沿用[第 33 章的草稿保存栏](./custom-control-package.md)和 `ORD-1001`，为同一个 `DraftSaveBar` 增加派生语言 Harbor、具名主题 Cedar 和双语文案。用独立应用安装这些包，在同一窗口切换外观与界面语言，再点击一次「保存」。看到间距、文字和保存次数各自按预期更新，就可以确认配置进入了实际控件。
 
-示例使用 AtomUI `6.3.3`、Avalonia `12.2.1` 和 `net10.0`。源码在手册仓库的 `samples/DraftSaveWorkbench/DesignLanguageAndResources/`。父目录的控件包、Ant Design 取值包、`DraftViewModel.cs` 和本地 `NuGet.Config` 由第 33 章提供。本章继续使用版本 `1.0.0` 的本地示例包。正文的代码为关键片段，完整文件见各处源码链接。[获取完整示例](https://github.com/AtomUI/AtomUIProgrammingBible/tree/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources)
+示例使用 AtomUI `6.3.3`、Avalonia `12.2.1` 和 `net10.0`。源码在手册仓库的 `samples/DesignLanguageAndResources/`。控件包、Ant Design 取值包与 `DraftViewModel.cs` 由同级的第 33 章示例提供。各示例共用 `samples/NuGet.Config`。本章继续使用版本 `1.0.0` 的本地示例包。正文的代码为关键片段，完整文件见各处源码链接。[获取完整示例](https://github.com/AtomUI/AtomUIProgrammingBible/tree/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources)
 
 | 包或项目 | 负责的内容 | 消费入口 |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ title: 设计语言与资源包
 
 Harbor 继承 Ant Design 的桌面推导，把默认主色种子设为 `#3156C8`。它保留默认风格，声明 `Default` 和 `Compact` 两种密度，并用语言 Token `ActionGap` 表达草稿说明与主操作的距离。在常规密度下取 20 DIP，紧凑密度下取 14 DIP。明暗仍由选择中的 `Appearance` 传入基语言，本文的可复现对照固定为亮色。
 
-创建 `DesignLanguageAndResources/Directory.Build.props`，让下面的包和消费工程统一使用目标框架与包版本。同目录的 `README.md` 用作 NuGet 包的运行说明。 [完整 Directory.Build.props](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Directory.Build.props)
+示例根目录的 `Directory.Build.props` 为下列包和消费工程统一设置目标框架与包版本。同目录的 `README.md` 用作 NuGet 包的运行说明。 [完整 Directory.Build.props](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Directory.Build.props)
 
 在此目录下创建 `Workbench.Extensions.DesignLanguages.Harbor/Workbench.Extensions.DesignLanguages.Harbor.csproj`。 [完整 Workbench.Extensions.DesignLanguages.Harbor.csproj](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.Extensions.DesignLanguages.Harbor/Workbench.Extensions.DesignLanguages.Harbor.csproj)
 
@@ -153,13 +153,13 @@ public enum WorkbenchLangResourceKind
 
 ### 在独立应用中验证
 
-使用 .NET 10 SDK。在第 33 章的 `samples/DraftSaveWorkbench/` 中先打包控件与 Ant Design 取值，再进入第 34 章示例目录完成其余打包。两章共用 `artifacts/packages/` 本地源和包版本。
+使用 .NET 10 SDK。在第 33 章的 `samples/DraftSaveWorkbench/` 中先打包控件与 Ant Design 取值，再进入第 34 章示例目录完成其余打包。两章共用 `samples/artifacts/packages/` 本地源和包版本。
 
 ```sh
-mkdir -p artifacts/packages
-dotnet pack Workbench.Extensions.Controls -c Release -o artifacts/packages
-dotnet pack Workbench.Extensions.Controls.Themes.AntDesign -c Release -o artifacts/packages
-cd DesignLanguageAndResources
+mkdir -p ../artifacts/packages
+dotnet pack Workbench.Extensions.Controls -c Release -o ../artifacts/packages
+dotnet pack Workbench.Extensions.Controls.Themes.AntDesign -c Release -o ../artifacts/packages
+cd ../DesignLanguageAndResources
 dotnet pack Workbench.Extensions.DesignLanguages.Harbor -c Release -o ../artifacts/packages
 dotnet pack Workbench.Extensions.Controls.Themes.Harbor -c Release -o ../artifacts/packages
 dotnet pack Workbench.Extensions.Resources -c Release -o ../artifacts/packages

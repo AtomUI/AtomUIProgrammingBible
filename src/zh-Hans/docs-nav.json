@@ -23,6 +23,10 @@
                 {
                     "text": "第一个应用",
                     "path": "first-application.md"
+                },
+                {
+                    "text": "接入已有项目",
+                    "path": "existing-application.md"
                 }
             ]
         },

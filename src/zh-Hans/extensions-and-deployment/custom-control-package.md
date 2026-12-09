@@ -160,14 +160,14 @@ public static DesignLanguageBuilder<AntDesignLanguage> AddWorkbenchControls(
 
 ### 打包并安装到独立应用
 
-在示例根目录新建 `NuGet.Config`。源映射使 `Workbench.Extensions.*` 从本地 `artifacts/packages` 获取，其余依赖走 NuGet.org。`.packages` 将示例缓存放在工程自己的目录内，便于识别本次安装的包。 [完整 NuGet.Config](https://github.com/AtomUI/AtomUIProgrammingBible/blob/1047648ab9a1c58a005f3b0fab1f6ada9ef04faf/examples/CustomControlPackage/NuGet.Config)
+`samples/NuGet.Config` 为示例配置共用的本地包源和缓存。源映射使 `Workbench.Extensions.*` 从 `samples/artifacts/packages/` 获取，其余依赖走 NuGet.org。 [完整 NuGet.Config](https://github.com/AtomUI/AtomUIProgrammingBible/blob/1047648ab9a1c58a005f3b0fab1f6ada9ef04faf/examples/CustomControlPackage/NuGet.Config)
 
 用 .NET 10 SDK 生成两个包。本章用 SDK `10.0.403` 验证。
 
 ```sh
-mkdir -p artifacts/packages
-dotnet pack Workbench.Extensions.Controls -c Release -o artifacts/packages
-dotnet pack Workbench.Extensions.Controls.Themes.AntDesign -c Release -o artifacts/packages
+mkdir -p ../artifacts/packages
+dotnet pack Workbench.Extensions.Controls -c Release -o ../artifacts/packages
+dotnet pack Workbench.Extensions.Controls.Themes.AntDesign -c Release -o ../artifacts/packages
 ```
 
 看到 `Workbench.Extensions.Controls.1.0.0.nupkg` 和 `Workbench.Extensions.Controls.Themes.AntDesign.1.0.0.nupkg` 后，创建 `Workbench.Consumer/Workbench.Consumer.csproj`。应用只需引用取值包，NuGet 会传递安装控件包。这样可以直接验证打包后交给使用者的制品。 [完整 Workbench.Consumer.csproj](https://github.com/AtomUI/AtomUIProgrammingBible/blob/1047648ab9a1c58a005f3b0fab1f6ada9ef04faf/examples/CustomControlPackage/Workbench.Consumer/Workbench.Consumer.csproj)

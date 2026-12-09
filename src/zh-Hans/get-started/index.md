@@ -26,6 +26,6 @@ title: 项目入门
 dotnet list MyApp.csproj package --include-transitive
 ```
 
-完成包引用和启动注册后，在原视图里新增一个 AtomUI 按钮，绑定现有命令。打开原窗口，连续操作原有控件和新按钮，确认命令仍触发预期动作。需要数据表格或颜色选择时，再启用对应可选包与取值包。[设计语言包指南](https://github.com/AtomUI/AtomUI/blob/v6.3.3/docs/guides/theming/design-language-packages.md)
+用同一张发货核对单对照接入前后，保留已有 Fluent 资源与保存命令，再使用 AtomUI 窗口、按钮和可选 DataGrid。[接入已有项目](./existing-application.md)
 
 如果还在比较设计语言、控件包或桌面与移动端的边界，可以先读[项目概览](./project-overview.md)。

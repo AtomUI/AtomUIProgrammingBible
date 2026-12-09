@@ -1,0 +1,14 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ShippingChecklist.App"
+             RequestedThemeVariant="Light">
+    <Application.Resources>
+        <SolidColorBrush x:Key="Shipping.SecondaryText">#526277</SolidColorBrush>
+    </Application.Resources>
+    <Application.Styles>
+        <FluentTheme />
+        <Style Selector="TextBlock.shipping-secondary">
+            <Setter Property="Foreground" Value="{DynamicResource Shipping.SecondaryText}" />
+        </Style>
+    </Application.Styles>
+</Application>
