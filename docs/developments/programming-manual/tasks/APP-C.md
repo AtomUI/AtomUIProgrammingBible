@@ -9,7 +9,7 @@
 
 ## 交付
 
-写 `appendices/platforms-and-hosts.md`。先按桌面窗口、单视图和独立 AtomUI.Mobile 拟定矩阵，随后纳入对应平台的窗口装饰、焦点、输入和验证记录。
+写 `appendices/platforms-and-hosts.md`。先按桌面窗口、单视图和独立 AtomUI.Mobile 拟定矩阵，随后纳入对应平台的窗口装饰、焦点、输入，以及[桌面场景表](../control-demo-plan.md#必须桌面运行的场景)中与宿主选择有关的已验系统行为。
 
 ## 验收
 

@@ -23,15 +23,19 @@
 
 ## 必须桌面运行的场景
 
-| 场景 | 主讲节 | 实际环境与判据 |
-| --- | --- | --- |
-| 窗口、标题栏和激活 | 23.1、23.3 | Window、WindowTitleBar、ReactiveWindow 及标题栏按钮。验证真实系统命令、窗口状态、焦点以及 ViewModel 激活和关闭。MacStandardWindowButtons 在 macOS 上验。 |
-| 启动窗口与主窗交接 | 23.2 | Splash 内容、SplashWindow 和启动进度。浏览器可预览内嵌内容，独立启动窗、失败行为和主窗口交接从实际桌面启动。 |
-| 原生 Popup 与独立预览窗 | 10.1、17.5、22.1–22.2 | 原生菜单、提示、弹层以及独立图像预览窗从对应桌面宿主取证，保留锚点、屏幕边界和关闭后的焦点。 |
-| 独立模态对话框和跨窗口反馈 | 21.5、22.6 | 覆盖层基础在线。独立 Dialog 或 MessageBox 窗口、模态所有者、遮罩和焦点归还，以及多个桌面窗口的 Message、Notification 所属关系分别实测。 |
-| 操作系统文件选择与外部拖放 | 15.1–15.2 | 桌面验证真实文件及文件夹选择器、外部文件拖放与取消。浏览器队列、进度和重试用可控传输或宿主支持的文件来源。 |
-| 系统剪贴板、输入法与外部导航 | 9.3、11.1、11.5、17.1、20.4 | 需要证明与其他应用或 OS 服务互通时，走真实系统边界，例如从外部应用粘贴合成验证码、把单元格复制到另一应用，以及确认默认浏览器接收外链。 |
-| 物理缩放 | 8.4 | 文稿若讲 PixelAlignedBorder 在实际桌面缩放下的效果，记录对应系统、缩放与实际渲染。 |
+主讲节作者交出小节草稿、操作起点、预期结果和正文拟说明的系统。下表给出示例宿主与对应的签收卡。普通桌面示例可随章稿改用其他宿主，同时更新该行的系统和卡号。涉及多个系统的结论由各自平台卡分别签收，章节及附录 C 引用卡内记录。
+
+| 场景 | 主讲节 | 拟取证的系统与签收卡 | 读者应能观察到什么 |
+| --- | --- | --- | --- |
+| 窗口、标题栏与激活 | 23.1、23.3 | [Windows](tasks/PLAT-WIN.md)、[Linux](tasks/PLAT-LINUX.md)、[macOS](tasks/PLAT-MAC.md) 各验本系统，`MacStandardWindowButtons` 归 macOS | 操作真实标题栏，核对系统命令、窗口状态与焦点，以及 ReactiveWindow 的激活、关闭和订阅释放。 |
+| 启动窗与主窗交接 | 23.2 | [Windows](tasks/PLAT-WIN.md)、[Linux](tasks/PLAT-LINUX.md)、[macOS](tasks/PLAT-MAC.md) 各验本系统 | 从真实桌面启动，观察进度、启动失败时的窗口状态和成功时向主窗口的交接。 |
+| 原生弹层与独立预览窗 | 10.1、17.5、22.1–22.2 | macOS 示例，[PLAT-MAC](tasks/PLAT-MAC.md) | 从菜单、提示或预览的触发位置打开，核对锚点、屏幕边界、独立预览窗的置顶与所属窗口，以及关闭后焦点的去向。 |
+| 独立模态窗口与跨窗口反馈 | 21.5、22.6 | macOS 示例，[PLAT-MAC](tasks/PLAT-MAC.md) | 对话框或消息框打开后核对所有者、遮罩和返回结果，关闭后焦点归还。两个窗口的 Message、Notification 各出现在预定宿主，并随其清理。 |
+| 文件选择与外部拖放 | 15.1–15.2 | Windows 示例，[PLAT-WIN](tasks/PLAT-WIN.md) | 用系统文件或文件夹选择器选取样本，从文件管理器拖入并核对队列，再取消一次选择并核对队列。 |
+| 系统剪贴板与输入法 | 11.1、11.5、17.1、20.4 | Windows 示例，[PLAT-WIN](tasks/PLAT-WIN.md) | 用系统输入法组合并确认文本，从另一应用粘贴合成验证码。把所选文本、已知订单单元格分别复制到另一应用，核对粘贴值。 |
+| 外部导航 | 9.3、17.1 | Linux 示例，[PLAT-LINUX](tasks/PLAT-LINUX.md) | 激活链接，核对系统默认浏览器收到的目标地址。 |
+| 物理缩放 | 8.4 | 正文涉及实机缩放时采用 Windows 示例，[PLAT-WIN](tasks/PLAT-WIN.md) | 记录系统与缩放设置，在实际渲染中检查 PixelAlignedBorder 的边界。 |
+| 订单编辑的键盘与可访问名称 | 31.2–31.3 | macOS 示例，[PLAT-MAC](tasks/PLAT-MAC.md) | 按 [CH-31](tasks/CH-31.md#验收) 操作，记录辅助功能工具读到的按钮和字段名称、保存后的行值及焦点位置。 |
 
 宿主依据来自 `v6.3.3` 的 `src/AtomUI.Desktop.Controls/Dialog/Dialog.Lifecycle.cs`、`ImagePreviewer/AbstractImagePreviewer.cs`、`Popup/Popup.cs` 和 `Upload/IUploadStorageProviderAdapter.cs`，以及 `src/AtomUI.Controls/Splash/SplashWindow.cs`、`src/AtomUI.Desktop.Controls/Window/ReactiveWindow.cs`。Dialog 在缺少原生窗口能力时改用 Overlay。ImagePreviewer 与 Popup 也有相应的覆盖层路径。Browser Gallery 在同一个视图入口加载基础控件、Extras、ColorPicker 与 DataGrid。这里的在线项是待验证候选，Gallery 的包注册可用于准备环境。
 
