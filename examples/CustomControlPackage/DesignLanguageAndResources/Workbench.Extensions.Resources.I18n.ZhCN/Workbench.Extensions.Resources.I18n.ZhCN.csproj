@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <Description>Static Simplified Chinese translations for the workbench.</Description>
+        <IncludeBuildOutput>false</IncludeBuildOutput>
+        <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+        <AtomUIBuildLanguagePackage>true</AtomUIBuildLanguagePackage>
+        <AtomUILanguageTag>zh-CN</AtomUILanguageTag>
+        <AtomUILanguageModuleId>Workbench.Extensions.Resources</AtomUILanguageModuleId>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="../Workbench.Extensions.Resources/Workbench.Extensions.Resources.csproj" />
+        <PackageReference Include="AtomUI.Generator" Version="6.3.3" PrivateAssets="all" />
+    </ItemGroup>
+</Project>

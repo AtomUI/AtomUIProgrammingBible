@@ -1,0 +1,33 @@
+<atom:Window xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:ext="using:Workbench.Extensions.Controls"
+             xmlns:res="using:Workbench.Extensions.Resources"
+             xmlns:vm="using:Workbench.Consumer"
+             x:Class="Workbench.LanguageConsumer.MainWindow"
+             x:DataType="vm:DraftViewModel"
+             Title="Workbench · Theme and resources"
+             Width="620" Height="310">
+    <StackPanel Margin="24" Spacing="16">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+            <res:DraftMark x:Name="HeaderIcon" Width="24" Height="24"
+                           AutomationProperties.AccessibilityView="Raw" />
+            <TextBlock x:Name="DraftTitle" FontSize="22" VerticalAlignment="Center"
+                       Text="{res:WorkbenchLangResource DraftTitle}" />
+        </StackPanel>
+        <TextBlock x:Name="OrderNumber" FontFamily="fonts:WorkbenchInter#Inter" Text="ORD-1001" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <atom:Button Content="Ant Design" Click="OnAntDesign" />
+            <atom:Button Content="Harbor" Click="OnHarbor" />
+            <atom:Button Content="Cedar · Compact" Click="OnCedar" />
+            <atom:Button Content="English" Click="OnEnglish" />
+            <atom:Button Content="简体中文" Click="OnChinese" />
+        </StackPanel>
+
+        <ext:DraftSaveBar x:Name="SaveBar" Caption="ORD-1001"
+                          SaveText="{res:WorkbenchLangResource Save}"
+                          Command="{Binding SaveCommand}" />
+        <TextBlock x:Name="SaveStatus" Text="{Binding SaveCount, StringFormat='Count: {0}'}" />
+        <TextBlock x:Name="ThemeStatus" Text="Ant Design" TextWrapping="Wrap" />
+    </StackPanel>
+</atom:Window>

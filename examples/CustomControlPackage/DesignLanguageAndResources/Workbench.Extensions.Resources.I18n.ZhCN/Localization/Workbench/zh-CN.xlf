@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="2.1" srcLang="en-US" trgLang="zh-CN" xmlns="urn:oasis:names:tc:xliff:document:2.0">
+  <file id="Workbench.Extensions.Resources.WorkbenchLangResourceKind">
+    <unit id="DraftTitle">
+      <segment>
+        <source>Order draft</source>
+        <target state="final">订单草稿</target>
+      </segment>
+    </unit>
+    <unit id="Save">
+      <segment>
+        <source>Save</source>
+        <target state="final">保存</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

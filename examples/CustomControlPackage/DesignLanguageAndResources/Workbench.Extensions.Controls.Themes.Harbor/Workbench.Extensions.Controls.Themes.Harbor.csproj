@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <Description>DraftSaveBar values and the Cedar theme for Harbor.</Description>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="../Workbench.Extensions.DesignLanguages.Harbor/Workbench.Extensions.DesignLanguages.Harbor.csproj" />
+        <PackageReference Include="Workbench.Extensions.Controls.Themes.AntDesign" Version="1.0.0" />
+        <PackageReference Include="AtomUI.Generator" Version="6.3.3" PrivateAssets="all" />
+        <AtomUIThemeDefinition Include="Themes/Cedar.theme.xml" />
+    </ItemGroup>
+</Project>

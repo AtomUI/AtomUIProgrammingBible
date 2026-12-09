@@ -15,3 +15,5 @@ dotnet run --project Workbench.Consumer -c Release
 点击桌面窗口里的「保存」，计数从 0 变为 1。测试使用同一个窗口与启动注册，通过一次指针点击验证计数、事件和控件样式。
 
 重新打包已安装的示例包时，使用新的版本号。同步更新两个包项目的 `Version` 与消费项目中的取值包版本，再按相同顺序打包和运行。
+
+第 34 章沿用本目录的控件包、Ant Design 取值包和保存命令。派生语言、资源包和消费验证工程位于 [DesignLanguageAndResources](DesignLanguageAndResources/README.md)。
