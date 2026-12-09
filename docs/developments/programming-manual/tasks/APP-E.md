@@ -9,7 +9,7 @@
 
 ## 交付
 
-写 `appendices/terms-and-versions.md`。汇总术语、AtomUI 与 Avalonia 版本配对及历史手册、迁移入口。候选确认时登记实际对齐的版本及对应手册提交，由 BOOK-03 在交接记录绑定不可变提交或指向已成文的基线提交。
+写 `appendices/terms-and-versions.md`。汇总术语、历史手册和迁移入口。引用 BASE-01 登记的 AtomUI 框架 SHA、实际包版本或源码构建方式及配套 Avalonia 版本。候选确认时另记对应手册提交，由 BOOK-03 在交接记录绑定不可变提交或指向已成文的基线提交。
 
 ## 验收
 

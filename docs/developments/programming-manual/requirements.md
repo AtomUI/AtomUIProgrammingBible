@@ -6,12 +6,13 @@
 
 | 来源 | 核对版本与用途 |
 | --- | --- |
-| [本仓库编写与交付规范](../../manual-guidelines.md) | SHA-256 `4098fcee201a7b1ac9f192b3d3456b45da10a89c6fa065bffc2bde4a16885e64`。用于写作、资源、验收和站点交付。 |
+| [本仓库编写与交付规范](../../manual-guidelines.md) | SHA-256 `2b6ea8caea3c60362543677c3f02edbf77374d6d78aa529b5c398a09c4ba7413`。用于写作、资源、验收和站点交付。 |
 | AtomUI 本手册内容方案与独立目录 | `docs/developments/specs/2026-12-07-atomui-programming-manual.md` 和同目录 `2026-12-07-programming-manual-table-of-contents.md`，目录已定稿。以两者的篇章和小节逐项对照，加上五个附录和升级资料。 |
 | AtomUI 网站技术实施方案 | `docs/developments/specs/2026-12-07-atomui-manual-website-implementation.md`。用于 DocsKit、Showcase、教学图和候选联验。 |
 | AtomUI 升级页面规划及发行资料 | `docs/developments/plans/2026-12-07-programming-manual-upgrade-pages.md`。以已定位的 `v6.3.3@26058128edbaf83deb0116e916d0978ed78512ee` 下 `CHANGELOG.zh-CN.md`、版本指南和正式标签交叉核对。 |
 | AtomUI 生态通用规范与本地首验 | `docs/developments/specs/2026-12-08-product-manual-content-standard.md`、`2026-12-08-product-manual-delivery-standard.md`、`2026-12-08-product-manual-acceptance-cases.md`。本地首验据实复用。 |
 | 用户的旧稿处置与执行约束 | 旧手册内容全量退出新版。正文、代码片段与图重新制作，旧发布路径按新稿接入范围重写、迁移或移除。分支与工作目录按现有授权执行。 |
+| 用户指定的写作基线 | 现行用法取 AtomUI 仓库 `release/6.0` 分支在开写时的最新提交。按 R01 固定本轮框架快照，历史发行事实按 R09 追溯。 |
 | 用户的目录修订 | 变更日志前移，「AI 支持」作为一级专题紧接「项目入门」。按 AgentDocs、Skills、CLI、AI Controls 的实际可用能力编写。行业依据见 [UI 框架 AI 文档调研](ai-documentation-research.md)。 |
 | 本轮手册规划复核（2026-12-09） | 首批按钮、共用订单和原生操作的交接按 R05、R11 落实。四项读者补充见 R16–R19，分别纳入现有分类页和小节。 |
 
@@ -19,7 +20,7 @@
 
 | 编号 | 依据与适用范围 | 可判定结果 | 验收归属 |
 | --- | --- | --- | --- |
-| R01 | 本仓规范的产品范围与版本依据 | 写作者能取得本轮包与依赖，稿件基线能追溯发行源码。区分手册、NuGet、API 和案例身份。 | [BASE-01](tasks/BASE-01.md)。附录 E 写读者入口。 |
+| R01 | 本仓规范的产品范围与版本依据 | 每轮登记 AtomUI `release/6.0` 最新提交的完整 SHA。写作者能复现同一快照的代码和依赖，区分框架 SHA、手册提交、NuGet、API 和案例身份。 | [BASE-01](tasks/BASE-01.md)。附录 E 写读者入口。 |
 | R02 | 六篇定稿、目录修订与旧稿处置决定 | 六篇和 AI 专题合计 38 章、182 节，按[全书目录](table-of-contents.md)落位。首页前两项直达项目介绍与变更日志。变更日志在正文之前，AI 专题紧接「项目入门」，并可从「控件参考」直达会话界面。旧正文、代码和插图全量替换或移除。 | [BOOK-01](tasks/BOOK-01.md) 验导航和清理，[BASE-02](tasks/BASE-02.md) 供旧稿台账。 |
 | R03 | 内容方案的控件覆盖与包边界 | 每个适用公开类型有主讲节，使用旧名也能检索。包装类、宿主和配套取值不混淆。 | [BASE-03](tasks/BASE-03.md) 验能力映射，[APP-B](tasks/APP-B.md) 验读者检索。 |
 | R04 | 正文目录和本仓规范的文种 | 182 节各有作者、读者任务、内容位置和章级签收标准。代码给出文件落点，行为注明成立条件和结果。 | [正文任务索引](plan.md#正文任务)，各章签收自己的节。 |

@@ -9,7 +9,7 @@
 
 ## 交付
 
-写 `appendices/control-index.md`。从发行清单按中文名、.NET 类型名、Gallery 家族和仍有检索价值的旧名链接到主讲节。
+写 `appendices/control-index.md`。从 BASE-03 的快照类型清单按中文名、.NET 类型名、Gallery 家族和仍有检索价值的旧名链接到主讲节。
 
 ## 验收
 
