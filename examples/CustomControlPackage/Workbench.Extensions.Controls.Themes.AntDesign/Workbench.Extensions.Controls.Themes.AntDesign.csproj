@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <PackageId>Workbench.Extensions.Controls.Themes.AntDesign</PackageId>
+        <Version>1.0.0</Version>
+        <Description>草稿保存栏在 Ant Design 下的取值。</Description>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../Workbench.Extensions.Controls/Workbench.Extensions.Controls.csproj" />
+        <PackageReference Include="AtomUI.Desktop.Controls.Themes.AntDesign" Version="6.3.3" />
+        <PackageReference Include="AtomUI.Generator" Version="6.3.3" PrivateAssets="all" />
+        <None Include="../README.md" Pack="true" PackagePath="/" />
+    </ItemGroup>
+</Project>

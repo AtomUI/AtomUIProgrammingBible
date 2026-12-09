@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <PackageId>Workbench.Extensions.Controls</PackageId>
+        <Version>1.0.0</Version>
+        <Description>AtomUI 手册第 33 章的草稿保存栏控件。</Description>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="AtomUI.Desktop.Controls" Version="6.3.3" />
+        <PackageReference Include="AtomUI.Generator" Version="6.3.3" PrivateAssets="all" />
+        <None Include="../README.md" Pack="true" PackagePath="/" />
+    </ItemGroup>
+</Project>

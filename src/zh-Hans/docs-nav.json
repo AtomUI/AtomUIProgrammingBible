@@ -55,6 +55,15 @@
                     "path": "order-workbench/async-operations-and-feedback.md"
                 }
             ]
+        },
+        {
+            "text": "扩展与发布",
+            "items": [
+                {
+                    "text": "自定义控件包",
+                    "path": "extensions-and-deployment/custom-control-package.md"
+                }
+            ]
         }
     ]
 }

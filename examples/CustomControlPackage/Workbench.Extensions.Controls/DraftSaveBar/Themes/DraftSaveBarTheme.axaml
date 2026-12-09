@@ -1,0 +1,21 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:atom="https://atomui.net"
+                    xmlns:local="using:Workbench.Extensions.Controls"
+                    xmlns:tokens="using:Workbench.Extensions.Controls.DesignTokens">
+    <ControlTheme x:Key="{x:Type local:DraftSaveBar}" TargetType="local:DraftSaveBar">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <StackPanel Orientation="Horizontal"
+                            Spacing="{tokens:DraftSaveBarTokenResource ActionSpacing}">
+                    <TextBlock Text="{TemplateBinding Caption}" VerticalAlignment="Center" />
+                    <atom:Button Name="PART_SaveButton"
+                                 Classes.semantic-action="True"
+                                 ButtonType="Primary"
+                                 Content="{TemplateBinding SaveText}"
+                                 Command="{TemplateBinding Command}" />
+                </StackPanel>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

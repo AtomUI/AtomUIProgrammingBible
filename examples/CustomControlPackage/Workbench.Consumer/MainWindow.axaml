@@ -1,0 +1,28 @@
+<atom:Window xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:ext="using:Workbench.Extensions.Controls"
+             xmlns:parts="clr-namespace:AtomUI.Theme.Styling;assembly=Workbench.Extensions.Controls"
+             xmlns:local="using:Workbench.Consumer"
+             x:Class="Workbench.Consumer.MainWindow"
+             x:DataType="local:DraftViewModel"
+             Title="草稿保存"
+             Width="520" Height="240">
+    <atom:Window.Styles>
+        <Style Selector="ext|DraftSaveBar.workbench-save">
+            <parts:DraftSaveBarActionStyle x:SetterTargetType="atom:Button">
+                <Setter Property="MinWidth" Value="112" />
+            </parts:DraftSaveBarActionStyle>
+        </Style>
+    </atom:Window.Styles>
+
+    <StackPanel Margin="24" Spacing="16">
+        <TextBlock Text="订单工作台" FontSize="22" FontWeight="SemiBold" />
+        <ext:DraftSaveBar x:Name="SaveBar"
+                          Classes="workbench-save"
+                          Caption="ORD-1001 · 办公耗材"
+                          Command="{Binding SaveCommand}" />
+        <TextBlock x:Name="SaveStatus"
+                   Text="{Binding SaveCount, StringFormat='保存次数：{0}'}" />
+    </StackPanel>
+</atom:Window>
