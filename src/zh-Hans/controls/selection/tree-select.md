@@ -1,0 +1,35 @@
+---
+title: 树选择
+---
+
+## 12.7 树选择
+
+用 `TreeSelect` 在同一个下拉树中展示多个层级。应用给 `ItemsSource` 提供 `ITreeItemNode`，用 `Header` 展示名称，通过 `ItemKey` 标识业务记录。单选读取 `SelectedItem`，多选可读 `SelectedItems`。
+
+```xml
+<atom:TreeSelect x:Name="Queues" IsFilterEnabled="True"
+                 PlaceholderText="Choose a queue" />
+```
+
+```csharp
+Queues.ItemsSource =
+[
+    new TreeItemNode
+    {
+        Header = "Operations", ItemKey = "operations",
+        Children =
+        [
+            new TreeItemNode { Header = "North dock", ItemKey = "north-dock" },
+            new TreeItemNode { Header = "East dock", ItemKey = "east-dock" },
+        ],
+    },
+];
+```
+
+打开过滤后，默认策略会展开匹配项的父链，并隐藏没有匹配的分支。可以通过 `FilterStrategy` 调整这些行为。输入或展开节点只改变当前可见范围，实际点击节点之后才读取新的选中项。 [TreeSelect 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Desktop.Controls/TreeSelect/TreeSelect.cs) · [过滤指南](https://github.com/AtomUI/AtomUI/blob/v6.3.4/docs/guides/control-infrastructure/filtering.md)
+
+例子初始选中 Support 下的 Returns。打开下拉，输入 `dock`，检查 Operations 分支和两条匹配项，同时读出原来已选中的队列。再选择 East dock，核对显示的路径及键 `east-dock`。
+
+![搜索 dock 后展开 Operations，两个匹配的仓库出现，原选择仍为 Returns](./images/tree-select-filter.webp)
+
+<case-preview version="release/6.0" library="AtomUIManualExamples" key="TreeSelect_Filter" height="474" source="true" />

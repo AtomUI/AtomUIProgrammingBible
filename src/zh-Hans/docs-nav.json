@@ -226,6 +226,74 @@
                     ]
                 },
                 {
+                    "text": "选择控件",
+                    "path": "controls/selection",
+                    "items": [
+                        {
+                            "text": "概述",
+                            "isIndex": true
+                        },
+                        {
+                            "text": "复选框",
+                            "path": "check-box.md"
+                        },
+                        {
+                            "text": "单选与选项按钮",
+                            "path": "radio-and-option-buttons.md"
+                        },
+                        {
+                            "text": "开关",
+                            "path": "toggle-switch.md"
+                        },
+                        {
+                            "text": "分段选择",
+                            "path": "segmented.md"
+                        },
+                        {
+                            "text": "组合框与选择器",
+                            "path": "combo-box-and-select.md"
+                        },
+                        {
+                            "text": "级联选择",
+                            "path": "cascader.md"
+                        },
+                        {
+                            "text": "树选择",
+                            "path": "tree-select.md"
+                        },
+                        {
+                            "text": "穿梭选择",
+                            "path": "transfer.md"
+                        }
+                    ]
+                },
+                {
+                    "text": "日期与时间",
+                    "path": "controls/date-and-time",
+                    "items": [
+                        {
+                            "text": "概述",
+                            "isIndex": true
+                        },
+                        {
+                            "text": "日期选择器",
+                            "path": "date-picker.md"
+                        },
+                        {
+                            "text": "内嵌日期面板",
+                            "path": "date-viewer.md"
+                        },
+                        {
+                            "text": "时间选择器",
+                            "path": "time-picker.md"
+                        },
+                        {
+                            "text": "日历",
+                            "path": "calendar.md"
+                        }
+                    ]
+                },
+                {
                     "text": "字段校验",
                     "path": "controls/forms/validation.md"
                 },

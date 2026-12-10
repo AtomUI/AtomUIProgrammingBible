@@ -28,7 +28,10 @@
 | `FloatButton_Scroll` | 第 9 章 | [9.5](CH-09.md) | 本地已验，待候选发布 | [CH-09](CH-09.md#证据) |
 | `DataGrid_RowEditing` | 首批纵切 | [20.5](CH-20.md) | 待开始 | 待登记 |
 | `Order_Edit` | 首批纵切 | [31.3](CH-31.md) | 待开始 | 待登记 |
-| `RangeDatePicker_Confirm` | 基础交互 | [13.1](CH-13.md) | 待开始 | 待登记 |
+| `RangeDatePicker_Confirm` | 基础交互 | [13.1](CH-13.md) | 本地已验，待候选发布 | [CH-13](CH-13.md#证据) |
+| `DateViewer_Inline` | 第 13 章 | [13.2](CH-13.md) | 本地已验，待候选发布 | [CH-13](CH-13.md#证据) |
+| `TimePicker_Intervals` | 第 13 章 | [13.3](CH-13.md) | 本地已验，待候选发布 | [CH-13](CH-13.md#证据) |
+| `Calendar_Month` | 第 13 章 | [13.4](CH-13.md) | 本地已验，待候选发布 | [CH-13](CH-13.md#证据) |
 | `ScrollViewer_NestedScroll` | 基础交互 | [8.8](CH-08.md) | 本地已验，待候选发布 | [CH-08](CH-08.md#证据) |
 | `Layout_Responsive` | 基础交互 | [8.9](CH-08.md) | 本地已验，待候选发布 | [CH-08](CH-08.md#证据) |
 | `Space_Compact` | 第 8 章 | [8.3](CH-08.md) | 本地已验，待候选发布 | [CH-08](CH-08.md#证据) |
@@ -47,8 +50,14 @@
 | `Mentions_Trigger` | 第 11 章 | [11.4](CH-11.md) | 本地已验，待候选发布 | [CH-11](CH-11.md#证据) |
 | `NumericInput_Step` | 第 11 章 | [11.6](CH-11.md) | 本地已验，待候选发布 | [CH-11](CH-11.md#证据) |
 | `SliderAndRate_Value` | 第 11 章 | [11.7](CH-11.md) | 本地已验，待候选发布 | [CH-11](CH-11.md#证据) |
-| `Select_FilterAndCommit` | 基础交互 | [12.5](CH-12.md) | 待开始 | 待登记 |
-| `Transfer_MoveItems` | 基础交互 | [12.8](CH-12.md) | 待开始 | 待登记 |
+| `CheckBox_Selection` | 第 12 章 | [12.1](CH-12.md) | 本地已验，待候选发布 | [CH-12](CH-12.md#证据) |
+| `RadioOption_Exclusive` | 第 12 章 | [12.2](CH-12.md) | 本地已验，待候选发布 | [CH-12](CH-12.md#证据) |
+| `ToggleSwitch_States` | 第 12 章 | [12.3](CH-12.md) | 本地已验，待候选发布 | [CH-12](CH-12.md#证据) |
+| `Segmented_Switch` | 第 12 章 | [12.4](CH-12.md) | 本地已验，待候选发布 | [CH-12](CH-12.md#证据) |
+| `Select_FilterAndCommit` | 基础交互 | [12.5](CH-12.md) | 本地已验，待候选发布 | [CH-12](CH-12.md#证据) |
+| `Cascader_SelectPath` | 第 12 章 | [12.6](CH-12.md) | 本地已验，待候选发布 | [CH-12](CH-12.md#证据) |
+| `TreeSelect_Filter` | 第 12 章 | [12.7](CH-12.md) | 本地已验，待候选发布 | [CH-12](CH-12.md#证据) |
+| `Transfer_MoveItems` | 基础交互 | [12.8](CH-12.md) | 本地已验，待候选发布 | [CH-12](CH-12.md#证据) |
 | `ColorPicker_Gradient` | 基础交互 | [14.1](CH-14.md) | 待开始 | 待登记 |
 | `TreeView_LazySelection` | 专题 | [19.3](CH-19.md) | 待开始 | 待登记 |
 | `DataGrid_RangeQuery` | 专题 | [20.7](CH-20.md) | 待开始 | 待登记 |
@@ -67,3 +76,5 @@
 第 10 章六项与示例库的英文字体修正已推送至 `AtomUIManualExamples` 的 `release/6.0`，远端读回为 [a1b176c53e5406ca119f82ae09fe31396ec222f8](https://github.com/AtomUI/AtomUI.ManualExamples/commit/a1b176c53e5406ca119f82ae09fe31396ec222f8)。第 10 章使用已发布的 AtomUI 6.3.4，沿用原有案例 key。项目锁文件、独立 Browser 启动和代表动作已验证。Showcase 活动快照及公开启动读回待登记。 [CH-10](CH-10.md#证据)
 
 第 11 章六个 Browser 示例固定于 `AtomUIManualExamples` 的 `release/6.0` 提交 [fd3dab9113d3494cf7bf17c1d00d209f9614b195](https://github.com/AtomUI/AtomUI.ManualExamples/commit/fd3dab9113d3494cf7bf17c1d00d209f9614b195)。验证码使用手册仓库内的桌面项目。构建与本地运行见 [CH-11](CH-11.md#证据)。Showcase 活动快照及公开启动读回待登记。
+
+第 12 章八个示例与第 13 章四个示例固定于 `AtomUIManualExamples` 的 `release/6.0` 提交 [2d62b6b1ef77675d3356e5692181c14e4a304407](https://github.com/AtomUI/AtomUI.ManualExamples/commit/2d62b6b1ef77675d3356e5692181c14e4a304407)。构建及本地交互见 [CH-12](CH-12.md#证据) 和 [CH-13](CH-13.md#证据)。Showcase 活动快照及公开启动读回待登记。

@@ -34,6 +34,6 @@ title: 自动完成
 
 ![按 Enter 确认后，输入文本与已提交项同步更新](./images/auto-complete-committed.webp)
 
-在右侧搜索形态输入 `pa`，选择候选后再发起搜索，读出 Search。多行形态的候选是已排好两行的整段便签，确认后检查实际换行。此节关注异步结果和确认时机，已有数据的本地过滤见 12.5，展开发起并复用的节点请求见 19.3。 [异步加载指南](https://github.com/AtomUI/AtomUI/blob/v6.3.4/docs/guides/control-infrastructure/async-loading.md) · [AutoComplete 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Desktop.Controls/AutoComplete/AbstractAutoComplete.cs)
+在右侧搜索形态输入 `pa`，选择候选后再发起搜索，读出 Search。多行形态的候选是已排好两行的整段便签，确认后检查实际换行。此节关注异步结果和确认时机，已有数据的本地过滤见 [12.5 组合框与选择器](../selection/combo-box-and-select.md)，展开发起并复用的节点请求见 19.3。 [异步加载指南](https://github.com/AtomUI/AtomUI/blob/v6.3.4/docs/guides/control-infrastructure/async-loading.md) · [AutoComplete 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Desktop.Controls/AutoComplete/AbstractAutoComplete.cs)
 
 <case-preview version="release/6.0" library="AtomUIManualExamples" key="AutoComplete_Commit" height="470" source="true" />

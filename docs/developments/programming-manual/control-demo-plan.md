@@ -127,8 +127,8 @@
 | 12.6 `Cascader` | 从省市类固定数据选择一条路径 | 验证节点展开和最终提交的时机 | `Cascader_SelectPath` |  |
 | 12.6 `CascaderView` | 嵌入层级面板并选择路径 | 比较独立面板与下拉的值变化 | `Cascader_SelectPath` |  |
 | 12.7 `TreeSelect` | 展开树并选中一项 | 过滤后核对命中的节点路径及最终值 | `TreeSelect_Filter` |  |
-| 12.8 `ListTransfer` | 把选中的项移到目标侧并移回 | 对账来源、目标与稳定键 | `Transfer_MoveItems` |  |
-| 12.8 `TreeTransfer` | 在树节点中选一项并移动 | 验证层级、搜索和目标集合 | `Transfer_MoveItems` |  |
+| 12.8 `ListTransfer` | 把选中的项移到目标侧并移回 | 搜索可用工位并对账目标键 | `Transfer_MoveItems` |  |
+| 12.8 `TreeTransfer` | 在树节点中选一项并移动 | 验证源侧层级、已分配节点与目标集合。6.3.4 的树源侧保留完整层级 | `Transfer_MoveItems` |  |
 
 ### 13 日期与时间
 

@@ -83,3 +83,11 @@ AtomUI 本地及远端 `release/6.0` 为 `6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6
 ### 2026-12-10 · 第 11 章取材
 
 对照 `v6.3.4@6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed` 的输入控件源码、Ant Design 取值、异步加载指南和 Browser 注册表。Browser 与桌面样例均使用 AtomUI 6.3.4、Avalonia 12.2.1 和 Alibaba Sans 6.3.2 的发行包。 [第 11 章证据](CH-11.md#证据)
+
+### 2026-12-10 · 第 12 章取材
+
+对照 `v6.3.4@6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed` 的选择组、候选过滤、级联、TreeSelect 与 Transfer 源码、Gallery 和开发指南。8 项 Browser 示例锁定 AtomUI 6.3.4、Avalonia 12.2.1 和 Alibaba Sans 6.3.2。Select 单选的搜索入口与匹配谓词按实际运行核对。 [第 12 章证据](CH-12.md#证据)
+
+### 2026-12-10 · 第 13 章取材
+
+按 `v6.3.4@6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed` 的日期、时间和日历源码及开发文档核对候选、确认值、内嵌面板和农历投影。四项 Browser 工程锁定 AtomUI 6.3.4、Avalonia 12.2.1 与 Alibaba Sans 6.3.2，农历例增加同版本的中文回退字体。 [第 13 章证据](CH-13.md#证据)
