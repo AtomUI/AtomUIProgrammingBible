@@ -21,7 +21,11 @@
 
 | 案例 key | 批次 | 主嵌入页 | 状态 | 运行证据 |
 | --- | --- | --- | --- | --- |
-| `Button_SaveCommand` | 首批纵切 | [9.1](CH-09.md) | 待开始 | 待登记 |
+| `Button_SaveCommand` | 首批纵切 | [9.1](CH-09.md) | 本地已验，待候选发布 | [CH-09](CH-09.md#证据) |
+| `IconButton_Toggle` | 第 9 章 | [9.2](CH-09.md) | 本地已验，待候选发布 | [CH-09](CH-09.md#证据) |
+| `HyperLinkButton_Activate` | 第 9 章 | [9.3](CH-09.md) | 本地已验，待候选发布 | [CH-09](CH-09.md#证据) |
+| `SplitButton_Actions` | 第 9 章 | [9.4](CH-09.md) | 本地已验，待候选发布 | [CH-09](CH-09.md#证据) |
+| `FloatButton_Scroll` | 第 9 章 | [9.5](CH-09.md) | 本地已验，待候选发布 | [CH-09](CH-09.md#证据) |
 | `DataGrid_RowEditing` | 首批纵切 | [20.5](CH-20.md) | 待开始 | 待登记 |
 | `Order_Edit` | 首批纵切 | [31.3](CH-31.md) | 待开始 | 待登记 |
 | `RangeDatePicker_Confirm` | 基础交互 | [13.1](CH-13.md) | 待开始 | 待登记 |
@@ -45,3 +49,6 @@
 
 
 第 8 章的六项已推送至 `AtomUIManualExamples` 的 `release/6.0`，远端读回为 [50333724d840e0aa4340bd307fe2ef2bf30f7f29](https://github.com/AtomUI/AtomUI.ManualExamples/commit/50333724d840e0aa4340bd307fe2ef2bf30f7f29)。目标环境的活动快照、封面和公开解析、启动与离页读回仍待登记。原计划的 `SplitView_Toggle` 依据 6.3.3 平台声明转为桌面例，详情见 [CH-08](CH-08.md#证据)。
+
+
+第 9 章五项已推送至 `AtomUIManualExamples` 的 `release/6.0`，远端读回为 [c468d446d831209c26e5d3e343d67be654c824d1](https://github.com/AtomUI/AtomUI.ManualExamples/commit/c468d446d831209c26e5d3e343d67be654c824d1)。单项目构建、独立 Browser 启动及代表动作已验证。Showcase 活动快照、公开预览及文章内读回待登记。 [CH-09](CH-09.md#证据)

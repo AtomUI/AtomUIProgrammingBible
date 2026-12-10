@@ -124,6 +124,36 @@
                     ]
                 },
                 {
+                    "text": "按钮与命令",
+                    "path": "controls/buttons-and-commands",
+                    "items": [
+                        {
+                            "text": "概述",
+                            "isIndex": true
+                        },
+                        {
+                            "text": "按钮",
+                            "path": "button.md"
+                        },
+                        {
+                            "text": "图标按钮",
+                            "path": "icon-buttons.md"
+                        },
+                        {
+                            "text": "链接按钮",
+                            "path": "hyperlink-button.md"
+                        },
+                        {
+                            "text": "下拉与分裂按钮",
+                            "path": "dropdown-and-split-buttons.md"
+                        },
+                        {
+                            "text": "悬浮按钮",
+                            "path": "float-buttons.md"
+                        }
+                    ]
+                },
+                {
                     "text": "字段校验",
                     "path": "controls/forms/validation.md"
                 },

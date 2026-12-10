@@ -69,3 +69,8 @@ AtomUI 本地 `release/6.0` 为 `6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed`，声
 ### 2026-12-10 · 第 8 章取材
 
 AtomUI 本地及远端 `release/6.0` 为 `6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed`，声明 AtomUI 6.3.4、Avalonia 12.2.1。对照当前源码与发布标签 `v6.3.3@26058128edbaf83deb0116e916d0978ed78512ee`，核对布局控件、Ant Design 取值与 Gallery 示例。正式书稿、Browser 项目和桌面侧栏例继续使用发行包 6.3.3 与 Avalonia 12.2.1。 [第 8 章证据](CH-08.md#证据)
+
+
+### 2026-12-10 · 第 9 章取材
+
+AtomUI 本地及远端 `release/6.0` 仍是 `6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed`，声明 AtomUI 6.3.4、Avalonia 12.2.1。对照该快照及发行标签 `v6.3.3@26058128edbaf83deb0116e916d0978ed78512ee` 的按钮、命令、语义部件、浮层和 Browser Gallery 入口。第 9 章使用 AtomUI 6.3.3 发行包，桌面取值按示例登记，比较样章使用同版本 Ant Design 与 Shadcn。 [第 9 章证据](CH-09.md#证据)
