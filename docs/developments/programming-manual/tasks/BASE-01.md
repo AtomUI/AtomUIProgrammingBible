@@ -64,3 +64,8 @@ dotnet build src/DesignLanguages/AntDesign/AtomUI.Desktop.Controls.Themes.AntDes
 ### 2026-12-10 · 框架原理取材
 
 AtomUI 本地 `release/6.0` 为 `6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed`，声明 AtomUI 6.3.4、Avalonia 12.2.1。依框架源码、公开开发文档及 tag 对照启动挂接、桌面／Browser 宿主、Ant Design 取值、共享手势、滚动和 Drawer 呈现层。书稿和可运行示例固定到已发布的 `v6.3.3@26058128edbaf83deb0116e916d0978ed78512ee`，以 Avalonia 12.2.1、SDK 10.0.403、`net10.0` 构建。验证记录见 CH-04 至 CH-07，各记录按实际宿主区分原生与 Headless／Skia。
+
+
+### 2026-12-10 · 第 8 章取材
+
+AtomUI 本地及远端 `release/6.0` 为 `6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed`，声明 AtomUI 6.3.4、Avalonia 12.2.1。对照当前源码与发布标签 `v6.3.3@26058128edbaf83deb0116e916d0978ed78512ee`，核对布局控件、Ant Design 取值与 Gallery 示例。正式书稿、Browser 项目和桌面侧栏例继续使用发行包 6.3.3 与 Avalonia 12.2.1。 [第 8 章证据](CH-08.md#证据)

@@ -78,6 +78,52 @@
             "text": "控件参考",
             "items": [
                 {
+                    "text": "布局容器",
+                    "path": "controls/layout-containers",
+                    "items": [
+                        {
+                            "text": "概述",
+                            "isIndex": true
+                        },
+                        {
+                            "text": "行列栅格",
+                            "path": "grid.md"
+                        },
+                        {
+                            "text": "弹性布局",
+                            "path": "flex-panel.md"
+                        },
+                        {
+                            "text": "间距与紧凑组合",
+                            "path": "spacing.md"
+                        },
+                        {
+                            "text": "分隔线",
+                            "path": "separator.md"
+                        },
+                        {
+                            "text": "瀑布流",
+                            "path": "masonry.md"
+                        },
+                        {
+                            "text": "分割面板",
+                            "path": "splitter.md"
+                        },
+                        {
+                            "text": "侧栏",
+                            "path": "split-view.md"
+                        },
+                        {
+                            "text": "滚动区域",
+                            "path": "scrolling.md"
+                        },
+                        {
+                            "text": "响应式断点",
+                            "path": "breakpoints.md"
+                        }
+                    ]
+                },
+                {
                     "text": "字段校验",
                     "path": "controls/forms/validation.md"
                 },

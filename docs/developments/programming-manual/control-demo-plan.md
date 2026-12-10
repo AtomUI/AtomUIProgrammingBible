@@ -2,7 +2,7 @@
 
 初次规划曾以 AtomUI `v6.3.3@26058128e` 为盘点依据，第 8–23 章的 **90 节、154 个类型或接口**逐项有基础演示、进阶安排或随父例的说明，以及宿主结论。另列从发行源码和 Gallery 补查的 **95 个**子控件、部件及公开构造类型。独立交互和组件组合都纳入，生成的 Semantic Style 和框架内部模板节点随父控件契约核对。每轮开写时用 [BASE-03](tasks/BASE-03.md) 对账本轮框架快照，更新有变化的公开控件、宿主结论和主讲位置。
 
-原来的 17 项作为优先制作和联验的代表例。当前规划 **83 个控件参考及其跨章复用的浏览器候选**，加上 `Theme_ScopedOverride` 和 `AI_ConversationStream` 两个专题，共 **85 个在线候选**。控件数量、小节数量、案例数量分别统计。每个在线候选均须在目标 Browser/WASM 环境实测后签收。
+原来的 17 项作为优先制作和联验的代表例。当前规划 **82 个控件参考及其跨章复用的浏览器候选**，加上 `Theme_ScopedOverride` 和 `AI_ConversationStream` 两个专题，共 **84 个在线候选**。控件数量、小节数量、案例数量分别统计。每个在线候选均须在目标 Browser/WASM 环境实测后签收。
 
 ## 参照的官方文档
 
@@ -56,7 +56,7 @@
 | 8.4 `VerticalSeparator` | 在一行里分隔两个操作 | 基础例即可 | `Separator_Basic` |  |
 | 8.5 `Masonry` | 排列六张高低不同的卡片 | 缩窄容器并核对列数及重排 | `Masonry_Resize` |  |
 | 8.6 `Splitter` | 拖动把手调整两个面板 | 验证最小尺寸、折叠和恢复 | `Splitter_Resize` |  |
-| 8.7 `SplitView` | 打开和关闭侧栏 | 比较正文所用覆盖与留位模式 | `SplitView_Toggle` |  |
+| 8.7 `SplitView` | 打开和关闭侧栏 | 比较正文所用覆盖与留位模式 | 桌面示例 | 6.3.3 标记为不支持 Browser。见 [CH-08](tasks/CH-08.md#证据)。 |
 | 8.8 `ScrollViewer` | 滚动溢出内容并观察可见项 | 在固定视口验证内外边界和偏移 | `ScrollViewer_NestedScroll` |  |
 | 8.8 `ScrollBar` | 用滚动条把手改变位置 | 保持条可见，核对方向和与滚轮输入的同步 | `ScrollViewer_NestedScroll` |  |
 | 8.9 `MediaBreakPointIndicator` | 显示当前容器断点 | 围绕一个断点双向调整宽度并观察变化 | `Layout_Responsive` |  |
@@ -399,7 +399,6 @@
 | `Separator_Basic` | [8.4](tasks/CH-08.md) |
 | `Masonry_Resize` | [8.5](tasks/CH-08.md) |
 | `Splitter_Resize` | [8.6](tasks/CH-08.md) |
-| `SplitView_Toggle` | [8.7](tasks/CH-08.md) |
 | `ScrollViewer_NestedScroll` | [8.8](tasks/CH-08.md) |
 | `Button_SaveCommand` | [9.1](tasks/CH-09.md) |
 | `IconButton_Toggle` | [9.2](tasks/CH-09.md) |

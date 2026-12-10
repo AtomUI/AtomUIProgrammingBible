@@ -37,7 +37,7 @@
 | 8.4 分隔线<br>`Separator`、`VerticalSeparator` | `separator-orientations.webp` | 显示有标题的水平分隔与垂直分隔。 | 在线候选 `Separator_Basic`。有单列桌面场景 |
 | 8.5 瀑布流<br>`Masonry` | `masonry-columns.webp` | 用不同高度卡片呈现列数和分配结果。 | 在线候选 `Masonry_Resize` |
 | 8.6 分割面板<br>`Splitter` | `splitter-before.webp`、`splitter-after.webp` | 拖动把手前后保留两面板、尺寸和最小边界。 | 在线候选 `Splitter_Resize` |
-| 8.7 侧栏<br>`SplitView` | `split-view-open.webp` | 展示侧栏已打开时的覆盖或留位范围。正文用状态表区分显示模式。 | 在线候选 `SplitView_Toggle` |
+| 8.7 侧栏<br>`SplitView` | `split-view-open.webp` | 展示侧栏已打开时的覆盖或留位范围。正文用状态表区分显示模式。 | 桌面示例，AtomUI 6.3.3 的 `SplitView` 不支持 Browser |
 | 8.8 滚动区域<br>`ScrollViewer`、`ScrollBar` | `nested-scroll-boundary.webp`、`nested-scroll-chained.webp` | 保留内外视口、滚动条和偏移读数。先看内层边界，再看继续滚动后的位置。 | 在线候选 `ScrollViewer_NestedScroll` |
 | 8.9 响应式断点<br>`MediaBreakPointIndicator` | 引用 8.1 | 引用 8.1 的同一组图，把 MediaBreakPointIndicator 放入示例并显示断点名称，代码注明容器宽度来源。 | 在线候选 `Layout_Responsive` |
 

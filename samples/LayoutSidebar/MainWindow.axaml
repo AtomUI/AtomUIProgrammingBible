@@ -1,0 +1,33 @@
+<atom:Window xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="LayoutSidebar.MainWindow"
+             Title="侧栏布局" Width="590" Height="345" MinWidth="530" MinHeight="300">
+    <Grid RowDefinitions="Auto,*" Margin="24,12,24,20" RowSpacing="12">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <atom:Button x:Name="PaneButton" Content="显示／关闭侧栏" Click="TogglePane" />
+            <atom:Button x:Name="ModeButton" Content="切换覆盖／留位" Click="ToggleMode" />
+            <TextBlock x:Name="ModeLabel" VerticalAlignment="Center" Text="Inline · 已关闭" />
+        </StackPanel>
+        <atom:SplitView x:Name="Sidebar" Grid.Row="1" DisplayMode="Inline" OpenPaneLength="176"
+                        CompactPaneLength="52" PanePlacement="Left">
+            <atom:SplitView.Pane>
+                <Border Background="{atom:SharedTokenResource ColorFillSecondary}" Padding="14">
+                    <StackPanel Spacing="8">
+                        <TextBlock FontWeight="SemiBold" Text="订单导航" />
+                        <TextBlock Text="待处理" />
+                        <TextBlock Text="待发货" />
+                        <TextBlock Text="已完成" />
+                    </StackPanel>
+                </Border>
+            </atom:SplitView.Pane>
+            <Border x:Name="OrderContent" Background="{atom:SharedTokenResource ColorBgLayout}" Padding="18">
+                <StackPanel Spacing="8">
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Text="待发货订单" />
+                    <TextBlock Text="ORD-1001 · 办公耗材" />
+                    <TextBlock Text="ORD-1002 · 包装耗材" />
+                </StackPanel>
+            </Border>
+        </atom:SplitView>
+    </Grid>
+</atom:Window>

@@ -9,7 +9,7 @@
 
 ## 交付
 
-按[逐控件演示规划](../control-demo-plan.md)推进 85 个在线候选，基础例、进阶场景和桌面专属用法各有归属。先用保存按钮跑通 Browser、Showcase 与手册嵌入，再按章推进可复用的基础例。案例在对应本地路径验证通过后可独立推进，按 key 固定案例 ref、提交及实际快照。正文继续按本地步骤交付。
+按[逐控件演示规划](../control-demo-plan.md)推进 84 个在线候选，基础例、进阶场景和桌面专属用法各有归属。先用保存按钮跑通 Browser、Showcase 与手册嵌入，再按章推进可复用的基础例。案例在对应本地路径验证通过后可独立推进，按 key 固定案例 ref、提交及实际快照。正文继续按本地步骤交付。
 
 ## 验收
 
@@ -25,8 +25,12 @@
 | `DataGrid_RowEditing` | 首批纵切 | [20.5](CH-20.md) | 待开始 | 待登记 |
 | `Order_Edit` | 首批纵切 | [31.3](CH-31.md) | 待开始 | 待登记 |
 | `RangeDatePicker_Confirm` | 基础交互 | [13.1](CH-13.md) | 待开始 | 待登记 |
-| `ScrollViewer_NestedScroll` | 基础交互 | [8.8](CH-08.md) | 待开始 | 待登记 |
-| `Layout_Responsive` | 基础交互 | [8.9](CH-08.md) | 待开始 | 待登记 |
+| `ScrollViewer_NestedScroll` | 基础交互 | [8.8](CH-08.md) | 本地已验，待候选发布 | [CH-08](CH-08.md#证据) |
+| `Layout_Responsive` | 基础交互 | [8.9](CH-08.md) | 本地已验，待候选发布 | [CH-08](CH-08.md#证据) |
+| `Space_Compact` | 第 8 章 | [8.3](CH-08.md) | 本地已验，待候选发布 | [CH-08](CH-08.md#证据) |
+| `Separator_Basic` | 第 8 章 | [8.4](CH-08.md) | 本地已验，待候选发布 | [CH-08](CH-08.md#证据) |
+| `Masonry_Resize` | 第 8 章 | [8.5](CH-08.md) | 本地已验，待候选发布 | [CH-08](CH-08.md#证据) |
+| `Splitter_Resize` | 第 8 章 | [8.6](CH-08.md) | 本地已验，待候选发布 | [CH-08](CH-08.md#证据) |
 | `Tabs_Selection` | 基础交互 | [10.5](CH-10.md) | 待开始 | 待登记 |
 | `AutoComplete_Commit` | 基础交互 | [11.3](CH-11.md) | 待开始 | 待登记 |
 | `Select_FilterAndCommit` | 基础交互 | [12.5](CH-12.md) | 待开始 | 待登记 |
@@ -38,3 +42,6 @@
 | `Popup_AnchorAndFocus` | 专题 | [22.2](CH-22.md) | 待开始 | 待登记 |
 | `Theme_ScopedOverride` | 专题 | [25.3](CH-25.md) | 待开始 | 待登记 |
 | `AI_ConversationStream` | 专题 | [AI 会话界面](CH-38.md) | 待开始 | 待登记 |
+
+
+第 8 章的六项已推送至 `AtomUIManualExamples` 的 `release/6.0`，远端读回为 [50333724d840e0aa4340bd307fe2ef2bf30f7f29](https://github.com/AtomUI/AtomUI.ManualExamples/commit/50333724d840e0aa4340bd307fe2ef2bf30f7f29)。目标环境的活动快照、封面和公开解析、启动与离页读回仍待登记。原计划的 `SplitView_Toggle` 依据 6.3.3 平台声明转为桌面例，详情见 [CH-08](CH-08.md#证据)。

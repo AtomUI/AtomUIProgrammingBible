@@ -1,0 +1,29 @@
+---
+title: 瀑布流
+---
+
+## 8.5 瀑布流
+
+用 `AtomUI.Desktop.Controls.Masonry` 排列高度不同的订单卡片。给控件可用宽度，由它决定能放几列。示例保留同一组六张卡片，只改可用宽度来观察重排。
+
+```xml
+<atom:Masonry MinColumnWidth="148" MaxColumnCount="3" ColumnGap="12" RowGap="12">
+    <Border Height="86"><TextBlock Text="A · 标签" /></Border>
+    <Border Height="142"><TextBlock Text="B · 纸箱" /></Border>
+    <Border Height="112"><TextBlock Text="C · 胶带" /></Border>
+</atom:Masonry>
+```
+
+| 成员 | 用途 |
+| --- | --- |
+| `ColumnCount` | 需要固定列数时显式指定。 |
+| `MinColumnWidth`、`MaxColumnCount` | 自动列数的宽度和数量约束。该版本的注册默认值为 320 DIP 和 4。 |
+| `ColumnInfo` | 用响应式值按断点选择列数，例如 `"xs: 1, sm: 2, md: 3"`。 |
+| `ColumnGap`、`RowGap` | 列间和同一列内的项间距离，默认均为 16 DIP。 |
+| `LayoutStrategy` | 默认 `StableColumns`，优先保留已有项的列归属。可按场景选择按最短列重排的策略。 |
+
+固定内容可以像示例一样直接声明控件。列表数据更适合通过 `ItemsSource` 与 `ItemTemplate` 提供。点击 Wide 时，示例的 560 DIP 可容纳三列。点击 Narrow 变为 330 DIP，可容纳两列。用卡片编号核对每条记录仍出现一次。 [Masonry 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.3/src/AtomUI.Desktop.Controls/Masonry/Masonry.cs)
+
+![六张不同高度的卡片占据三列，并显示当前可用宽度](./images/masonry-columns.webp)
+
+<case-preview version="release/6.0" library="AtomUIManualExamples" key="Masonry_Resize" height="490" source="true" />
