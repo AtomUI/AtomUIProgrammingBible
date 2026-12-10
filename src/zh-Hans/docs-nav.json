@@ -188,6 +188,44 @@
                     ]
                 },
                 {
+                    "text": "文本与数值输入",
+                    "path": "controls/text-and-numeric-input",
+                    "items": [
+                        {
+                            "text": "概述",
+                            "isIndex": true
+                        },
+                        {
+                            "text": "文本框",
+                            "path": "text-input.md"
+                        },
+                        {
+                            "text": "搜索框",
+                            "path": "search-edit.md"
+                        },
+                        {
+                            "text": "自动完成",
+                            "path": "auto-complete.md"
+                        },
+                        {
+                            "text": "提及输入",
+                            "path": "mentions.md"
+                        },
+                        {
+                            "text": "验证码输入",
+                            "path": "otp-line-edit.md"
+                        },
+                        {
+                            "text": "数值输入与步进",
+                            "path": "numeric-input.md"
+                        },
+                        {
+                            "text": "滑块与评分",
+                            "path": "slider-and-rating.md"
+                        }
+                    ]
+                },
+                {
                     "text": "字段校验",
                     "path": "controls/forms/validation.md"
                 },

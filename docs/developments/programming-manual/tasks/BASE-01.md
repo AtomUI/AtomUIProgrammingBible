@@ -79,3 +79,7 @@ AtomUI 本地及远端 `release/6.0` 仍是 `6f0aa1dc9d8f1dc70fc78e17f5679198d5a
 ### 2026-12-10 · 第 10 章取材
 
 AtomUI 本地及远端 `release/6.0` 为 `6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed`，发行标签 `v6.3.4` 指向同一提交。NuGet.org 可取得 6.3.4 的桌面控件、Ant Design 取值及生成器，案例按该版本锁定 Avalonia 12.2.1。依据 6.3.4 的导航迁移说明和源码编写 SideNav、TopNav，另对照 6.3.3 标签确定旧 NavMenu 的字段与事件位置。 [第 10 章证据](CH-10.md#证据)
+
+### 2026-12-10 · 第 11 章取材
+
+对照 `v6.3.4@6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed` 的输入控件源码、Ant Design 取值、异步加载指南和 Browser 注册表。Browser 与桌面样例均使用 AtomUI 6.3.4、Avalonia 12.2.1 和 Alibaba Sans 6.3.2 的发行包。 [第 11 章证据](CH-11.md#证据)

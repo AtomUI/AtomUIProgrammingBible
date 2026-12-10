@@ -76,7 +76,7 @@
 | 11.2 搜索框<br>`SearchEdit` | `search-edit-cleared.webp` | 显示输入触发查询后与清除后的状态或结果，正文明确触发时机。 | 在线候选 `SearchEdit_Requests` |
 | 11.3 自动完成<br>`AutoComplete`、`AutoCompleteSearchEdit`、`AutoCompleteTextArea` | `auto-complete-candidates.webp`、`auto-complete-committed.webp` | 标出三种使用位置。给出键盘高亮候选与提交后写入的文本对照。 | 在线候选 `AutoComplete_Commit` |
 | 11.4 提及输入<br>`Mentions` | `mentions-suggestion.webp` | 输入触发符后记录候选及其所在文本光标位置。 | 在线候选 `Mentions_Trigger` |
-| 11.5 验证码输入<br>`OtpLineEdit` | `otp-line-edit-paste.webp` | 展示粘贴后的分格、焦点和已输入位数，使用合成验证码。 | 在线候选 `OtpLineEdit_Paste`。有单列桌面场景 |
+| 11.5 验证码输入<br>`OtpLineEdit` | `otp-line-edit-paste.webp` | 展示粘贴后的分格、焦点和已输入位数，使用合成验证码。 | 桌面项目 `OtpEntryWorkbench`。有单列桌面场景 |
 | 11.6 数值输入与步进<br>`NumericUpDown`、`ButtonSpinner` | `numeric-step-and-range.webp` | 同屏标出当前数值、步进按钮及达到限值时的状态。 | 在线候选 `NumericInput_Step` |
 | 11.7 滑块与评分<br>`Slider`、`Rate` | `slider-and-rating-steps.webp` | 同时显示滑块的刻度和评分的步进或只读状态，给出当前值。 | 在线候选 `SliderAndRate_Value` |
 

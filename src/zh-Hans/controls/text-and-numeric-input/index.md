@@ -1,0 +1,17 @@
+---
+title: 文本与数值输入
+---
+
+在订单页面上，录入、搜索、候选确认、验证码完成和数值约束有各自的提交时机。选控件前先想清楚，应用要读的是正在编辑的文本，还是用户确认后的值。
+
+本章用 AtomUI 6.3.4、Avalonia 12.2.1 和 Ant Design 桌面取值。桌面项目或 Browser 单视图启用 `UseDesktopControls()` 与相应取值包，在 AXAML 声明 `xmlns:atom="https://atomui.net"`。验证码一节使用桌面项目。 [启动与注册](../../fundamentals/startup-and-registration.md)
+
+| 读者任务 | 对应小节 |
+| --- | --- |
+| 输入订单号、参考值或多行备注 | [11.1 文本框](./text-input.md) |
+| 提交关键词，或清除当前结果 | [11.2 搜索框](./search-edit.md) |
+| 列出候选，处理异步响应并确认一项 | [11.3 自动完成](./auto-complete.md) |
+| 在现有备注中插入人员标识 | [11.4 提及输入](./mentions.md) |
+| 分格输入或粘贴验证码 | [11.5 验证码输入](./otp-line-edit.md) |
+| 编辑数量，或用步进按钮改变数值 | [11.6 数值输入与步进](./numeric-input.md) |
+| 拖动量值、按半星评分或只读展示 | [11.7 滑块与评分](./slider-and-rating.md) |

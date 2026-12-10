@@ -9,7 +9,7 @@
 
 ## 交付
 
-按[逐控件演示规划](../control-demo-plan.md)推进 84 个在线候选，基础例、进阶场景和桌面专属用法各有归属。先用保存按钮跑通 Browser、Showcase 与手册嵌入，再按章推进可复用的基础例。案例在对应本地路径验证通过后可独立推进，按 key 固定案例 ref、提交及实际快照。正文继续按本地步骤交付。
+按[逐控件演示规划](../control-demo-plan.md)推进 83 个在线候选，基础例、进阶场景和桌面专属用法各有归属。先用保存按钮跑通 Browser、Showcase 与手册嵌入，再按章推进可复用的基础例。案例在对应本地路径验证通过后可独立推进，按 key 固定案例 ref、提交及实际快照。正文继续按本地步骤交付。
 
 ## 验收
 
@@ -41,7 +41,12 @@
 | `Breadcrumb_Path` | 第 10 章 | [10.3](CH-10.md) | 本地已验，待候选发布 | [CH-10](CH-10.md#证据) |
 | `Steps_Status` | 第 10 章 | [10.4](CH-10.md) | 本地已验，待候选发布 | [CH-10](CH-10.md#证据) |
 | `Pagination_PageAndSize` | 第 10 章 | [10.6](CH-10.md) | 本地已验，待候选发布 | [CH-10](CH-10.md#证据) |
-| `AutoComplete_Commit` | 基础交互 | [11.3](CH-11.md) | 待开始 | 待登记 |
+| `TextEdit_Input` | 第 11 章 | [11.1](CH-11.md) | 本地已验，待候选发布 | [CH-11](CH-11.md#证据) |
+| `SearchEdit_Requests` | 第 11 章 | [11.2](CH-11.md) | 本地已验，待候选发布 | [CH-11](CH-11.md#证据) |
+| `AutoComplete_Commit` | 基础交互 | [11.3](CH-11.md) | 本地已验，待候选发布 | [CH-11](CH-11.md#证据) |
+| `Mentions_Trigger` | 第 11 章 | [11.4](CH-11.md) | 本地已验，待候选发布 | [CH-11](CH-11.md#证据) |
+| `NumericInput_Step` | 第 11 章 | [11.6](CH-11.md) | 本地已验，待候选发布 | [CH-11](CH-11.md#证据) |
+| `SliderAndRate_Value` | 第 11 章 | [11.7](CH-11.md) | 本地已验，待候选发布 | [CH-11](CH-11.md#证据) |
 | `Select_FilterAndCommit` | 基础交互 | [12.5](CH-12.md) | 待开始 | 待登记 |
 | `Transfer_MoveItems` | 基础交互 | [12.8](CH-12.md) | 待开始 | 待登记 |
 | `ColorPicker_Gradient` | 基础交互 | [14.1](CH-14.md) | 待开始 | 待登记 |
@@ -60,3 +65,5 @@
 
 
 第 10 章六项与示例库的英文字体修正已推送至 `AtomUIManualExamples` 的 `release/6.0`，远端读回为 [a1b176c53e5406ca119f82ae09fe31396ec222f8](https://github.com/AtomUI/AtomUI.ManualExamples/commit/a1b176c53e5406ca119f82ae09fe31396ec222f8)。第 10 章使用已发布的 AtomUI 6.3.4，沿用原有案例 key。项目锁文件、独立 Browser 启动和代表动作已验证。Showcase 活动快照及公开启动读回待登记。 [CH-10](CH-10.md#证据)
+
+第 11 章六个 Browser 示例固定于 `AtomUIManualExamples` 的 `release/6.0` 提交 [fd3dab9113d3494cf7bf17c1d00d209f9614b195](https://github.com/AtomUI/AtomUI.ManualExamples/commit/fd3dab9113d3494cf7bf17c1d00d209f9614b195)。验证码使用手册仓库内的桌面项目。构建与本地运行见 [CH-11](CH-11.md#证据)。Showcase 活动快照及公开启动读回待登记。

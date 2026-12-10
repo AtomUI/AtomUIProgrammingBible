@@ -1,0 +1,17 @@
+<atom:Window xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="OtpEntryWorkbench.MainWindow"
+             Title="Verification code" Width="570" Height="310" MinWidth="490" MinHeight="280">
+    <StackPanel Margin="24,12,24,18" Spacing="12">
+        <TextBlock FontWeight="SemiBold" FontSize="20" Text="Enter a six-digit sample code" />
+        <TextBlock Text="Paste A4-82619Z. Only digits are kept." />
+        <atom:OtpLineEdit x:Name="Code" Length="6" InputMode="Numeric" IsAllowClear="True"
+                          CellWidth="42" HorizontalAlignment="Left" Completed="OnCompleted" />
+        <StackPanel Spacing="6">
+            <TextBlock x:Name="Entered" Text="Entered: 0 / 6" />
+            <TextBlock x:Name="Completion" Text="Completed events: 0" />
+        </StackPanel>
+        <atom:Button Content="Reset" HorizontalAlignment="Left" Click="Reset" />
+    </StackPanel>
+</atom:Window>

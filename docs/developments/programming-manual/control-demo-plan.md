@@ -2,7 +2,7 @@
 
 初次规划曾以 AtomUI `v6.3.3@26058128e` 为盘点依据，第 8–23 章的 **90 节、154 个类型或接口**逐项有基础演示、进阶安排或随父例的说明，以及宿主结论。另列从发行源码和 Gallery 补查的 **95 个**子控件、部件及公开构造类型。独立交互和组件组合都纳入，生成的 Semantic Style 和框架内部模板节点随父控件契约核对。每轮开写时用 [BASE-03](tasks/BASE-03.md) 对账本轮框架快照，更新有变化的公开控件、宿主结论和主讲位置。
 
-原来的 17 项作为优先制作和联验的代表例。当前规划 **82 个控件参考及其跨章复用的浏览器候选**，加上 `Theme_ScopedOverride` 和 `AI_ConversationStream` 两个专题，共 **84 个在线候选**。控件数量、小节数量、案例数量分别统计。每个在线候选均须在目标 Browser/WASM 环境实测后签收。
+原来的 17 项作为优先制作和联验的代表例。当前规划 **81 个控件参考及其跨章复用的浏览器候选**，加上 `Theme_ScopedOverride` 和 `AI_ConversationStream` 两个专题，共 **83 个在线候选**。控件数量、小节数量、案例数量分别统计。每个在线候选均须在目标 Browser/WASM 环境实测后签收。
 
 ## 参照的官方文档
 
@@ -102,9 +102,9 @@
 | 11.2 `SearchEdit` | 输入固定关键词并执行查询 | 清除或连续搜索时核对实际请求与结果 | `SearchEdit_Requests` |  |
 | 11.3 `AutoComplete` | 输入前缀选候选 | 区分高亮、提交与取消 | `AutoComplete_Commit` |  |
 | 11.3 `AutoCompleteSearchEdit` | 在搜索输入中选择候选 | 对照确认后触发搜索的时机 | `AutoComplete_Commit` |  |
-| 11.3 `AutoCompleteTextArea` | 在多行文本中插入候选 | 确认只替换触发位置的文本 | `AutoComplete_Commit` |  |
+| 11.3 `AutoCompleteTextArea` | 在多行输入中选择完整便签 | 确认后检查写入的整段文本和换行 | `AutoComplete_Commit` |  |
 | 11.4 `Mentions` | 输入触发符并插入候选 | 在一段文本中用键盘选中或取消，验证光标位置 | `Mentions_Trigger` |  |
-| 11.5 `OtpLineEdit` | 键入固定号码并观察分格 | 粘贴合成值后核对过滤、焦点与完成事件 | `OtpLineEdit_Paste` | **桌面** · 从系统剪贴板粘贴及外部输入焦点 |
+| 11.5 `OtpLineEdit` | 键入固定号码并观察分格 | 粘贴合成值后核对过滤、焦点与完成事件 | 桌面 `OtpEntryWorkbench` | **桌面** · 从系统剪贴板粘贴及外部输入焦点 |
 | 11.6 `NumericUpDown` | 输入并确认有效数值 | 检查解析失败、限值与步长 | `NumericInput_Step` |  |
 | 11.6 `ButtonSpinner` | 用上、下操作分别发出步进 | 验证在限值和禁用条件下的状态 | `NumericInput_Step` |  |
 | 11.7 `Slider` | 拖动把手显示当前量值 | 对照方向、刻度、键盘和范围边界 | `SliderAndRate_Value` |  |
@@ -415,7 +415,6 @@
 | `SearchEdit_Requests` | [11.2](tasks/CH-11.md) |
 | `AutoComplete_Commit` | [11.3](tasks/CH-11.md) |
 | `Mentions_Trigger` | [11.4](tasks/CH-11.md) |
-| `OtpLineEdit_Paste` | [11.5](tasks/CH-11.md) |
 | `NumericInput_Step` | [11.6](tasks/CH-11.md) |
 | `SliderAndRate_Value` | [11.7](tasks/CH-11.md) |
 | `CheckBox_Selection` | [12.1](tasks/CH-12.md) |
