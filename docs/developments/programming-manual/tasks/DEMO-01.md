@@ -58,7 +58,9 @@
 | `Cascader_SelectPath` | 第 12 章 | [12.6](CH-12.md) | 本地已验，待候选发布 | [CH-12](CH-12.md#证据) |
 | `TreeSelect_Filter` | 第 12 章 | [12.7](CH-12.md) | 本地已验，待候选发布 | [CH-12](CH-12.md#证据) |
 | `Transfer_MoveItems` | 基础交互 | [12.8](CH-12.md) | 本地已验，待候选发布 | [CH-12](CH-12.md#证据) |
-| `ColorPicker_Gradient` | 基础交互 | [14.1](CH-14.md) | 待开始 | 待登记 |
+| `ColorPicker_Gradient` | 基础交互 | [14.1](CH-14.md) | 本地已验，待候选发布 | [CH-14](CH-14.md#证据) |
+| `ColorPicker_Inline` | 第 14 章 | [14.2](CH-14.md) | 本地已验，待候选发布 | [CH-14](CH-14.md#证据) |
+| `Upload_Queue` | 第 15 章 | [15.1](CH-15.md) | 本地已验，待候选发布 | [CH-15](CH-15.md#证据) |
 | `TreeView_LazySelection` | 专题 | [19.3](CH-19.md) | 待开始 | 待登记 |
 | `DataGrid_RangeQuery` | 专题 | [20.7](CH-20.md) | 待开始 | 待登记 |
 | `Tour_StepNavigation` | 专题 | [21.6](CH-21.md) | 待开始 | 待登记 |
@@ -78,3 +80,5 @@
 第 11 章六个 Browser 示例固定于 `AtomUIManualExamples` 的 `release/6.0` 提交 [fd3dab9113d3494cf7bf17c1d00d209f9614b195](https://github.com/AtomUI/AtomUI.ManualExamples/commit/fd3dab9113d3494cf7bf17c1d00d209f9614b195)。验证码使用手册仓库内的桌面项目。构建与本地运行见 [CH-11](CH-11.md#证据)。Showcase 活动快照及公开启动读回待登记。
 
 第 12 章八个示例与第 13 章四个示例固定于 `AtomUIManualExamples` 的 `release/6.0` 提交 [2d62b6b1ef77675d3356e5692181c14e4a304407](https://github.com/AtomUI/AtomUI.ManualExamples/commit/2d62b6b1ef77675d3356e5692181c14e4a304407)。构建及本地交互见 [CH-12](CH-12.md#证据) 和 [CH-13](CH-13.md#证据)。Showcase 活动快照及公开启动读回待登记。
+
+第 14 章两个颜色选择示例与第 15 章共用的上传队列示例固定于 `AtomUIManualExamples` 的 `release/6.0` 提交 [db4196ff318d7a157172d0838e780bb94baa7c2c](https://github.com/AtomUI/AtomUI.ManualExamples/commit/db4196ff318d7a157172d0838e780bb94baa7c2c)。构建及本地交互见 [CH-14](CH-14.md#证据) 和 [CH-15](CH-15.md#证据)。Showcase 活动快照及公开启动读回待登记。

@@ -294,6 +294,42 @@
                     ]
                 },
                 {
+                    "text": "颜色选择",
+                    "path": "controls/color-selection",
+                    "items": [
+                        {
+                            "text": "概述",
+                            "isIndex": true
+                        },
+                        {
+                            "text": "纯色与渐变",
+                            "path": "color-picker.md"
+                        },
+                        {
+                            "text": "内嵌面板与色板",
+                            "path": "color-picker-view.md"
+                        }
+                    ]
+                },
+                {
+                    "text": "文件上传",
+                    "path": "controls/file-upload",
+                    "items": [
+                        {
+                            "text": "概述",
+                            "isIndex": true
+                        },
+                        {
+                            "text": "文件选择与拖放",
+                            "path": "file-selection-and-drop.md"
+                        },
+                        {
+                            "text": "上传任务",
+                            "path": "upload-tasks.md"
+                        }
+                    ]
+                },
+                {
                     "text": "字段校验",
                     "path": "controls/forms/validation.md"
                 },
