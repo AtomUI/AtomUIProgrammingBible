@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="FrameworkPrinciples.LayoutView">
+    <Grid Margin="24,8,24,18" RowDefinitions="Auto,Auto,*" RowSpacing="10">
+        <TextBlock Text="在固定视口内滚动" FontSize="22" FontWeight="SemiBold" />
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="12">
+            <atom:Button x:Name="ToggleChain" Content="切换滚动链接力" Click="ToggleChaining" />
+            <TextBlock x:Name="Offsets" VerticalAlignment="Center" />
+        </StackPanel>
+        <atom:ScrollViewer x:Name="Outer" Grid.Row="2" VerticalScrollBarVisibility="Visible">
+            <StackPanel Spacing="12" Margin="0,2,14,2">
+                <TextBlock Text="外层开始" />
+                <atom:ScrollViewer x:Name="Inner" Height="180" VerticalScrollBarVisibility="Visible"
+                                   IsScrollChainingEnabled="True">
+                    <StackPanel x:Name="Rows" />
+                </atom:ScrollViewer>
+                <Border x:Name="DragSurface" Background="#E9E2F7" Padding="12" Height="48">
+                    <TextBlock x:Name="DragStatus" IsHitTestVisible="False" Text="横拖区域" />
+                </Border>
+                <Border x:Name="HoldSurface" Background="#E3F2EB" Padding="12" Height="48">
+                    <TextBlock x:Name="HoldStatus" IsHitTestVisible="False" Text="按住后松手" />
+                </Border>
+                <Border Height="270" Background="#F5F6F8" Padding="12">
+                    <TextBlock Text="外层剩余内容" />
+                </Border>
+                <atom:Button Content="外层最后一个按钮" />
+            </StackPanel>
+        </atom:ScrollViewer>
+    </Grid>
+</UserControl>

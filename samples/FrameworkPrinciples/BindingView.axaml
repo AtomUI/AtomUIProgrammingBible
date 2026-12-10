@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:sample="using:FrameworkPrinciples"
+             x:Class="FrameworkPrinciples.BindingView"
+             x:DataType="sample:BindingState">
+    <UserControl.Styles>
+        <Style Selector="TextBlock.sample-accent">
+            <Setter Property="Foreground" Value="#6941A5" />
+        </Style>
+    </UserControl.Styles>
+    <StackPanel Margin="24,8,24,18" Spacing="12">
+        <TextBlock Text="取消编辑后，原订单叫什么？" FontSize="22" FontWeight="SemiBold" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <atom:Button x:Name="DirectButton" Content="开始直接绑定" Click="BeginDirect" />
+            <atom:Button x:Name="DraftButton" Content="开始草稿绑定" Click="BeginDraft" />
+        </StackPanel>
+        <Border Background="#F6F4FB" BorderBrush="#DFD8EF" BorderThickness="1" CornerRadius="8" Padding="16">
+            <StackPanel Spacing="8">
+                <TextBlock Text="{Binding Mode}" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Stored.Number}" />
+                <atom:LineEdit x:Name="Editor"
+                               Text="{Binding Target.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <atom:Button x:Name="CancelButton" Content="取消编辑" Click="Cancel" />
+                    <TextBlock x:Name="ResultText" Text="{Binding Result}" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="已保存值" VerticalAlignment="Center" />
+                    <TextBlock x:Name="StoredName" Text="{Binding Stored.Name}"
+                               FontSize="18" FontWeight="SemiBold" Foreground="#205A47" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <StackPanel Orientation="Horizontal" Spacing="12">
+            <TextBlock Classes="sample-accent" Text="样式值" />
+            <TextBlock Classes="sample-accent" Foreground="#205A47" Text="实例值" />
+        </StackPanel>
+        <atom:ListBox ItemsSource="{Binding Orders}" SelectedIndex="0" Height="132">
+            <atom:ListBox.ItemTemplate>
+                <DataTemplate x:DataType="sample:OrderName">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="{Binding Number}" />
+                        <TextBlock Text="{Binding Name}" />
+                    </StackPanel>
+                </DataTemplate>
+            </atom:ListBox.ItemTemplate>
+        </atom:ListBox>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="446" viewBox="0 0 530 446" role="img" aria-labelledby="title description">
+  <title id="title">AtomUI 启动与注册</title>
+  <desc id="description">从 Avalonia 宿主开始，登记 AtomUI 配置，收集控件及主题取值，挂接内核，再创建桌面窗口或单视图。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#778295"/>
+    </marker>
+  </defs>
+  <rect width="530" height="446" fill="#fff"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#243148">
+    <g fill="#fff" stroke="#a8b0bd" stroke-dasharray="5 4">
+      <rect x="12" y="12" width="506" height="293" rx="12"/>
+      <rect x="12" y="329" width="506" height="105" rx="12"/>
+    </g>
+    <text x="30" y="40" font-size="19" font-weight="600">配置与挂接</text>
+    <text x="30" y="356" font-size="19" font-weight="600">创建应用视图</text>
+    <g fill="#f1ecfa" stroke="#c4b4dd">
+      <rect x="124" y="54" width="282" height="42" rx="8"/>
+      <rect x="124" y="117" width="282" height="42" rx="8"/>
+      <rect x="124" y="180" width="282" height="42" rx="8"/>
+      <rect x="124" y="243" width="282" height="42" rx="8"/>
+    </g>
+    <g fill="#eaf6ef" stroke="#b2d0bf">
+      <rect x="60" y="372" width="188" height="43" rx="8"/>
+      <rect x="282" y="372" width="188" height="43" rx="8"/>
+    </g>
+    <g text-anchor="middle" font-size="17" font-weight="600">
+      <text x="265" y="81">选择 Avalonia 宿主</text>
+      <text x="265" y="144">UseAtomUI 登记回调</text>
+      <text x="265" y="207">收集控件、语言与取值</text>
+      <text x="265" y="270">RegisterServices 挂接内核</text>
+      <text x="154" y="400">桌面 MainWindow</text>
+      <text x="376" y="400">单视图 MainView</text>
+    </g>
+    <g fill="none" stroke="#778295">
+      <path d="M265 98V113" marker-end="url(#tip)"/>
+      <path d="M265 161V176" marker-end="url(#tip)"/>
+      <path d="M265 224V239" marker-end="url(#tip)"/>
+      <path d="M265 287V318H154V368" marker-end="url(#tip)"/>
+      <path d="M265 318H376V368" marker-end="url(#tip)"/>
+    </g>
+  </g>
+</svg>

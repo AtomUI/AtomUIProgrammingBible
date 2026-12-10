@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="354" viewBox="0 0 530 354" role="img" aria-labelledby="title description">
+  <title id="title">双层滚动几何</title>
+  <desc id="description">上面是外层内容和视口，下面以更大比例标出内层内容，内层视口起点到内容起点的距离是偏移。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8Z" fill="#778295"/>
+    </marker>
+  </defs>
+  <rect width="530" height="354" fill="#fff"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#243148">
+    <rect x="12" y="12" width="506" height="148" rx="12" fill="#fff" stroke="#a8b0bd" stroke-dasharray="5 4"/>
+    <text x="30" y="40" font-size="19" font-weight="600">外层滚动区</text>
+    <rect x="32" y="56" width="209" height="85" rx="8" fill="#f1ecfa" stroke="#c4b4dd"/>
+    <rect x="44" y="69" width="185" height="42" rx="6" fill="#dfd3f0" stroke="#9677bf"/>
+    <text x="137" y="88" text-anchor="middle" font-size="16" font-weight="600">外层视口</text>
+    <text x="137" y="105" text-anchor="middle" font-size="13">包含内层控件</text>
+    <line x1="244" y1="90" x2="278" y2="90" stroke="#778295" marker-end="url(#tip)"/>
+    <text x="290" y="83" font-size="15">外层有自己的内容与偏移</text>
+    <text x="290" y="106" font-size="15">内层到达边界后可接力</text>
+
+    <rect x="12" y="175" width="506" height="167" rx="12" fill="#fff" stroke="#a8b0bd" stroke-dasharray="5 4"/>
+    <text x="30" y="204" font-size="19" font-weight="600">内层滚动区</text>
+    <rect x="32" y="219" width="209" height="104" rx="8" fill="#eaf6ef" stroke="#b2d0bf"/>
+    <rect x="44" y="268" width="185" height="31" rx="6" fill="#cce7d8" stroke="#619d7e"/>
+    <text x="137" y="289" text-anchor="middle" font-size="16" font-weight="600">视口 Viewport</text>
+    <line x1="256" y1="220" x2="256" y2="268" stroke="#778295" marker-start="url(#tip)" marker-end="url(#tip)"/>
+    <text x="269" y="249" font-size="15">偏移 Offset</text>
+    <line x1="450" y1="220" x2="450" y2="322" stroke="#778295" marker-start="url(#tip)" marker-end="url(#tip)"/>
+    <text x="437" y="289" text-anchor="end" font-size="15">内容范围 Extent</text>
+  </g>
+</svg>

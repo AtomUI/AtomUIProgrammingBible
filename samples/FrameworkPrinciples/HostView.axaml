@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="FrameworkPrinciples.HostView">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="SampleLabelBrush" Color="#6941A5" />
+    </UserControl.Resources>
+    <Grid ColumnDefinitions="*,380" Margin="24,8,24,18">
+        <StackPanel Spacing="12" Margin="0,0,12,0">
+            <TextBlock Text="观察抽屉覆盖范围" FontSize="22" FontWeight="SemiBold" />
+            <TextBlock Text="当前视图提供的资源" Foreground="{DynamicResource SampleLabelBrush}" />
+            <atom:Button x:Name="LocalButton" Content="局部宿主打开" Click="OpenLocal" />
+            <atom:Button x:Name="WindowButton" Content="窗口根打开" Click="OpenWindow" />
+        </StackPanel>
+        <Border x:Name="DrawerScope" Grid.Column="1" Background="#F3F4F6" CornerRadius="8">
+            <TextBlock Text="详情区" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+        <atom:Drawer x:Name="Details" Grid.Column="1" Title="办公耗材" DialogSize="350" Placement="Right"
+                     IsShowMask="False">
+            <TextBlock Margin="16" Text="ORD-1001 · 对照局部与窗口右缘" />
+        </atom:Drawer>
+    </Grid>
+</UserControl>

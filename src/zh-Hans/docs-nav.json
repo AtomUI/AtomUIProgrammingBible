@@ -49,6 +49,32 @@
             ]
         },
         {
+            "text": "框架原理",
+            "path": "fundamentals",
+            "items": [
+                {
+                    "text": "概述",
+                    "isIndex": true
+                },
+                {
+                    "text": "启动与注册",
+                    "path": "startup-and-registration.md"
+                },
+                {
+                    "text": "属性与绑定",
+                    "path": "properties-and-binding.md"
+                },
+                {
+                    "text": "布局与输入",
+                    "path": "layout-and-input.md"
+                },
+                {
+                    "text": "控件树与宿主",
+                    "path": "control-tree-and-hosts.md"
+                }
+            ]
+        },
+        {
             "text": "控件参考",
             "items": [
                 {

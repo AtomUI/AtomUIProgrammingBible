@@ -53,6 +53,7 @@ Avalonia 负责窗口宿主、布局、输入和渲染，AtomUI 在其上提供�
 | 已经跑通验证窗口，想做一个完整练习 | [第一个应用](./get-started/first-application.md)。把验证窗口改成可以勾选、取消和重置的发货核对单。 |
 | 在已有 Avalonia 应用中加入控件 | [项目入门](./get-started/index.md)。先核对依赖，再在现有视图中接入一个 AtomUI 控件。 |
 | 用 AI 助手开发 AtomUI 应用 | [AI 支持](./ai-support/index.md)。核对目标版本的控件 API，再编译并在窗口中验证。 |
+| 理解注册、绑定、输入和宿主 | [框架原理](./fundamentals/index.md)。用同一个示例观察启动、取消编辑、滚动接力与弹层。 |
 | 先看控件效果 | [AtomUI Gallery](https://github.com/AtomUI/AtomUI/blob/release/6.0/README.zh-CN.md#体验所有控件)。在桌面演示中查看控件外观和交互。 |
 
 ## 开源与社区

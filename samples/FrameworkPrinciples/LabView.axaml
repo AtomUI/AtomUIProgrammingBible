@@ -1,0 +1,15 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:sample="using:FrameworkPrinciples"
+             x:Class="FrameworkPrinciples.LabView">
+    <Grid RowDefinitions="Auto,*">
+        <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,18,24,12">
+            <atom:Button x:Name="BindingPageButton" Content="属性与绑定" Click="ShowBinding" />
+            <atom:Button x:Name="LayoutPageButton" Content="布局与输入" Click="ShowLayout" />
+            <atom:Button x:Name="HostPageButton" Content="控件树与宿主" Click="ShowHosts" />
+        </StackPanel>
+        <ContentControl x:Name="PageHost" Grid.Row="1" HorizontalContentAlignment="Stretch"
+                        VerticalContentAlignment="Stretch" />
+    </Grid>
+</UserControl>

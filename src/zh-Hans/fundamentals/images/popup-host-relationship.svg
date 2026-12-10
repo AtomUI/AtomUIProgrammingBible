@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="412" viewBox="0 0 530 412" role="img" aria-labelledby="title description">
+  <title id="title">控件树与弹层宿主</title>
+  <desc id="description">控件实例沿逻辑作用域查找资源并展开模板。Drawer 可选择局部内容层或顶层呈现层，Popup 可使用窗口覆盖层或独立弹层根。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#778295"/>
+    </marker>
+  </defs>
+  <rect width="530" height="412" fill="#fff"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#243148" font-size="17">
+    <g fill="#fff" stroke="#a8b0bd" stroke-dasharray="5 4">
+      <rect x="12" y="12" width="506" height="133" rx="12"/>
+      <rect x="12" y="159" width="506" height="241" rx="12"/>
+    </g>
+    <text x="30" y="40" font-size="19" font-weight="600">视图与资源</text>
+    <text x="30" y="188" font-size="19" font-weight="600">弹层的呈现位置</text>
+    <g fill="#f1ecfa" stroke="#c4b4dd">
+      <rect x="28" y="68" width="126" height="56" rx="8"/>
+      <rect x="201" y="68" width="128" height="56" rx="8"/>
+      <rect x="376" y="68" width="126" height="56" rx="8"/>
+    </g>
+    <g fill="#eaf6ef" stroke="#b2d0bf">
+      <rect x="28" y="205" width="185" height="56" rx="8"/>
+      <rect x="317" y="205" width="185" height="56" rx="8"/>
+      <rect x="28" y="310" width="185" height="70" rx="8"/>
+      <rect x="317" y="310" width="185" height="70" rx="8"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="91" y="91" font-weight="600">资源作用域</text>
+      <text x="91" y="111" font-size="14">视图或应用</text>
+      <text x="265" y="102" font-weight="600">控件实例</text>
+      <text x="439" y="91" font-weight="600">模板部件</text>
+      <text x="439" y="111" font-size="14">视觉树中的元素</text>
+      <text x="120" y="240" font-weight="600">Drawer.OpenOn</text>
+      <text x="409" y="240" font-weight="600">Popup 定位目标</text>
+      <text x="120" y="339">局部内容呈现层</text>
+      <text x="120" y="363">或顶层呈现层</text>
+      <text x="409" y="339">当前窗口覆盖层</text>
+      <text x="409" y="363">或独立弹层根</text>
+      <text x="177" y="83" font-size="14">查找</text>
+      <text x="353" y="83" font-size="14">展开</text>
+      <text x="120" y="290" font-size="14">按锚点</text>
+      <text x="409" y="290" font-size="14">按平台和配置</text>
+    </g>
+    <g stroke="#778295" marker-end="url(#tip)">
+      <path d="M198 100H158"/>
+      <path d="M332 100H372"/>
+      <path d="M120 264V274M120 295V306"/>
+      <path d="M409 264V274M409 295V306"/>
+    </g>
+  </g>
+</svg>

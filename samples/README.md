@@ -7,6 +7,7 @@
 | [ExistingApplication](ExistingApplication/README.md) | 第 3 章，在已有 Avalonia 发货核对单中接入 AtomUI。 |
 | [AiAssistedDevelopment](AiAssistedDevelopment/README.md) | 第 37 章，核对已还原版本和 AgentDocs，并经 CLI、MCP 与桌面操作验证进度窗口。 |
 | [ConversationUI](ConversationUI/README.md) | 第 38 章，以本地样本验证会话界面、流式滚动、取消和重试。 |
+| [FrameworkPrinciples](FrameworkPrinciples/README.md) | 第 4–7 章，从同一窗口验证启动、绑定、滚动、手势和抽屉宿主。 |
 | [DraftSaveWorkbench](DraftSaveWorkbench/README.md) | 第 33 章，编写并验证草稿保存栏控件包。 |
 | [DesignLanguageAndResources](DesignLanguageAndResources/README.md) | 第 34、35 章，制作设计语言及资源包，并发布消费应用。 |
 | [MigrationAndCompatibility](MigrationAndCompatibility/README.md) | 第 36 章，验证两个发行版本之间的草稿迁移、保存与回退。 |
