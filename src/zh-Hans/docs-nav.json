@@ -154,6 +154,40 @@
                     ]
                 },
                 {
+                    "text": "导航",
+                    "path": "controls/navigation",
+                    "items": [
+                        {
+                            "text": "概述",
+                            "isIndex": true
+                        },
+                        {
+                            "text": "菜单",
+                            "path": "menu.md"
+                        },
+                        {
+                            "text": "导航菜单",
+                            "path": "nav-menu.md"
+                        },
+                        {
+                            "text": "面包屑",
+                            "path": "breadcrumb.md"
+                        },
+                        {
+                            "text": "步骤条",
+                            "path": "steps.md"
+                        },
+                        {
+                            "text": "标签页与标签栏",
+                            "path": "tabs.md"
+                        },
+                        {
+                            "text": "分页",
+                            "path": "pagination.md"
+                        }
+                    ]
+                },
+                {
                     "text": "字段校验",
                     "path": "controls/forms/validation.md"
                 },

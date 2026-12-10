@@ -24,4 +24,4 @@ title: 分隔线
 
 ![无标题和带标题的水平分隔线，行内竖线及两种边框](./images/separator-orientations.webp)
 
-<case-preview version="release/6.0" library="AtomUIManualExamples" key="Separator_Basic" height="370" source="true" />
+<case-preview version="release/6.0" library="AtomUIManualExamples" key="Separator_Basic" height="414" source="true" />

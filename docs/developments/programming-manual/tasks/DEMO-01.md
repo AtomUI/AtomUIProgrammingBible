@@ -35,7 +35,12 @@
 | `Separator_Basic` | 第 8 章 | [8.4](CH-08.md) | 本地已验，待候选发布 | [CH-08](CH-08.md#证据) |
 | `Masonry_Resize` | 第 8 章 | [8.5](CH-08.md) | 本地已验，待候选发布 | [CH-08](CH-08.md#证据) |
 | `Splitter_Resize` | 第 8 章 | [8.6](CH-08.md) | 本地已验，待候选发布 | [CH-08](CH-08.md#证据) |
-| `Tabs_Selection` | 基础交互 | [10.5](CH-10.md) | 待开始 | 待登记 |
+| `Tabs_Selection` | 基础交互 | [10.5](CH-10.md) | 本地已验，待候选发布 | [CH-10](CH-10.md#证据) |
+| `Menu_CommandPaths` | 第 10 章 | [10.1](CH-10.md) | 本地已验，待候选发布 | [CH-10](CH-10.md#证据) |
+| `NavMenu_Path` | 第 10 章 | [10.2](CH-10.md) | 本地已验，待候选发布 | [CH-10](CH-10.md#证据) |
+| `Breadcrumb_Path` | 第 10 章 | [10.3](CH-10.md) | 本地已验，待候选发布 | [CH-10](CH-10.md#证据) |
+| `Steps_Status` | 第 10 章 | [10.4](CH-10.md) | 本地已验，待候选发布 | [CH-10](CH-10.md#证据) |
+| `Pagination_PageAndSize` | 第 10 章 | [10.6](CH-10.md) | 本地已验，待候选发布 | [CH-10](CH-10.md#证据) |
 | `AutoComplete_Commit` | 基础交互 | [11.3](CH-11.md) | 待开始 | 待登记 |
 | `Select_FilterAndCommit` | 基础交互 | [12.5](CH-12.md) | 待开始 | 待登记 |
 | `Transfer_MoveItems` | 基础交互 | [12.8](CH-12.md) | 待开始 | 待登记 |
@@ -52,3 +57,6 @@
 
 
 第 9 章五项已推送至 `AtomUIManualExamples` 的 `release/6.0`，远端读回为 [c468d446d831209c26e5d3e343d67be654c824d1](https://github.com/AtomUI/AtomUI.ManualExamples/commit/c468d446d831209c26e5d3e343d67be654c824d1)。单项目构建、独立 Browser 启动及代表动作已验证。Showcase 活动快照、公开预览及文章内读回待登记。 [CH-09](CH-09.md#证据)
+
+
+第 10 章六项与示例库的英文字体修正已推送至 `AtomUIManualExamples` 的 `release/6.0`，远端读回为 [a1b176c53e5406ca119f82ae09fe31396ec222f8](https://github.com/AtomUI/AtomUI.ManualExamples/commit/a1b176c53e5406ca119f82ae09fe31396ec222f8)。第 10 章使用已发布的 AtomUI 6.3.4，沿用原有案例 key。项目锁文件、独立 Browser 启动和代表动作已验证。Showcase 活动快照及公开启动读回待登记。 [CH-10](CH-10.md#证据)

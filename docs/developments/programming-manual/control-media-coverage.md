@@ -60,7 +60,7 @@
 | 节与公开标识 | 新图或引用 | 读者要看清什么 | 演示方式 |
 | --- | --- | --- | --- |
 | 10.1 菜单<br>`Menu`、`ContextMenu` | `menu-and-context-menu.webp` | 普通菜单与上下文菜单成对展示，保留触发目标及子菜单。需要独立原生 Popup 的例子使用声明的桌面宿主。 | 在线候选 `Menu_CommandPaths`。有单列桌面场景 |
-| 10.2 导航菜单<br>`NavMenu` | `nav-menu-expanded.webp` | 显示父子层级、展开路径和当前选中项。 | 在线候选 `NavMenu_Path` |
+| 10.2 导航菜单<br>`SideNav`、`TopNav` | `nav-menu-expanded.webp` | 显示父子层级、展开路径和当前选中项。 | 在线候选 `NavMenu_Path` |
 | 10.3 面包屑<br>`Breadcrumb` | `breadcrumb-path.webp` | 标出父级路径和不可继续返回的当前位置。 | 在线候选 `Breadcrumb_Path` |
 | 10.4 步骤条<br>`Steps` | `steps-status.webp` | 同屏显示当前、完成及异常步骤。 | 在线候选 `Steps_Status` |
 | 10.5 标签页与标签栏<br>`TabControl`、`CardTabControl`、`TabStrip`、`CardTabStrip` | `tab-overflow.webp`、`tab-strip-and-host.webp` | 保留溢出操作与选中页。另图比较 TabControl 系列托管内容与 TabStrip 系列的条带。 | 在线候选 `Tabs_Selection` |
