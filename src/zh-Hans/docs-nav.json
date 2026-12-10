@@ -41,6 +41,10 @@
                 {
                     "text": "AI 辅助开发",
                     "path": "ai-assisted-development.md"
+                },
+                {
+                    "text": "开发 AI 会话界面",
+                    "path": "conversation-ui.md"
                 }
             ]
         },
@@ -54,6 +58,10 @@
                 {
                     "text": "抽屉",
                     "path": "controls/overlays-and-dialogs/drawer.md"
+                },
+                {
+                    "text": "开发 AI 会话界面",
+                    "path": "ai-support/conversation-ui.md"
                 }
             ]
         },

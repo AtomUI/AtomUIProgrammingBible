@@ -1,0 +1,92 @@
+<atom:Window xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:local="using:ConversationUI"
+             x:Class="ConversationUI.MainWindow"
+             Title="会话工作台" Width="900" Height="676" MinWidth="740" MinHeight="555">
+    <atom:Window.Styles>
+        <Style Selector="Border.message">
+            <Setter Property="BorderBrush" Value="#E0E6ED" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="CornerRadius" Value="9" />
+            <Setter Property="Padding" Value="15,12" />
+        </Style>
+        <Style Selector="Border.message.user">
+            <Setter Property="BorderBrush" Value="#D6E6F8" />
+            <Setter Property="Background" Value="#EAF4FF" />
+        </Style>
+    </atom:Window.Styles>
+
+    <Grid ColumnDefinitions="192,*" Background="White">
+        <Border Background="#F3F6FA" BorderBrush="#E0E6ED" BorderThickness="0,0,1,0">
+            <StackPanel Margin="18,24" Spacing="10">
+                <TextBlock Text="会话" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,5" />
+                <atom:Button x:Name="ShippingButton" Content="发货复核" HorizontalAlignment="Stretch"
+                             Click="OnShippingClick" />
+                <atom:Button x:Name="InventoryButton" Content="库存盘点" HorizontalAlignment="Stretch"
+                             Click="OnInventoryClick" />
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto">
+            <Grid Margin="22,16,22,14" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <StackPanel Spacing="2">
+                    <TextBlock x:Name="SessionTitle" FontSize="22" FontWeight="SemiBold" />
+                    <TextBlock Text="本地样本 · 回复按段生成" Foreground="#526478" />
+                </StackPanel>
+                <atom:Button x:Name="LatestButton" Grid.Column="1" Content="回到最新" VerticalAlignment="Center"
+                             Click="OnLatestClick" />
+            </Grid>
+
+            <ScrollViewer x:Name="Timeline" Grid.Row="1" Background="#F8FAFC"
+                          HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" AllowAutoHide="False"
+                          AutomationProperties.Name="会话消息">
+                <ItemsControl x:Name="MessageList" Margin="22,15,18,15">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Spacing="10" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="local:ChatMessage" x:CompileBindings="True">
+                            <Border Classes="message" Classes.user="{Binding IsUser}">
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="{Binding Role}" FontWeight="SemiBold" Foreground="#24547D" />
+                                    <SelectableTextBlock Text="{Binding Body}" TextWrapping="Wrap" />
+                                    <TextBlock IsVisible="{Binding HasAttachment}" Text="{Binding Attachment}"
+                                               Foreground="#526478" />
+                                    <TextBlock IsVisible="{Binding HasStatus}" Text="{Binding Status}"
+                                               Foreground="#526478" TextWrapping="Wrap" />
+                                    <atom:HyperLinkButton IsVisible="{Binding HasSource}" NavigateUri="{Binding SourceUri}"
+                                                         HorizontalAlignment="Left" Content="来源 · 发货核对单" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <Border Grid.Row="2" BorderBrush="#E0E6ED" BorderThickness="0,1,0,0" Padding="22,12,22,16">
+                <StackPanel Spacing="9">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <atom:LineEdit x:Name="PromptInput" PlaceholderText="输入发货或盘点问题"
+                                       AutomationProperties.Name="会话输入" KeyDown="OnPromptKeyDown" />
+                        <atom:Button x:Name="SendButton" Grid.Column="1" Content="发送" ButtonType="Primary"
+                                     Click="OnSendClick" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <atom:Button x:Name="AttachmentButton" Content="添加样本附件" Click="OnAttachmentClick" />
+                            <TextBlock x:Name="AttachmentStatus" VerticalAlignment="Center" Foreground="#526478" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                            <atom:Button x:Name="RetryButton" Content="重试" Click="OnRetryClick" />
+                            <atom:Button x:Name="StopButton" Content="停止生成" Click="OnStopClick" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</atom:Window>
