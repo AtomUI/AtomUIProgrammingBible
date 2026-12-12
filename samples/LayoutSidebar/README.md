@@ -8,4 +8,4 @@ dotnet run --project samples/LayoutSidebar/LayoutSidebar.csproj -c Release
 
 先打开侧栏，观察 Inline 模式下正文为侧栏让出 176 DIP。保持侧栏打开，切换到 Overlay，观察正文回到完整宽度而侧栏盖在左侧。关闭侧栏后正文完整可见。两个按钮位于侧栏的覆盖范围之外。
 
-AtomUI 的 `SplitView` 在该版本标记为不支持 Browser。这个示例使用桌面 `AtomUI.Desktop.Controls.Window`。
+这个工程使用桌面窗口 `AtomUI.Desktop.Controls.Window`。从 AtomUI 6.3.5 起，`SplitView` 也支持 Browser 单视图。参见[第 8.7 节「侧栏」](../../src/zh-Hans/controls/layout-containers/split-view.md)和[浏览器示例源码](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0/entries/controls/layout/split-view)。

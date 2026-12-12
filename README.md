@@ -1,52 +1,221 @@
+<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
+
 <p align="center">
-  <img alt="AtomUIOSS logo" src="resources/images/atomui-oss.svg" width="300" />
-  <h1 align="center">AtomUI Documentation</h1>
+  <a href="src/zh-Hans/Index.md"><img src="src/zh-Hans/images/atomui-oss-cover.webp" width="720" alt="AtomUI OSS · Avalonia" /></a>
 </p>
 
-## Contribution
-Everyone is welcome to help improve the documentation. To contribute to the AtomUI documentation, you need to fork this repository and submit a pull request for your proposed markdown or image changes.
+<h1 align="center">AtomUI Programming Bible</h1>
 
-See the [AtomUI 编程手册编写与交付规范](docs/manual-guidelines.md) for the book structure, article and example requirements, and release checks.
+<p align="center">Build desktop apps for Windows, macOS, and Linux with AtomUI and Avalonia.</p>
 
-## DocsKit Layout
+<p align="center">
+  <a href="https://github.com/AtomUI/AtomUI"><img src="https://img.shields.io/badge/AtomUI-6.x-cc1730?style=flat-square" alt="AtomUI 6.x" /></a>
+  <a href="https://github.com/AvaloniaUI/Avalonia"><img src="https://img.shields.io/badge/Avalonia-12.x-6D56CF?style=flat-square" alt="Avalonia 12.x" /></a>
+  <a href="src/zh-Hans/Index.md"><img src="https://img.shields.io/badge/Docs-zh--Hans-1677ff?style=flat-square" alt="简体中文" /></a>
+</p>
 
-This repository uses the AtomIdea DocsKit manual layout compatible with ABP Docs:
+<p align="center">
+  <a href="src/zh-Hans/Index.md">Manual</a> ·
+  <a href="src/zh-Hans/get-started/installation.md">Install</a> ·
+  <a href="src/zh-Hans/appendices/control-index.md">Controls</a> ·
+  <a href="samples/README.md">Samples</a> ·
+  <a href="src/zh-Hans/changelog/upgrade-path.md">Upgrade</a>
+</p>
 
-```text
-src/
-+-- docs-langs.json
-`-- zh-Hans/
-    +-- docs-nav.json
-    +-- docs-params.json
-    +-- Index.md
-    `-- ...
+Use C# and AXAML to build a shipping checklist and an order workbench. The manual is written in **Simplified Chinese** and covers **38 chapters and 182 sections**, with 91 browser examples and nine sets of desktop samples.
+
+## Start here
+
+| I want to… | Start with |
+| --- | --- |
+| Create my first app | [Install Avalonia and AtomUI](src/zh-Hans/get-started/installation.md) → [Build the shipping checklist](src/zh-Hans/get-started/first-application.md) |
+| Add AtomUI to an existing app | [Compare the two projects](samples/ExistingApplication/README.md) → [Register the packages](src/zh-Hans/get-started/existing-application.md) |
+| Find a control by name | [Control index](src/zh-Hans/appendices/control-index.md) → [Packages and registration](src/zh-Hans/appendices/packages-and-registration.md) |
+| Customize an application | [Design languages](src/zh-Hans/theming-and-localization/design-languages.md) → [Scoped themes](src/zh-Hans/theming-and-localization/tokens-and-scoped-theming.md) → [Control templates](src/zh-Hans/theming-and-localization/semantic-parts-and-templates.md) |
+| Work with AI | [Verify generated code](src/zh-Hans/ai-support/ai-assisted-development.md) or [build a chat interface](src/zh-Hans/ai-support/conversation-ui.md) |
+
+### Run a desktop sample
+
+Install [.NET SDK 10.0.403](https://dotnet.microsoft.com/download/dotnet/10.0) or a later patch in the [same SDK feature band](samples/global.json). From the repository root, run the sidebar example.
+
+```sh
+cd samples/LayoutSidebar
+dotnet run -c Release
 ```
 
-Recommended DocsKit project settings:
+Open the sidebar with **显示／关闭侧栏**. In `Inline` mode the order list gives up 176 DIP. Press **切换覆盖／留位** to switch to `Overlay` and watch the list regain its full width beneath the sidebar. [Read the layout explanation](src/zh-Hans/controls/layout-containers/split-view.md).
 
-- `RepositoryRootPath`: `src`
-- `LanguageConfigDocumentName`: `docs-langs.json`
-- `TableOfContentDocumentName`: `docs-nav.json`
-- `ParametersDocumentName`: `docs-params.json`
-- `DefaultDocumentName`: `Index`
-- `DefaultLanguageCode`: `zh-Hans`
+## Inside the order workbench
 
-## Thanks
-Thank you for all your contributions and efforts to improve the AtomUI documentation. Thank you for being a member of our AtomUI/Avalonia community and building a useful cross-platform desktop software control library together.
+Follow one order through three chapters. [Filter the list](src/zh-Hans/order-workbench/order-query.md), [edit a draft without losing your place](src/zh-Hans/order-workbench/order-editing.md), then [retry a failed save](src/zh-Hans/order-workbench/async-operations-and-feedback.md). Try cancelling an edit first. The original row should keep its name.
 
-## Community
+[![The order list stays visible while order ORD-1001 is edited in a drawer on the right](src/zh-Hans/get-started/images/workbench-overview.webp)](src/zh-Hans/order-workbench/order-editing.md)
 
-<div align="center">
-    <table>
-      <tr>
-        <th>Wechat Press</th>
-        <th>Wechat Group</th>
-        <th>QQ Group</th>
-      </tr>
-      <tr>
-        <td><img src="resources/images/qinware-wechatpress.png" width="300"/> </td>
-        <td><img src="resources/images/atomui-wechat.png" width="300"/></td>
-        <td><img src="resources/images/atomui-qq.png" width="300"/></td>
-      </tr>
-    </table>
-</div>
+<details>
+<summary><strong>Explore six more examples</strong> · Select a screenshot to open its chapter</summary>
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%"><a href="src/zh-Hans/theming-and-localization/semantic-parts-and-templates.md">Style a button label<br /><img src="src/zh-Hans/theming-and-localization/images/button-content-part.webp" alt="A scoped style changes only the first of two button labels" /></a></td>
+    <td align="center" valign="top" width="50%"><a href="src/zh-Hans/controls/forms/validation.md">Validate a form<br /><img src="src/zh-Hans/controls/forms/images/form-validation-error.webp" alt="The empty order name receives focus and shows a required-field error" /></a></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%"><a href="src/zh-Hans/controls/data-grid/row-editing.md">Edit a DataGrid row<br /><img src="src/zh-Hans/controls/data-grid/images/datagrid-row-edit.webp" alt="The first row of the order grid offers Save and Cancel" /></a></td>
+    <td align="center" valign="top" width="50%"><a href="src/zh-Hans/controls/lists-and-trees/tree-view.md">Load a tree on demand<br /><img src="src/zh-Hans/controls/lists-and-trees/images/tree-expanded-selection.webp" alt="East dock selected after the child nodes load" /></a></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%"><a href="src/zh-Hans/theming-and-localization/design-languages.md">Switch design languages<br /><img src="src/zh-Hans/theming-and-localization/images/save-ant-design-light.webp" alt="Ant Design, Shadcn and PrimeNG choices share one draft" /></a></td>
+    <td align="center" valign="top" width="50%"><a href="src/zh-Hans/ai-support/conversation-ui.md">Stream a chat reply<br /><img src="src/zh-Hans/ai-support/images/conversation-workbench.webp" alt="A shipping conversation shows a sample attachment and a reply with a source link" /></a></td>
+  </tr>
+</table>
+
+</details>
+
+## Chapters
+
+Expand a section to browse its chapters. The AI chapters follow Getting Started and retain their chapter numbers, 37 and 38.
+
+<details>
+<summary><strong>I · Getting started · Chapters 1–3</strong></summary>
+
+- [1. Project overview](src/zh-Hans/get-started/project-overview.md) — See how AtomUI builds on Avalonia and which platforms it supports.
+- [2. Your first application](src/zh-Hans/get-started/first-application.md) — Build a shipping checklist with progress and reset actions.
+- [3. Integrating an existing application](src/zh-Hans/get-started/existing-application.md) — Reuse view models and commands alongside Avalonia controls.
+
+</details>
+
+<details>
+<summary><strong>AI support · Chapters 37–38</strong></summary>
+
+- [37. AI-assisted development](src/zh-Hans/ai-support/ai-assisted-development.md) — Check generated code against versioned AgentDocs, CLI, and MCP results.
+- [38. Building a chat interface](src/zh-Hans/ai-support/conversation-ui.md) — Stream replies, stop generation, and retry without duplicating messages.
+
+</details>
+
+<details>
+<summary><strong>II · How AtomUI works · Chapters 4–7</strong></summary>
+
+- [4. Startup and registration](src/zh-Hans/fundamentals/startup-and-registration.md) — Connect the application lifetime, control packages, and themes.
+- [5. Properties and binding](src/zh-Hans/fundamentals/properties-and-binding.md) — Compare editing an order directly with editing a draft.
+- [6. Layout and input](src/zh-Hans/fundamentals/layout-and-input.md) — Trace measurement, hit testing, gestures, and nested scrolling.
+- [7. Control trees and hosts](src/zh-Hans/fundamentals/control-tree-and-hosts.md) — Find the resource scope and popup host for a control.
+
+</details>
+
+<details>
+<summary><strong>III · Control reference · Chapters 8–23</strong></summary>
+
+- [8. Layout containers](src/zh-Hans/controls/layout-containers/index.md) — Arrange responsive columns, flexible rows, and sidebars.
+- [9. Buttons and commands](src/zh-Hans/controls/buttons-and-commands/index.md) — Bind a save command and prevent duplicate submissions.
+- [10. Navigation](src/zh-Hans/controls/navigation/index.md) — Choose between menus, side navigation, tabs, and pagination.
+- [11. Text and numeric input](src/zh-Hans/controls/text-and-numeric-input/index.md) — Handle search suggestions, verification codes, and numeric limits.
+- [12. Selection controls](src/zh-Hans/controls/selection/index.md) — Choose a list, a cascading path, a tree, or a transfer view.
+- [13. Dates and times](src/zh-Hans/controls/date-and-time/index.md) — Select a date range and distinguish a candidate from a confirmed value.
+- [14. Color selection](src/zh-Hans/controls/color-selection/index.md) — Edit solid colors and gradients in a popup or an embedded panel.
+- [15. File uploads](src/zh-Hans/controls/file-upload/index.md) — Check files, track progress, and retry or cancel a transfer.
+- [16. Forms](src/zh-Hans/controls/forms/index.md) — Validate named fields, submit a snapshot, and reset the draft.
+- [17. Text and images](src/zh-Hans/controls/text-and-images/index.md) — Load and preview images, draw icons, and handle overflow.
+- [18. Content display](src/zh-Hans/controls/content-display/index.md) — Group details in cards and show status with badges and timelines.
+- [19. Lists and trees](src/zh-Hans/controls/lists-and-trees/index.md) — Keep selection stable while grouping rows or loading child nodes.
+- [20. DataGrid](src/zh-Hans/controls/data-grid/index.md) — Query, select, and edit rows from local or remote data sources.
+- [21. Loading and feedback](src/zh-Hans/controls/loading-and-feedback/index.md) — Choose progress indicators, messages, or persistent notifications.
+- [22. Overlays and dialogs](src/zh-Hans/controls/overlays-and-dialogs/index.md) — Anchor popups, open a drawer, and return focus after closing.
+- [23. Desktop windows](src/zh-Hans/controls/desktop-windows/index.md) — Configure title bars, splash screens, and window lifetimes.
+
+</details>
+
+<details>
+<summary><strong>IV · Themes and localization · Chapters 24–29</strong></summary>
+
+- [24. Design languages](src/zh-Hans/theming-and-localization/design-languages.md) — Switch between Ant Design, Shadcn, and PrimeNG at runtime.
+- [25. Tokens and scoped themes](src/zh-Hans/theming-and-localization/tokens-and-scoped-theming.md) — Apply a brand color to just one part of a page.
+- [26. Semantic parts and templates](src/zh-Hans/theming-and-localization/semantic-parts-and-templates.md) — Style one part of a control or replace its template.
+- [27. Motion and transitions](src/zh-Hans/theming-and-localization/motion-and-transitions.md) — Handle interrupted transitions and reduced motion.
+- [28. Fonts and icons](src/zh-Hans/theming-and-localization/fonts-and-icons.md) — Register fonts, configure fallback, and check icon sizing.
+- [29. Localization](src/zh-Hans/theming-and-localization/localization.md) — Change language, regional formats, and layout direction.
+
+</details>
+
+<details>
+<summary><strong>V · Order workbench · Chapters 30–32</strong></summary>
+
+- [30. Querying orders](src/zh-Hans/order-workbench/order-query.md) — Filter orders and keep the active query across pages.
+- [31. Editing orders](src/zh-Hans/order-workbench/order-editing.md) — Validate a draft in a drawer while keeping the list visible.
+- [32. Async operations and feedback](src/zh-Hans/order-workbench/async-operations-and-feedback.md) — Confirm deletion, prevent duplicate writes, and retry failed saves.
+
+</details>
+
+<details>
+<summary><strong>VI · Extensions and deployment · Chapters 33–36</strong></summary>
+
+- [33. Custom control packages](src/zh-Hans/extensions-and-deployment/custom-control-package.md) — Build and test a reusable draft toolbar in a separate application.
+- [34. Design languages and resource packages](src/zh-Hans/extensions-and-deployment/design-language-and-resource-packs.md) — Package theme values, fonts, icons, and translations.
+- [35. Publishing and trimming](src/zh-Hans/extensions-and-deployment/deployment-and-trimming.md) — Compare self-contained, trimmed, and NativeAOT builds.
+- [36. Migration and compatibility](src/zh-Hans/extensions-and-deployment/migration-and-compatibility.md) — Convert an old draft and verify that a rollback still works.
+
+</details>
+
+**Appendices**　[A Packages and registration](src/zh-Hans/appendices/packages-and-registration.md) · [B Control index](src/zh-Hans/appendices/control-index.md) · [C Platforms and hosts](src/zh-Hans/appendices/platforms-and-hosts.md) · [D Troubleshooting](src/zh-Hans/appendices/troubleshooting.md) · [E Terms and versions](src/zh-Hans/appendices/terms-and-versions.md)
+
+## Example code
+
+**Browser examples** · The [companion repository](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0) contains 91 standalone Avalonia WebAssembly projects. With the .NET WebAssembly workload installed, run `./scripts/build-entry.sh Button_SaveCommand` from that repository’s root. Serve the published `wwwroot` directory over HTTP to try the save command.
+
+[Save command](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0/entries/controls/button/save-command) · [Order editor](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0/entries/order-workbench/edit) · [Streaming chat](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0/entries/ai-support/conversation-stream) · [Full catalog](https://github.com/AtomUI/AtomUI.ManualExamples/blob/release/6.0/catalog.json)
+
+<details>
+<summary><strong>Desktop samples</strong> · Nine sets of examples with run instructions</summary>
+
+- [ExistingApplication](samples/ExistingApplication/README.md) — Compare a shipping checklist before and after adopting AtomUI.
+- [FrameworkPrinciples](samples/FrameworkPrinciples/README.md) — Experiment with binding, focus, nested scrolling, and popup hosts.
+- [LayoutSidebar](samples/LayoutSidebar/README.md) — Compare inline and overlay layouts.
+- [OtpEntryWorkbench](samples/OtpEntryWorkbench/README.md) — Paste a code and inspect digit filtering and completion events.
+- [DraftSaveWorkbench](samples/DraftSaveWorkbench/README.md) — Build a control package and test it in a consumer app.
+- [DesignLanguageAndResources](samples/DesignLanguageAndResources/README.md) — Switch themes and load packaged resources after publishing.
+- [MigrationAndCompatibility](samples/MigrationAndCompatibility/README.md) — Migrate a draft from 6.2.15 to 6.3.3 and roll back.
+- [AiAssistedDevelopment](samples/AiAssistedDevelopment/README.md) — Verify a ProgressBar property against matching AgentDocs.
+- [ConversationUI](samples/ConversationUI/README.md) — Test streaming and retries with local replies and no API key.
+
+</details>
+
+## Versions and upgrades
+
+The `release/6.0` branch covers **AtomUI 6.x**. Most examples use AtomUI **6.3.5**, Avalonia **12.2.1**, and .NET **10**. The migration and AgentDocs exercises pin specific versions so you can reproduce the comparisons.
+
+Upgrading an application? Start with the [upgrade path](src/zh-Hans/changelog/upgrade-path.md). If a property no longer compiles, look up its old name in the [change index](src/zh-Hans/changelog/by-component.md).
+
+[Changelog](src/zh-Hans/changelog/index.md) · [Release notes](src/zh-Hans/changelog/release-notes.md) · [Manual revisions](src/zh-Hans/changelog/manual-revisions.md) · [5.x manual](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/5.0/src/zh_CN/index.md)
+
+## Projects and community
+
+[AtomUI](https://github.com/AtomUI/AtomUI) provides the controls and themes for [Avalonia](https://github.com/AvaloniaUI/Avalonia). [AtomUI.AgentDocs](https://github.com/AtomUI/AtomUI.AgentDocs) provides versioned API references for coding assistants.
+
+Found a missing step or a broken example? [Report a documentation issue](https://github.com/AtomUI/AtomUIProgrammingBible/issues) with the page link, package versions, and what you observed. To propose an edit, see [Contributing](CONTRIBUTING.md).
+
+<details>
+<summary>WeChat and QQ community channels</summary>
+
+<p align="center">
+  <a href="resources/images/qinware-wechatpress.png"><img src="resources/images/qinware-wechatpress.png" width="156" alt="WeChat official account" /></a><br />
+  WeChat official account
+</p>
+
+<p align="center">
+  <a href="resources/images/atomui-wechat.png"><img src="resources/images/atomui-wechat.png" width="156" alt="WeChat group" /></a><br />
+  WeChat group
+</p>
+
+<p align="center">
+  <a href="resources/images/atomui-qq.png"><img src="resources/images/atomui-qq.png" width="156" alt="QQ group" /></a><br />
+  QQ group
+</p>
+
+</details>
+
+Thanks to the authors, reviewers, and developers who test these examples and report what they find.
+
+[![GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-27845d?style=flat-square)](LICENSE) [![Contributors](https://img.shields.io/github/contributors/AtomUI/AtomUIProgrammingBible?style=flat-square)](https://github.com/AtomUI/AtomUIProgrammingBible/graphs/contributors) [![GitHub stars](https://img.shields.io/github/stars/AtomUI/AtomUIProgrammingBible?style=flat-square)](https://github.com/AtomUI/AtomUIProgrammingBible)
+
+## License
+
+This repository uses the [GNU General Public License v3.0](LICENSE). The bundled Inter font has its own [SIL Open Font License](samples/DesignLanguageAndResources/Workbench.Extensions.Resources/FONT-LICENSE.txt).
