@@ -11,11 +11,11 @@ title: 颜色选择
 
 ## 接入可选包
 
-本章使用 AtomUI 6.3.4、Avalonia 12.2.1 和 Ant Design。给项目添加控件包和配套设计语言取值包。
+本章使用 AtomUI 6.3.5、Avalonia 12.2.1 和 Ant Design。给项目添加控件包和配套设计语言取值包。
 
 ```sh
-dotnet add package AtomUI.Desktop.Controls.ColorPicker --version 6.3.4
-dotnet add package AtomUI.Desktop.Controls.ColorPicker.Themes.AntDesign --version 6.3.4
+dotnet add package AtomUI.Desktop.Controls.ColorPicker --version 6.3.5
+dotnet add package AtomUI.Desktop.Controls.ColorPicker.Themes.AntDesign --version 6.3.5
 ```
 
 在现有 `UseAtomUI` 配置里注册两个入口。两个调用都会接上各自依赖的桌面控件和取值。
@@ -29,4 +29,4 @@ builder.UseDesktopColorPicker();
 builder.UseAntDesign(language => language.AddDesktopColorPicker());
 ```
 
-AXAML 沿用 `xmlns:atom="https://atomui.net"`。Browser 与桌面宿主可共用这套控件和设计语言注册。 [启动与注册](../../fundamentals/startup-and-registration.md) · [ColorPicker 控件包](https://www.nuget.org/packages/AtomUI.Desktop.Controls.ColorPicker/6.3.4) · [Ant Design 取值包](https://www.nuget.org/packages/AtomUI.Desktop.Controls.ColorPicker.Themes.AntDesign/6.3.4)
+AXAML 沿用 `xmlns:atom="https://atomui.net"`。Browser 与桌面宿主可共用这套控件和设计语言注册。 [启动与注册](../../fundamentals/startup-and-registration.md) · [ColorPicker 控件包](https://www.nuget.org/packages/AtomUI.Desktop.Controls.ColorPicker/6.3.5) · [Ant Design 取值包](https://www.nuget.org/packages/AtomUI.Desktop.Controls.ColorPicker.Themes.AntDesign/6.3.5)

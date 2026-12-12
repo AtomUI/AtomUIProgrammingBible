@@ -3,7 +3,8 @@
 | 字段 | 值 |
 | --- | --- |
 | 类型与负责方 | 共享。平台文档作者。 |
-| 状态 | 待开始 |
+| 状态 | 完成 |
+| 文稿签收 | [全书文档审核](BOOK-02.md#全书文档审核) |
 | 需求 | [R08、R11](../requirements.md) |
 | 前置产物 | [BASE-01](BASE-01.md)、[PLAT-WIN](PLAT-WIN.md)、[PLAT-LINUX](PLAT-LINUX.md)、[PLAT-MAC](PLAT-MAC.md) |
 
@@ -17,4 +18,6 @@
 
 ## 证据
 
-待执行后登记。
+### 2026-12-12 本地交稿
+
+[附录 C](../../../../src/zh-Hans/appendices/platforms-and-hosts.md) 已接入目录。[本轮技术核对](BOOK-02.md#本轮技术核对)。

@@ -25,9 +25,9 @@ title: 下拉与分裂按钮
 </atom:SplitButton>
 ```
 
-`DropdownButton.DropdownFlyout` 使用 `MenuFlyout`。分裂按钮用 `Flyout` 声明右侧触发区内容，用 `Command` 和可选的 `CommandParameter` 描述主操作。主操作是否可执行取决于命令的 `CanExecute`。菜单项各自绑定独立命令。 [DropdownButton 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.3/src/AtomUI.Desktop.Controls/DropdownButton/DropdownButton.cs) · [SplitButton 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.3/src/AtomUI.Desktop.Controls/SplitButton/SplitButton.cs)
+`DropdownButton.DropdownFlyout` 使用 `MenuFlyout`。分裂按钮用 `Flyout` 声明右侧触发区内容，用 `Command` 和可选的 `CommandParameter` 描述主操作。主操作是否可执行取决于命令的 `CanExecute`。菜单项各自绑定独立命令。 [DropdownButton 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/DropdownButton/DropdownButton.cs) · [SplitButton 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/SplitButton/SplitButton.cs)
 
-Browser 中弹层由窗口内的覆盖层承载。独立运行本例时，入口按 AtomUI Browser Gallery 的做法配置弹层宿主。桌面例可沿用标准的 AtomUI Window。 [Browser Gallery 宿主源码](https://github.com/AtomUI/AtomUI/blob/v6.3.3/src/AtomUI.Toolkits.GalleryBase/Shell/GalleryBrowserShellView.cs)
+Browser 中弹层由窗口内的覆盖层承载。独立运行本例时，入口按 AtomUI Browser Gallery 的做法配置弹层宿主。桌面例可沿用标准的 AtomUI Window。 [Browser Gallery 宿主源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Toolkits.GalleryBase/Shell/GalleryBrowserShellView.cs)
 
 在案例里分别操作 More actions、Save draft 主区和右侧菜单触发器。观察菜单打开时计数保持，执行主命令或选择菜单项各增加 1。示例为 SplitButton 设置 `Focusable="True"`。用 Tab 将焦点移到分裂按钮后，按 Enter 执行默认项，按 Alt+向下键或 F4 打开菜单，按 Esc 关闭并检查焦点。默认命令与菜单动作应该可以单独辨认和重复执行。
 

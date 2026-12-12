@@ -12,7 +12,7 @@ Avalonia 提供布局、数据绑定、输入、渲染与应用宿主。AtomUI �
 
 同一个按钮（`Button`）可以绑定视图模型的保存命令。控件负责在用户操作时执行命令，设计语言和相应的取值包决定按钮在正常、悬停或禁用时的颜色、间距和圆角。
 
-AtomUI 提供 Ant Design、PrimeNG 和 Shadcn 三种平级的设计语言。为应用启用所需语言及控件取值包后，可以在同一套视图中切换语言，也可以沿用当前语言调整品牌色或明暗模式。保存命令仍由原来的视图模型提供。[设计语言包指南](https://github.com/AtomUI/AtomUI/blob/v6.3.3/docs/guides/theming/design-language-packages.md)
+AtomUI 提供 Ant Design、PrimeNG 和 Shadcn 三种平级的设计语言。为应用启用所需语言及控件取值包后，可以在同一套视图中切换语言，也可以沿用当前语言调整品牌色或明暗模式。保存命令仍由原来的视图模型提供。[设计语言包指南](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/guides/theming/design-language-packages.md)
 
 ## 1.3 项目组成
 
@@ -28,7 +28,7 @@ AtomUI 提供 Ant Design、PrimeNG 和 Shadcn 三种平级的设计语言。为�
 | 使用场景 | 选择与验证方式 |
 | --- | --- |
 | Windows、macOS 或 Linux 桌面应用 | 使用桌面宿主。需要原生窗口、系统文件选择或辅助功能时，在应用实际要交付的操作系统上验证。 |
-| 浏览器中体验控件 | 使用 Browser Gallery 观察单视图案例。需要系统窗口或桌面输入的操作，回到对应桌面宿主验证。 |
+| 浏览器中体验控件 | 使用 Browser Gallery 观察单视图案例。AtomUI 6.3.5 开放侧栏、验证码输入和默认树浮层呈现器，原生窗口和桌面系统操作按各自宿主验证。 [6.3.5 Browser 升级](../extensions-and-deployment/migration-and-compatibility.md) |
 | iOS 或 Android 应用 | 以独立的 AtomUI.Mobile 项目为入口，按该项目说明选择移动端控件与宿主。 |
 
 [AtomUI.Mobile](https://github.com/AtomUI/AtomUI.Mobile)
@@ -47,7 +47,7 @@ AtomUI 提供 Ant Design、PrimeNG 和 Shadcn 三种平级的设计语言。为�
 
 - **新建桌面应用。** 从空目录安装模板和控件包，打开窗口并验证 AtomUI 按钮。[安装 Avalonia 和 AtomUI](./installation.md)
 - **接入已有项目。** 从应用的 `AppBuilder` 入手，保留原有主题和视图模型，按需接入桌面控件与 DataGrid。[接入已有项目](./existing-application.md)
-- **查看可运行示例。** 在桌面 Gallery 中体验控件及其状态，在手册示例库查看独立工程的源码与依赖。[运行桌面 Gallery](https://github.com/AtomUI/AtomUI/blob/v6.3.3/README.zh-CN.md#体验所有控件) · [手册示例](https://github.com/AtomUI/AtomUI.ManualExamples)
+- **查看可运行示例。** 在桌面 Gallery 中体验控件及其状态，在手册示例库查看独立工程的源码与依赖。[运行桌面 Gallery](https://github.com/AtomUI/AtomUI/blob/v6.3.5/README.zh-CN.md#体验所有控件) · [手册示例](https://github.com/AtomUI/AtomUI.ManualExamples)
 - **查询 API 或升级信息。** 先核对应用引用的 AtomUI 版本，再查 API 或版本变更。[API Reference](https://www.atomui.net/reference/AtomUIOSS/6.0-snapshot) · [框架发布记录](https://github.com/AtomUI/AtomUI/releases)
 
 > [!TIP]

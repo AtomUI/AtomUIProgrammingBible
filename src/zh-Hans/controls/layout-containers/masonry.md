@@ -22,7 +22,7 @@ title: 瀑布流
 | `ColumnGap`、`RowGap` | 列间和同一列内的项间距离，默认均为 16 DIP。 |
 | `LayoutStrategy` | 默认 `StableColumns`，优先保留已有项的列归属。可按场景选择按最短列重排的策略。 |
 
-固定内容可以像示例一样直接声明控件。列表数据更适合通过 `ItemsSource` 与 `ItemTemplate` 提供。点击 Wide 时，示例的 560 DIP 可容纳三列。点击 Narrow 变为 330 DIP，可容纳两列。用卡片编号核对每条记录仍出现一次。 [Masonry 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.3/src/AtomUI.Desktop.Controls/Masonry/Masonry.cs)
+固定内容可以像示例一样直接声明控件。列表数据更适合通过 `ItemsSource` 与 `ItemTemplate` 提供。点击 Wide 时，示例的 560 DIP 可容纳三列。点击 Narrow 变为 330 DIP，可容纳两列。用卡片编号核对每条记录仍出现一次。 [Masonry 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/Masonry/Masonry.cs)
 
 ![六张不同高度的卡片占据三列，并显示当前可用宽度](./images/masonry-columns.webp)
 

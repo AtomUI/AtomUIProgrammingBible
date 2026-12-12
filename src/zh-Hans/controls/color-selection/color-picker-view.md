@@ -31,6 +31,6 @@ GradientEditor.PaletteGroup = [new ColorPickerPalette("Brand colors", true, bran
 
 ![属性面板同时显示纯色、渐变编辑器和品牌色板，下方显示已应用的两条预览](./images/embedded-color-editors.webp)
 
-[ColorPickerView 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Desktop.Controls.ColorPicker/ColorView/ColorPickerView.cs) · [GradientColorPickerView 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Desktop.Controls.ColorPicker/ColorView/GradientColorPickerView.cs)
+[ColorPickerView 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls.ColorPicker/ColorView/ColorPickerView.cs) · [GradientColorPickerView 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls.ColorPicker/ColorView/GradientColorPickerView.cs)
 
 <case-preview version="release/6.0" library="AtomUIManualExamples" key="ColorPicker_Inline" height="594" source="true" />

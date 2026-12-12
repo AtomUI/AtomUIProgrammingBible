@@ -4,7 +4,7 @@ title: 布局容器
 
 为订单页面安排摘要、操作、详情和列表时，先确定什么条件会改变布局。可以由容器宽度改变列跨度，由内容尺寸决定换行，也可以让用户拖动两个面板之间的边界。
 
-本章示例使用 AtomUI 6.3.3 和 Avalonia 12.2.1。桌面项目按入门章启用 `UseDesktopControls()` 及 Ant Design 桌面取值，在 AXAML 中声明 `xmlns:atom="https://atomui.net"`。Browser 示例使用同一组控件与取值，运行入口为单视图应用。 [启动与注册](../../fundamentals/startup-and-registration.md)
+本章示例使用 AtomUI 6.3.5 和 Avalonia 12.2.1。桌面项目按入门章启用 `UseDesktopControls()` 及 Ant Design 桌面取值，在 AXAML 中声明 `xmlns:atom="https://atomui.net"`。Browser 示例使用同一组控件与取值，运行入口为单视图应用。 [启动与注册](../../fundamentals/startup-and-registration.md)
 
 | 想完成的布局 | 对应小节 |
 | --- | --- |

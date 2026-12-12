@@ -37,7 +37,7 @@
 | 8.4 分隔线<br>`Separator`、`VerticalSeparator` | `separator-orientations.webp` | 显示有标题的水平分隔与垂直分隔。 | 在线候选 `Separator_Basic`。有单列桌面场景 |
 | 8.5 瀑布流<br>`Masonry` | `masonry-columns.webp` | 用不同高度卡片呈现列数和分配结果。 | 在线候选 `Masonry_Resize` |
 | 8.6 分割面板<br>`Splitter` | `splitter-before.webp`、`splitter-after.webp` | 拖动把手前后保留两面板、尺寸和最小边界。 | 在线候选 `Splitter_Resize` |
-| 8.7 侧栏<br>`SplitView` | `split-view-open.webp` | 展示侧栏已打开时的覆盖或留位范围。正文用状态表区分显示模式。 | 桌面示例，AtomUI 6.3.3 的 `SplitView` 不支持 Browser |
+| 8.7 侧栏<br>`SplitView` | `split-view-open.webp` | 展示侧栏已打开时的覆盖或留位范围。正文用状态表区分显示模式。 | `SplitView_Toggle` |
 | 8.8 滚动区域<br>`ScrollViewer`、`ScrollBar` | `nested-scroll-boundary.webp`、`nested-scroll-chained.webp` | 保留内外视口、滚动条和偏移读数。先看内层边界，再看继续滚动后的位置。 | 在线候选 `ScrollViewer_NestedScroll` |
 | 8.9 响应式断点<br>`MediaBreakPointIndicator` | 引用 8.1 | 引用 8.1 的同一组图，把 MediaBreakPointIndicator 放入示例并显示断点名称，代码注明容器宽度来源。 | 在线候选 `Layout_Responsive` |
 
@@ -76,7 +76,7 @@
 | 11.2 搜索框<br>`SearchEdit` | `search-edit-cleared.webp` | 显示输入触发查询后与清除后的状态或结果，正文明确触发时机。 | 在线候选 `SearchEdit_Requests` |
 | 11.3 自动完成<br>`AutoComplete`、`AutoCompleteSearchEdit`、`AutoCompleteTextArea` | `auto-complete-candidates.webp`、`auto-complete-committed.webp` | 标出三种使用位置。给出键盘高亮候选与提交后写入的文本对照。 | 在线候选 `AutoComplete_Commit` |
 | 11.4 提及输入<br>`Mentions` | `mentions-suggestion.webp` | 输入触发符后记录候选及其所在文本光标位置。 | 在线候选 `Mentions_Trigger` |
-| 11.5 验证码输入<br>`OtpLineEdit` | `otp-line-edit-paste.webp` | 展示粘贴后的分格、焦点和已输入位数，使用合成验证码。 | 桌面项目 `OtpEntryWorkbench`。有单列桌面场景 |
+| 11.5 验证码输入<br>`OtpLineEdit` | `otp-line-edit-paste.webp` | 展示粘贴后的分格、焦点和已输入位数，使用合成验证码。 | `OtpLineEdit_Paste`，另有桌面工程 `OtpEntryWorkbench` |
 | 11.6 数值输入与步进<br>`NumericUpDown`、`ButtonSpinner` | `numeric-step-and-range.webp` | 同屏标出当前数值、步进按钮及达到限值时的状态。 | 在线候选 `NumericInput_Step` |
 | 11.7 滑块与评分<br>`Slider`、`Rate` | `slider-and-rating-steps.webp` | 同时显示滑块的刻度和评分的步进或只读状态，给出当前值。 | 在线候选 `SliderAndRate_Value` |
 
@@ -122,7 +122,7 @@
 | 节与公开标识 | 新图或引用 | 读者要看清什么 | 演示方式 |
 | --- | --- | --- | --- |
 | 15.1 文件选择与拖放<br>`Upload` | `upload-drop-target.webp` | 取本地文件加入前的拖放区及选择按钮，保留限制说明。原生选择框按桌面环境验证。 | 在线候选 `Upload_Queue`。有单列桌面场景 |
-| 15.2 上传任务<br>`UploadFileItem` | `upload-queue-states.webp` | 用合成文件和可控传输展示进度及可重试失败。 | 共用 `Upload_Queue`（主入口 15.1） |
+| 15.2 上传任务<br>`UploadFile` | `upload-queue-states.webp` | 用合成文件和可控传输展示进度及可重试失败。 | 共用 `Upload_Queue`（主入口 15.1） |
 
 ## 16 表单
 
@@ -174,7 +174,7 @@
 | 19.1 选择列表<br>`ListBox` | `list-box-focus-and-selection.webp` | 区分焦点、选中与禁用项，保留有意义的项模板。 | 在线候选 `ListBox_Selection` |
 | 19.2 内容列表<br>`ListView` | `list-view-group-and-details.webp` | 在同一页呈现列表分组、一行已展开的内容和分页位置。 | 在线候选 `ListView_Groups` |
 | 19.3 树视图<br>`TreeView` | `tree-expanded-selection.webp`、`tree-loading-children.webp` | 展示展开和选中及异步装载时的反馈。 | 在线候选 `TreeView_LazySelection` |
-| 19.4 树与浮层<br>`FloatableTreeView` | `floatable-tree-view-open.webp` | 保留树浮层的锚点、打开边界和当前值。 | 在线候选 `FloatableTreeView_Open` |
+| 19.4 树与浮层<br>`FloatableTreeView` | `floatable-tree-view-open.webp` | 保留树浮层的锚点、打开边界和当前值。 | `FloatableTreeView_Open`；默认呈现器自 6.3.5 起支持 Browser |
 
 ## 20 数据表格
 
@@ -219,10 +219,10 @@
 
 ## 23 桌面窗口
 
-本章计划 2 张新截图。正文文件与负责方见 [CH-23](tasks/CH-23.md)。
+本章两张窗口图已入稿，捕获范围与实测记录见 [CH-23](tasks/CH-23.md#证据)。
 
 | 节与公开标识 | 新图或引用 | 读者要看清什么 | 演示方式 |
 | --- | --- | --- | --- |
 | 23.1 窗口与标题栏<br>`Window`、`WindowTitleBar` | `window-title-bar.webp` | 在真实桌面环境保留窗口装饰、拖动区和系统按钮，图注标实际系统。 | **桌面运行** |
-| 23.2 启动屏<br>`Splash`、`SplashWindow` | `splash-progress.webp` | 取实际启动进度，主窗口交接用脚本证据记录。 | 在线候选 `Splash_Inline`。有单列桌面场景 |
+| 23.2 启动屏<br>`Splash`、`SplashWindow` | `splash-progress.webp` | 取实际启动进度，主窗口交接用脚本证据记录。 | `Splash_Inline` 已本地验证。主窗口交接走桌面 |
 | 23.3 ReactiveUI 窗口<br>`ReactiveWindow<TViewModel>` | 引用 23.1 | 引用窗口外观图。ReactiveWindow 的激活、关闭与清理由事件轨迹和同一示例的本地运行结果说明。 | **桌面运行** |

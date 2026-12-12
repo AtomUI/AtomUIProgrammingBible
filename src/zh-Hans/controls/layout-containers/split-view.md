@@ -4,7 +4,7 @@ title: 侧栏
 
 ## 8.7 侧栏
 
-在桌面订单页面中，使用 `AtomUI.Desktop.Controls.SplitView` 把导航栏与正文放在同一个视图内。`Pane` 提供侧栏，默认内容槽提供正文。AtomUI 6.3.3 的该类型标记为不支持 Browser，本节使用桌面 `AtomUI.Desktop.Controls.Window`。 [SplitView 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.3/src/AtomUI.Desktop.Controls/SplitView/SplitView.cs)
+使用 `AtomUI.Desktop.Controls.SplitView` 把导航栏与正文放在同一个视图内。`Pane` 提供侧栏，默认内容槽提供正文。从 AtomUI 6.3.5 起，该控件可在 Browser 单视图中使用。 [6.3.5 Browser 升级](../../extensions-and-deployment/migration-and-compatibility.md) · [SplitView 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/SplitView/SplitView.cs)
 
 ```xml
 <atom:SplitView x:Name="Sidebar" DisplayMode="Inline" OpenPaneLength="176"
@@ -25,10 +25,18 @@ title: 侧栏
 
 将切换按钮放在覆盖区域之外，并用 `IsPaneOpen` 切换开关。`PanePlacement` 用于指定左右位置。AtomUI 在 Avalonia 侧栏基础上提供开合动效属性，布局模式决定正文是否让位。
 
+### 在线比较留位和覆盖
+
+点击 **Toggle pane** 打开侧栏。在图示的 660 DIP 宽预览中，正文宽度由 612 DIP 减到 436 DIP，减少的 176 DIP 正好等于 `OpenPaneLength`。保持侧栏打开，点击 **Switch mode**，正文恢复到 612 DIP，左边一部分被侧栏覆盖。再点 **Toggle pane**，检查正文宽度保持不变。
+
+![Inline 模式下侧栏打开，订单正文为它让出位置](./images/split-view-open.webp)
+
+<case-preview version="release/6.0" library="AtomUIManualExamples" key="SplitView_Toggle" height="296" source="true" />
+
+### 桌面练习
+
 在手册仓库根目录运行以下命令。打开侧栏并保持打开，再切换到 Overlay。比较同一个正文区的宽度，以及侧栏是否覆盖订单左侧内容。 [桌面示例说明](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/LayoutSidebar)
 
 ```sh
 dotnet run --project samples/LayoutSidebar/LayoutSidebar.csproj -c Release
 ```
-
-![Inline 模式下侧栏打开，订单正文为它让出位置](./images/split-view-open.webp)

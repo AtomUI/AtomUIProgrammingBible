@@ -1,6 +1,6 @@
 # 侧栏布局
 
-在安装 .NET SDK 10.0.403 的桌面环境中，从手册仓库根目录运行。例子使用 AtomUI 6.3.3、Avalonia 12.2.1。
+在安装 .NET SDK 10.0.403 的桌面环境中，从手册仓库根目录运行。例子使用 AtomUI 6.3.5、Avalonia 12.2.1。
 
 ```sh
 dotnet run --project samples/LayoutSidebar/LayoutSidebar.csproj -c Release

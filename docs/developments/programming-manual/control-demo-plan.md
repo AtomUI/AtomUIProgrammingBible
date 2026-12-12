@@ -2,7 +2,7 @@
 
 初次规划曾以 AtomUI `v6.3.3@26058128e` 为盘点依据，第 8–23 章的 **90 节、154 个类型或接口**逐项有基础演示、进阶安排或随父例的说明，以及宿主结论。另列从发行源码和 Gallery 补查的 **95 个**子控件、部件及公开构造类型。独立交互和组件组合都纳入，生成的 Semantic Style 和框架内部模板节点随父控件契约核对。每轮开写时用 [BASE-03](tasks/BASE-03.md) 对账本轮框架快照，更新有变化的公开控件、宿主结论和主讲位置。
 
-原来的 17 项作为优先制作和联验的代表例。当前规划 **81 个控件参考及其跨章复用的浏览器候选**，加上 `Theme_ScopedOverride` 和 `AI_ConversationStream` 两个专题，共 **83 个在线候选**。控件数量、小节数量、案例数量分别统计。每个在线候选均须在目标 Browser/WASM 环境实测后签收。
+原来的 17 项作为优先制作和联验的代表例。初次规划有 **81 个控件参考及其跨章复用的 Browser 候选**，另有 `Theme_ScopedOverride` 和 `AI_ConversationStream`。6.3.5 新增 `SplitView_Toggle` 和 `OtpLineEdit_Paste` 两个 Browser 工程，已接入正文。控件数量、小节数量、案例数量分别统计。每个在线候选均须在目标 Browser/WASM 环境实测后签收。
 
 ## 参照的官方文档
 
@@ -32,12 +32,12 @@
 | 原生弹层与独立预览窗 | 10.1、17.5、22.1–22.2 | macOS 示例，[PLAT-MAC](tasks/PLAT-MAC.md) | 从菜单、提示或预览的触发位置打开，核对锚点、屏幕边界、独立预览窗的置顶与所属窗口，以及关闭后焦点的去向。 |
 | 独立模态窗口与跨窗口反馈 | 21.5、22.6 | macOS 示例，[PLAT-MAC](tasks/PLAT-MAC.md) | 对话框或消息框打开后核对所有者、遮罩和返回结果，关闭后焦点归还。两个窗口的 Message、Notification 各出现在预定宿主，并随其清理。 |
 | 文件选择与外部拖放 | 15.1–15.2 | Windows 示例，[PLAT-WIN](tasks/PLAT-WIN.md) | 用系统文件或文件夹选择器选取样本，从文件管理器拖入并核对队列，再取消一次选择并核对队列。 |
-| 系统剪贴板与输入法 | 11.1、11.5、17.1、20.4 | Windows 示例，[PLAT-WIN](tasks/PLAT-WIN.md) | 用系统输入法组合并确认文本，从另一应用粘贴合成验证码。把所选文本、已知订单单元格分别复制到另一应用，核对粘贴值。 |
+| 桌面系统剪贴板与原生应用输入法 | 11.1、11.5、17.1、20.4 | Windows 示例，[PLAT-WIN](tasks/PLAT-WIN.md) | 用系统输入法组合并确认文本，从另一应用粘贴合成验证码。把所选文本、已知订单单元格分别复制到另一应用，核对粘贴值。 |
 | 外部导航 | 9.3、17.1 | Linux 示例，[PLAT-LINUX](tasks/PLAT-LINUX.md) | 激活链接，核对系统默认浏览器收到的目标地址。 |
 | 物理缩放 | 8.4 | 正文涉及实机缩放时采用 Windows 示例，[PLAT-WIN](tasks/PLAT-WIN.md) | 记录系统与缩放设置，在实际渲染中检查 PixelAlignedBorder 的边界。 |
 | 订单编辑的键盘与可访问名称 | 31.2–31.3 | macOS 示例，[PLAT-MAC](tasks/PLAT-MAC.md) | 按 [CH-31](tasks/CH-31.md#验收) 操作，记录辅助功能工具读到的按钮和字段名称、保存后的行值及焦点位置。 |
 
-宿主依据来自 `v6.3.3` 的 `src/AtomUI.Desktop.Controls/Dialog/Dialog.Lifecycle.cs`、`ImagePreviewer/AbstractImagePreviewer.cs`、`Popup/Popup.cs` 和 `Upload/IUploadStorageProviderAdapter.cs`，以及 `src/AtomUI.Controls/Splash/SplashWindow.cs`、`src/AtomUI.Desktop.Controls/Window/ReactiveWindow.cs`。Dialog 在缺少原生窗口能力时改用 Overlay。ImagePreviewer 与 Popup 也有相应的覆盖层路径。Browser Gallery 在同一个视图入口加载基础控件、Extras、ColorPicker 与 DataGrid。这里的在线项是待验证候选，Gallery 的包注册可用于准备环境。
+宿主依据来自 `v6.3.3` 的 `src/AtomUI.Desktop.Controls/Dialog/Dialog.Lifecycle.cs`、`ImagePreviewer/AbstractImagePreviewer.cs`、`Popup/Popup.cs` 和 `Upload/IUploadStorageProviderAdapter.cs`，以及 `src/AtomUI.Controls/Splash/SplashWindow.cs`、`src/AtomUI.Desktop.Controls/Window/ReactiveWindow.cs`。Dialog 在缺少原生窗口能力时改用 Overlay。ImagePreviewer 与 Popup 也有相应的覆盖层路径。Browser Gallery 在同一个视图入口加载基础控件、Extras、ColorPicker 与 DataGrid。当前版本的本地验证结果见 [BASE-03](tasks/BASE-03.md#本轮手册适配)。
 
 ## 控件逐项清单
 
@@ -56,7 +56,7 @@
 | 8.4 `VerticalSeparator` | 在一行里分隔两个操作 | 基础例即可 | `Separator_Basic` |  |
 | 8.5 `Masonry` | 排列六张高低不同的卡片 | 缩窄容器并核对列数及重排 | `Masonry_Resize` |  |
 | 8.6 `Splitter` | 拖动把手调整两个面板 | 验证最小尺寸、折叠和恢复 | `Splitter_Resize` |  |
-| 8.7 `SplitView` | 打开和关闭侧栏 | 比较正文所用覆盖与留位模式 | 桌面示例 | 6.3.3 标记为不支持 Browser。见 [CH-08](tasks/CH-08.md#证据)。 |
+| 8.7 `SplitView` | 打开和关闭侧栏 | 比较正文所用覆盖与留位模式 | `SplitView_Toggle` · 6.3.5 起 | 对照桌面工程 `LayoutSidebar`。 |
 | 8.8 `ScrollViewer` | 滚动溢出内容并观察可见项 | 在固定视口验证内外边界和偏移 | `ScrollViewer_NestedScroll` |  |
 | 8.8 `ScrollBar` | 用滚动条把手改变位置 | 保持条可见，核对方向和与滚轮输入的同步 | `ScrollViewer_NestedScroll` |  |
 | 8.9 `MediaBreakPointIndicator` | 显示当前容器断点 | 围绕一个断点双向调整宽度并观察变化 | `Layout_Responsive` |  |
@@ -104,7 +104,7 @@
 | 11.3 `AutoCompleteSearchEdit` | 在搜索输入中选择候选 | 对照确认后触发搜索的时机 | `AutoComplete_Commit` |  |
 | 11.3 `AutoCompleteTextArea` | 在多行输入中选择完整便签 | 确认后检查写入的整段文本和换行 | `AutoComplete_Commit` |  |
 | 11.4 `Mentions` | 输入触发符并插入候选 | 在一段文本中用键盘选中或取消，验证光标位置 | `Mentions_Trigger` |  |
-| 11.5 `OtpLineEdit` | 键入固定号码并观察分格 | 粘贴合成值后核对过滤、焦点与完成事件 | 桌面 `OtpEntryWorkbench` | **桌面** · 从系统剪贴板粘贴及外部输入焦点 |
+| 11.5 `OtpLineEdit` | 键入或粘贴合成验证码并观察分格 | 检查字符模式 IME 提交、数字模式过滤和完成事件 | `OtpLineEdit_Paste` · 6.3.5 起 | **桌面** · 跨原生应用的系统剪贴板与焦点检查 |
 | 11.6 `NumericUpDown` | 输入并确认有效数值 | 检查解析失败、限值与步长 | `NumericInput_Step` |  |
 | 11.6 `ButtonSpinner` | 用上、下操作分别发出步进 | 验证在限值和禁用条件下的状态 | `NumericInput_Step` |  |
 | 11.7 `Slider` | 拖动把手显示当前量值 | 对照方向、刻度、键盘和范围边界 | `SliderAndRate_Value` |  |
@@ -157,7 +157,7 @@
 | 小节与控件 | 基础演示 | 进阶证据 | 在线案例 | 必须桌面的部分 |
 | --- | --- | --- | --- | --- |
 | 15.1 `Upload` | 选示例文件或浏览器可取得的文件并显示队列 | 原生文件和文件夹对话框、桌面外部拖放由桌面验收 | `Upload_Queue` | **桌面** · 原生文件和文件夹选择器、从操作系统文件管理器拖入及取消 |
-| 15.2 `UploadFileItem` | 跟随队列项的可见进度和状态 | 用可控传输验证取消、失败重试及移除 | `Upload_Queue` |  |
+| 15.2 `UploadFile` | 跟随队列项的可见进度和状态 | 用可控传输验证取消、失败重试及移除 | `Upload_Queue` |  |
 
 ### 16 表单
 
@@ -373,7 +373,7 @@
 | 22.2 `ArrowDecoratedBox` | 展示带箭头的弹层内容 | 切换方向后检查箭头和实际锚点 | `Popup_AnchorAndFocus` |  |
 | 22.2 `ArrowIndicator` | 在父内容边缘显示箭头 | 随父例核对实际朝向 | `Popup_AnchorAndFocus` |  |
 | 22.2 `FlyoutPresenter` | 显示浮层内容体 | 在约束下验证边界与焦点位置 | `Popup_AnchorAndFocus` |  |
-| 22.3 `TreeViewFlyoutPresenter` | 呈现浮层内的树 | 用键盘选择叶子并回写 | `Flyout_MenuAndTree` |  |
+| 22.3 `TreeViewFlyoutPresenter` | 6.3.5 起可在 Browser 使用默认呈现器 | 打开后验证展开器及叶子选择 | `Flyout_MenuAndTree` · 使用默认呈现器 |  |
 | 22.6 `DialogButton` | 在覆盖层对话框中发出确认结果 | 异步操作后核对关闭与结果 | `Dialog_OverlayResult` |  |
 | 22.6 `DialogButtonBox` | 放置具名结果按钮 | 对照取消、确认及初始焦点 | `Dialog_OverlayResult` |  |
 | 23.1 `WindowTitleBarButton` | 在真实标题栏触发系统操作 | 核对禁用、窗口状态和焦点 | **桌面** | **桌面** · 完整系统操作 |
@@ -399,6 +399,7 @@
 | `Separator_Basic` | [8.4](tasks/CH-08.md) |
 | `Masonry_Resize` | [8.5](tasks/CH-08.md) |
 | `Splitter_Resize` | [8.6](tasks/CH-08.md) |
+| `SplitView_Toggle` | [8.7](tasks/CH-08.md) |
 | `ScrollViewer_NestedScroll` | [8.8](tasks/CH-08.md) |
 | `Button_SaveCommand` | [9.1](tasks/CH-09.md) |
 | `IconButton_Toggle` | [9.2](tasks/CH-09.md) |
@@ -415,6 +416,7 @@
 | `SearchEdit_Requests` | [11.2](tasks/CH-11.md) |
 | `AutoComplete_Commit` | [11.3](tasks/CH-11.md) |
 | `Mentions_Trigger` | [11.4](tasks/CH-11.md) |
+| `OtpLineEdit_Paste` | [11.5](tasks/CH-11.md) |
 | `NumericInput_Step` | [11.6](tasks/CH-11.md) |
 | `SliderAndRate_Value` | [11.7](tasks/CH-11.md) |
 | `CheckBox_Selection` | [12.1](tasks/CH-12.md) |

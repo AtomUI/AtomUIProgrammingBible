@@ -2,13 +2,15 @@
 title: 字段校验
 ---
 
-在[订单编辑](../../order-workbench/order-editing.md)的抽屉中，名称字段使用 `FormItem` 管理校验。验证通过时才保存，校验失败时字段下显示具体原因，焦点返回订单名称输入框。以下设置适用于 AtomUI 6.3.3 的桌面控件包。
-
 ## 16.2 字段校验
 
-给表单设置 `ValidateTrigger="OnSubmit"`。用户可以先输入完整的名称，再通过「保存」触发一次校验。`IsRequired` 会呈现必填标记，字段必须有内容这条规则由 `FormStringNotEmptyValidator` 执行。另用 `FormStringLengthValidator` 限制最大长度，并给每条规则写出可操作的错误提示。
+给订单名称配置非空和长度规则。提交无效名称时，字段下显示原因，焦点返回名称输入框。在线表单和第 31 章的订单抽屉共用同一组字段键与校验规则。 [订单编辑](../../order-workbench/order-editing.md)
 
-下方是 `MainWindow.axaml` 中 `OrderForm` 的名称字段。`FieldName` 对应提交事件中的值键，`AutomationProperties.Name` 是辅助功能工具可读取的输入框名称。
+### 配置校验规则
+
+在 `OrderForm` 上设置 `ValidateTrigger="OnSubmit"`。用户可以先输入完整名称，再通过提交按钮触发校验。`IsRequired` 控制必填标记，必填校验由 `FormStringNotEmptyValidator` 执行。用 `FormStringLengthValidator` 限制最大长度，并给每条规则写出可操作的错误提示。
+
+下方是[桌面订单编辑](../../order-workbench/order-editing.md)中 `MainWindow.axaml` 的名称字段。Browser 示例使用相同的字段键和规则，提示为英文。
 
 ```xml
 <atom:FormItem x:Name="OrderNameItem" FieldName="name"
@@ -25,7 +27,37 @@ title: 字段校验
 </atom:FormItem>
 ```
 
-保存按钮调用 `OrderForm.Submit()`。`Submitted` 事件只在校验通过后发出，使用 `e.Values` 按 `name` 取值。`SubmitFailed` 处理程序把焦点还给 `OrderName`。调用 `OrderForm.Reset()` 后，表单回到打开抽屉时设置的 `InitialValues`，并清理本轮字段错误。表单、按钮与事件处理的完整落点见[订单编辑](../../order-workbench/order-editing.md)。
+将规则放进 `FormValidatorProvider`，表单就能在同一字段上执行多条检查。
+
+| 内置规则 | 检查内容 |
+| --- | --- |
+| `FormStringNotEmptyValidator` | 字符串必须包含非空白字符。 |
+| `FormStringLengthValidator` | 按 UTF-16 代码单元检查长度，上下限均包含边界。下限为默认值 0 时，空白值可以通过。 |
+| `FormNotNullValidator` | 值必须存在，空字符串仍可通过。 |
+| `FormUrlValidator` | 要求采用 `http`、`https` 或 `ftp` 的绝对 URL，主机名需为带点的域名。 |
+| `FormAssertValidator` | 直接返回 `AssertResult`，可用 `Delay` 在演示中复现延迟校验。 |
+
+### 选择校验时机
+
+| `ValidateTrigger` | 字段何时自行校验 |
+| --- | --- |
+| `OnChanged`（默认） | 值改变后检查。需要等待输入停顿时，设置字段的 `ValidateDebounce`。 |
+| `OnBlur` | 键盘焦点离开该表单项时检查。 |
+| `OnSubmit` | 字段等待提交或显式校验，适合填完一轮后处理错误。 |
+
+提交会执行表单校验。应用也可调用 `ValidateAsync()` 单独检查字段状态，并用 `FormValidateOptions.FieldNames` 限定检查范围。设置规则的 `WarningOnly="True"` 后，检查失败会显示警告，提交仍可通过。
+
+### 显示错误并返回输入位置
+
+表单项在字段下呈现规则的 `Message`。开启 `IsValidateFeedbackEnabled` 后，支持校验反馈的输入控件还会通过 `FormValidateFeedback` 呈现校验状态。示例在 `SubmitFailed` 的处理程序中调用 `OrderName.Focus()`，让用户可以立即修正名称。多字段表单可读 `FormValidateReport.Fields` 定位失败字段。
+
+打开[字段与布局](./fields-and-layout.md)末尾的在线示例，按以下顺序验证。
+
+1. 点击 **Order name** 中的文字。按 **Ctrl+A**（macOS 用 **Command+A**）全选，再按 **Backspace**。确认名称框变空，点击 **Submit**，字段下显示 `Enter an order name.`。首次提交失败时，结果区仍显示 `No submission yet.`。
+2. 焦点已回到名称框，直接输入 25 个字符再提交，核对长度提示。
+3. 全选并输入 `Office supplies (rush)`，再次提交。错误消失，结果区显示本次通过校验的字段值。
+
+下表给出桌面订单编辑中的对应操作。
 
 | 操作 | 预期结果 |
 | --- | --- |
@@ -35,3 +67,5 @@ title: 字段校验
 | 出现错误后点「重置」 | 恢复打开抽屉时的名称，清除本轮错误。 |
 
 ![名称为空的订单表单显示必填错误，输入框处于焦点状态](./images/form-validation-error.webp)
+
+验证成功、失败及重置的事件处理见[提交与重置](./submit-and-reset.md)。 [校验报告源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Controls/Form/FormValidateReport.cs)

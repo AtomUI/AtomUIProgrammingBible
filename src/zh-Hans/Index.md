@@ -7,7 +7,7 @@ AtomUI 是面向 Avalonia 桌面应用的开源 .NET 控件库，支持 Windows�
 ![AtomUI OSS 品牌横幅，展示 AtomUI 标识和跨平台标志](./images/atomui-oss-cover.webp)
 
 - [AtomUI 项目介绍](./get-started/project-overview.md) · 了解 AtomUI 与 Avalonia 的分工，以及各控件包和平台的适用范围。
-- [变更日志](https://github.com/AtomUI/AtomUI/blob/release/6.0/CHANGELOG.zh-CN.md) · 按版本查看框架变更和迁移说明。
+- [变更日志](./changelog/index.md) · 按版本查看框架变更和迁移说明。
 
 ## 一套控件，多种设计语言
 
@@ -35,7 +35,7 @@ Avalonia 负责窗口宿主、布局、输入和渲染，AtomUI 在其上提供�
 
 ### 面向业务界面的控件
 
-桌面控件覆盖布局、导航、输入、表单和操作反馈。以本手册的订单工作台为例，用户通过导航菜单（`NavMenu`）找到订单页，在数据表格（`DataGrid`）中选择一行，再打开抽屉（`Drawer`）修改表单（`Form`）。取消时保留原订单，保存后在原列表看到更新。
+桌面控件覆盖布局、导航、输入、表单和操作反馈。以本手册的订单工作台为例，用户通过侧栏导航（`SideNav`）找到订单页，在数据表格（`DataGrid`）中选择一行，再打开抽屉（`Drawer`）修改表单（`Form`）。取消时保留原订单，保存后在原列表看到更新。
 
 ### 按品牌和作用范围定制主题
 
@@ -55,6 +55,12 @@ Avalonia 负责窗口宿主、布局、输入和渲染，AtomUI 在其上提供�
 | 用 AI 助手开发 AtomUI 应用 | [AI 支持](./ai-support/index.md)。核对目标版本的控件 API，再编译并在窗口中验证。 |
 | 理解注册、绑定、输入和宿主 | [框架原理](./fundamentals/index.md)。用同一个示例观察启动、取消编辑、滚动接力与弹层。 |
 | 先看控件效果 | [AtomUI Gallery](https://github.com/AtomUI/AtomUI/blob/release/6.0/README.zh-CN.md#体验所有控件)。在桌面演示中查看控件外观和交互。 |
+
+## 查控件和处理问题
+
+- [控件索引](./appendices/control-index.md)按中文用法、.NET 类型或 Gallery 名称查找示例。[包与注册](./appendices/packages-and-registration.md)列出配套取值包和注册入口。
+- 输入候选较多时，先比较[选择控件](./controls/selection/index.md)。要让用户确认或保留页面上下文时，比较[浮层与对话框](./controls/overlays-and-dialogs/index.md)。
+- 在不同系统部署时，查[平台与宿主](./appendices/platforms-and-hosts.md)和[故障诊断](./appendices/troubleshooting.md)。旧项目可以从[术语与版本](./appendices/terms-and-versions.md)进入[跨版本升级](./changelog/upgrade-path.md)。
 
 ## 开源与社区
 

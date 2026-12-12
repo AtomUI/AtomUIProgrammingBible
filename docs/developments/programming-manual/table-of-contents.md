@@ -15,13 +15,13 @@ AtomUI 6.0 系列（6.x）简体中文首版。全书含六篇正文和 AI 支�
 
 ## 变更日志
 
-- 变更日志首页
-- 跨版本升级
-- 发布记录
-- 变更索引
-- 手册修订
+- [变更日志首页](../../../src/zh-Hans/changelog/index.md)
+- [跨版本升级](../../../src/zh-Hans/changelog/upgrade-path.md)
+- [发布记录](../../../src/zh-Hans/changelog/release-notes.md)
+- [变更索引](../../../src/zh-Hans/changelog/by-component.md)
+- [手册修订](../../../src/zh-Hans/changelog/manual-revisions.md)
 
-各版本的升级说明从发布记录和跨版本升级入口进入。
+各版本的升级说明从发布记录和跨版本升级入口进入，已收录 6.0.0 至 6.3.5 共 41 个版本。
 
 ## 第一篇 项目入门
 
@@ -343,20 +343,30 @@ AtomUI 6.0 系列（6.x）简体中文首版。全书含六篇正文和 AI 支�
 
 ### 附录 A 包与注册
 
+[阅读附录 A](../../../src/zh-Hans/appendices/packages-and-registration.md)
+
 按 NuGet 包查命名空间、注册方法和配套设计语言取值包。
 
 ### 附录 B 控件索引
+
+[阅读附录 B](../../../src/zh-Hans/appendices/control-index.md)
 
 以中文名、.NET 类型名或 Gallery 家族名查到对应控件。
 
 ### 附录 C 平台与宿主
 
+[阅读附录 C](../../../src/zh-Hans/appendices/platforms-and-hosts.md)
+
 查桌面窗口、单视图宿主和各桌面系统的能力差异。
 
 ### 附录 D 故障诊断
 
+[阅读附录 D](../../../src/zh-Hans/appendices/troubleshooting.md)
+
 按类型解析、绑定、主题、弹层和裁剪等症状找修复步骤。
 
 ### 附录 E 术语与版本
+
+[阅读附录 E](../../../src/zh-Hans/appendices/terms-and-versions.md)
 
 查术语、配套 Avalonia 版本、历史手册和迁移入口。

@@ -4,44 +4,50 @@ title: 上传任务
 
 ## 15.2 上传任务
 
-每个准入的文件在 `Upload.Files` 中对应一个 `UploadFileItem`。用 `Id` 跟踪同一个任务，读取 `Status`、`Progress`、`ErrorMessage` 和 `Result`。同名文件也可能属于不同任务，按 ID 匹配事件和列表项。
+同一批文件可以同时出现成功、失败和仍在上传三种结果。用 `Upload.Files` 取得各个 `UploadFile`，按 `Id` 关联业务记录。同名文件可能有不同的 ID。监听 `FileStatusChanged` 时，通过 `e.File` 确认文件，通过 `e.NewStatus` 判断发生了哪次转换。
 
-| 状态 | 可观察结果 |
+| `UploadFileStatus` | 如何处理 |
 | --- | --- |
-| `Pending` | 项已进入列表，正在等待传输开始。 |
-| `Uploading` | 传输器处理内容，通过进度接口更新 `Progress`，单位是百分比。 |
-| `Success` | 传输返回成功结果，应用可读 `Result` 中的存储 ID、地址或业务元数据。 |
-| `Failed` | 任务保留错误信息。有原始内容源和传输器的失败项可在列表中重试。 |
-| `Cancelled` | 任务被取消。用移除操作取消时，控件等任务停止后再从列表移除该项。 |
+| `Ready`、`Queued` | 前者已获准入，尚未排队。后者正在等待上传名额。关闭自动上传时，可调用 `UploadAsync()` 启动上传。 |
+| `Uploading` | 读取百分比 `Progress`。若 `IsProgressIndeterminate` 为真，使用不定进度。 |
+| `Succeeded` | 读取 `Result`，按服务端返回值保存附件标识。控件此时已释放内容源。 |
+| `Failed`、`Cancelled` | 失败时读取 `ErrorMessage`。文件仍有内容源且 `CanUpload` 为真时，可调用 `UploadAsync(file)` 重试。 |
+| `Rejected` | 准入策略选择把拒绝项留在列表中展示原因。该项没有可供上传的内容源。 |
 
-### 由应用实现文件传输
+### 实现传输器
 
-`IFileUploadTransport.UploadAsync` 接受文件信息、进度接收器和取消令牌。用 `fileInfo.Source.OpenReadAsync(cancellationToken)` 读内容并释放流。`Path` 可能为空，尤其是浏览器或受限存储来源。
+给 `UploadTransport` 设置实现 `AtomUI.Controls.IUploadTransport` 的对象。下例展示一个只在本地读取内容的实现。它从 `request.Source` 打开流，适用于没有本地路径的文件。总字节数可以未知，进度报告中保留可空的 `request.Size`。
 
 ```csharp
-await using var stream = await fileInfo.Source.OpenReadAsync(cancellationToken);
-var buffer = new byte[32];
-var bytesRead = 0L;
-int count;
-while ((count = await stream.ReadAsync(buffer.AsMemory(), cancellationToken)) > 0)
+public async Task<UploadResult> UploadAsync(
+    UploadRequest request,
+    IProgress<UploadProgress> progress,
+    CancellationToken cancellationToken)
 {
-    bytesRead += count;
-    progress?.Report(new FileUploadProgress
+    await using var stream = await request.Source.OpenReadAsync(cancellationToken);
+    var buffer = new byte[32];
+    long bytesRead = 0;
+    int count;
+    while ((count = await stream.ReadAsync(buffer.AsMemory(), cancellationToken)) > 0)
     {
-        BytesSent = bytesRead,
-        TotalBytes = fileInfo.Size ?? 0,
-    });
+        bytesRead += count;
+        progress.Report(new UploadProgress(bytesRead, request.Size));
+    }
+
+    return UploadResult.Success();
 }
 ```
 
-上面的片段演示读取和进度。远端实现要按实际已发送内容报告进度，并在接到服务端结果后返回成功或失败。将取消令牌传到打开、读取和发送过程，取消时保留 `OperationCanceledException` 的语义。示例传输器在本地读完后返回模拟结果。 [传输接口](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Controls.Shared/Net/IFileUploadTransport.cs)
+接入远端服务时，按实际发送的字节报告进度，收到确认再返回成功结果。服务端拒绝时可返回 `UploadResult.Failure(UploadErrorKind.Server, message)`。将取消令牌传到打开、读取和发送操作，让取消按 `OperationCanceledException` 传递。 [传输接口](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Controls.Shared/Upload/IUploadTransport.cs) · [文件状态](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Controls.Shared/Upload/UploadFile.cs)
 
-### 复现进度、失败与重试
+### 复现进度、重试和取消
 
-1. 打开[共用在线案例](./file-selection-and-drop.md)，点击 Add sample batch。manifest.txt 完成，labels.txt 首次失败，notes.txt 停在 50%。
-2. 点击 labels.txt 右侧的重试图标。控件沿用原来的任务 ID 和内容源，重新排队。这次模拟传输会成功。
-3. 在 notes.txt 仍在上传时，把指针移到该行，点右侧的移除图标。看到 Cancelled 后，检查该行已移除。想比较成功路径时，从重置后的队列再加一次样本，然后点 Finish notes 让它继续读取到末尾。
+1. 打开[共用在线案例](./file-selection-and-drop.md)，点击 **Add sample batch**。manifest.txt 完成，labels.txt 首次失败，notes.txt 停在 50%。
+2. 点击 labels.txt 右侧的重试图标。示例在同一个文件对象上读到成功状态，显示 `retry succeeded on the same item`。
+3. 点击 **Cancel notes**。示例调用 `CancelAsync(file)`，出现 `Cancelled: notes.txt`，文件仍在列表中。
+4. 把指针移到 notes.txt 行，点击移除图标。该行消失，`FileRemoved` 触发，读数改为 `Removed: notes.txt`。
+5. 点击 **Reset queue** 清空队列。再添加一批样本，点击 **Finish notes**，文件继续读取到末尾，显示 `Finished: notes.txt`。
 
-![上传队列显示 labels.txt 的失败重试入口，以及停在 50% 的 notes.txt 进度条](./images/upload-queue-states.webp)
+![上传队列显示 labels.txt 的重试入口、停在 50% 的 notes.txt 和三个拒绝原因](./images/upload-queue-states.webp)
 
-`UploadTaskCompleted`、`UploadTaskFailed` 和 `UploadTaskCancelled` 分别报告终态。需要自动清理已完成的显示项时，可以设置 `SuccessAutoRemoveDelay`，业务附件仍由应用的数据模型保存。 [UploadFileItem 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Controls/Upload/UploadFileItem.cs)
+直接移除正在上传的文件时，`RemoveAsync(file)` 先把文件移出列表并触发 `FileRemoved`，返回的任务等待后台工作退出。列表清理逻辑应监听移除事件，不能依赖先收到 `Cancelled`。清空整批文件使用 `ClearAsync()`。 [Upload 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/Upload/Upload.cs) · [Upload 迁移指南](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/releases/6.3.5-api-changes.zh-CN.md#upload)

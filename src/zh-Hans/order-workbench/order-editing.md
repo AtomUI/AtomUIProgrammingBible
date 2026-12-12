@@ -101,6 +101,12 @@ title: 订单编辑
 
 ## 31.3 保存与取消
 
+在线例沿用第 30 章的查询区、订单模型和三笔样本。它使用 AtomUI 6.3.5、Avalonia 12.2.1 与 Ant Design，界面英文使用 Alibaba Sans，样本汉字回退到阿里巴巴普惠体。
+
+打开 `ORD-1001` 行的 **Edit**，清空 **Order name** 后选 **Save**，查看错误提示及返回到名称字段的焦点。输入任一临时名称后选 **Cancel**，核对列表仍为「办公耗材」。再次打开同一行，改成「办公耗材（补单）」后保存。用右侧的 **Reset sample orders** 可恢复初始订单。
+
+<case-preview version="release/6.0" library="AtomUIManualExamples" key="Order_Edit" height="540" source="true" />
+
 在项目根目录新增 `MainWindow.OrderEditing.cs`。它与第 30 章中的 `MainWindow.axaml.cs` 同属一个 `partial` 类，继续使用原查询结果中的 `Order` 对象。成功提交时更新 `Name`，已有的变更通知让当前行刷新。若修改后的名称影响筛选范围，重新查询时会按新名称筛选。
 
 ```csharp
@@ -200,9 +206,11 @@ public partial class MainWindow
 
 ![订单查询列表显示 ORD-1001 的名称已更新为办公耗材（补单），右侧详情区显示保存结果](./images/order-saved-row.webp)
 
-*保存后仍停留在当前查询页。左侧显示修改后的名称，右侧详情区显示保存结果。*
+*Browser 案例视口。保存后仍停留在当前查询页，左侧显示修改后的名称，右侧详情区显示保存结果。*
 
 ## 31.4 长表单滚动
+
+在线例中，先在右侧勾选 **Include review notes**，再打开 **Edit**。在抽屉正文内滚动至备注底部，核对 **Reset**、**Cancel** 和 **Save** 始终在页脚，左侧仍可看见订单列表。
 
 抽屉里的 `ScrollViewer` 承载正文，`Drawer.Footer` 承载重置、取消和保存。给表单追加一个高一些的备注字段，即可观察正文有溢出时的布局。把下面的 `FormItem` 加到现有名称字段之后，仍放在 `OrderForm` 里。
 

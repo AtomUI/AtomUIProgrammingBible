@@ -3,7 +3,7 @@
         <Description>A derived design language for the AtomUI manual workbench.</Description>
     </PropertyGroup>
     <ItemGroup>
-        <PackageReference Include="AtomUI.DesignLanguages.AntDesign" Version="6.3.3" />
-        <PackageReference Include="AtomUI.Generator" Version="6.3.3" PrivateAssets="all" />
+        <PackageReference Include="AtomUI.DesignLanguages.AntDesign" Version="6.3.5" />
+        <PackageReference Include="AtomUI.Generator" Version="6.3.5" PrivateAssets="all" />
     </ItemGroup>
 </Project>

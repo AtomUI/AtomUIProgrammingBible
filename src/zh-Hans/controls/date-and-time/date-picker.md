@@ -33,6 +33,6 @@ title: 日期选择器
 
 ![开始日和结束日确认后，查询只显示 12 月 3 日与 8 日的两笔订单](./images/range-date-confirmed.webp)
 
-如果使用键盘键入日期，输入须匹配 `Format`。Enter 可以确认有效文本或当前焦点格。查询条件可用 `DateOnly.FromDateTime` 转换为业务日期，再做包含边界的比较。 [日期选择器契约](https://github.com/AtomUI/AtomUI/blob/v6.3.4/docs/controls/desktop/data-entry/date-picker/overview.md)
+如果使用键盘键入日期，输入须匹配 `Format`。Enter 可以确认有效文本或当前焦点格。查询条件可用 `DateOnly.FromDateTime` 转换为业务日期，再做包含边界的比较。 [日期选择器契约](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/controls/desktop/data-entry/date-picker/overview.md)
 
 <case-preview version="release/6.0" library="AtomUIManualExamples" key="RangeDatePicker_Confirm" height="700" source="true" />

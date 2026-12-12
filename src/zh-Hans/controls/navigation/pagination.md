@@ -21,7 +21,7 @@ title: 分页
 | `CurrentPageChanged` | 在页条件重算后发出。事件的 `PageIndex`、`PageSize` 和 `TotalPages` 是此轮有效条件。 |
 | `SimplePagination.IsReadOnly` | 默认 `true`，保留前后页按钮。需编辑页码时显式设为 `false`。 |
 
-案例把两个分页控件接到同一个 47 条订单查询。取得本轮有效条件后，用 `(PageIndex - 1) * PageSize` 确定跳过条数，再取一页。例子在回填另一个分页控件时拦住同步引发的重复回调，同一条件只跑一次查询。真实远端应用还需确保旧请求的迟到结果不覆盖新页。 [分页基类源码](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Desktop.Controls/Pagination/AbstractPagination.cs) · [订单查询](../../order-workbench/order-query.md)
+案例把两个分页控件接到同一个 47 条订单查询。取得本轮有效条件后，用 `(PageIndex - 1) * PageSize` 确定跳过条数，再取一页。例子在回填另一个分页控件时拦住同步引发的重复回调，同一条件只跑一次查询。真实远端应用还需确保旧请求的迟到结果不覆盖新页。 [分页基类源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/Pagination/AbstractPagination.cs) · [订单查询](../../order-workbench/order-query.md)
 
 先在每页 10 条时翻到第 5 页，观察 41–47 行。再把每页条数改为 20，确认页码有效且实际返回范围同步更新。用精简分页输入过大的页码后确认，检查显示的最终页码和查询结果。
 

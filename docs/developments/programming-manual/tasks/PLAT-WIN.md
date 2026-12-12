@@ -21,6 +21,18 @@
 
 待在 Windows 桌面宿主接续。运行 AtomUI 6.3.4 的 Upload Gallery，从文件选择入口加入一份 TXT，再取消下一次选择并核对列表。用目录选择入口加入只含顶层 TXT 的合成文件夹，再从资源管理器把一份 TXT 拖到 DropZone，分别记录输入来源、接收和拒绝数。各操作使用合成文件。Browser 的文件选择、拖放、队列与传输取消证据单独记录。 [第 15 章证据](CH-15.md#证据)
 
+### 第 17 章文本复制交接
+
+待在 Windows 桌面宿主接续。按 17.1 用 `SelectableTextBlock` 显示合成记录 `ORD-1001 · Pending review`，拖选订单号并使用系统复制快捷键，再切到另一应用粘贴。核对目标应用只收到 `ORD-1001`，并登记宿主和 Windows 版本。 [17.1 文本](../../../../src/zh-Hans/controls/text-and-images/text.md)
+
+### 第 20 章表格复制交接
+
+待在 Windows 桌面宿主接续。用 DataGrid 6.3.4 的三行订单样本，勾选 `ORD-1001`，将当前格移动到首行 Zone。用系统复制快捷键复制表格选择，在另一应用粘贴，核对表头和首行数据，并登记实际宿主及 Windows 版本。 [20.4 选择与导航](../../../../src/zh-Hans/controls/data-grid/selection-and-navigation.md)
+
 ## 证据
 
 待执行后登记。
+
+### 第 23 章桌面窗口交接
+
+用 Dispatch Workbench 样本在 Windows 核对标题栏装饰、拖动与系统命令。启动时观察从 65% 进度到主窗口首帧的交接及失败提示，随后用 ReactiveUI 窗口检查换模与关闭时的订阅释放。 [CH-23 章稿和复现起点](CH-23.md)

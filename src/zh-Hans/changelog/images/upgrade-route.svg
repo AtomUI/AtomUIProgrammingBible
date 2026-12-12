@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="550" viewBox="0 0 820 550" role="img" aria-labelledby="title description">
+  <title id="title">从 6.2.15 到 6.3.3 的升级顺序</title>
+  <desc id="description">先备份旧版草稿，按四个版本核对修改，合并构建。通过后保存并重启，异常时用旧程序读取备份副本。</desc>
+  <defs>
+    <marker id="end" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#666974"/></marker>
+    <style>text{font-family:'Alibaba Sans','PingFang SC','Microsoft YaHei',sans-serif;fill:#252337;text-anchor:middle;font-size:25px} .strong{font-weight:650} .head{font-weight:650;font-size:28px} .flow{stroke:#666974;stroke-width:2;fill:none;marker-end:url(#end)}</style>
+  </defs>
+  <rect width="820" height="550" fill="white"/>
+  <g fill="none" stroke="#989ba8" stroke-width="1.5" stroke-dasharray="7 6">
+    <rect x="14" y="14" width="365" height="522" rx="20"/>
+    <rect x="441" y="14" width="365" height="522" rx="20"/>
+  </g>
+  <text class="head" x="196" y="58">逐版核对</text>
+  <text class="head" x="623" y="58">合并构建与验证</text>
+  <rect x="36" y="82" width="321" height="84" rx="12" fill="#f4efff" stroke="#b5a3e6"/>
+  <text class="strong" x="196" y="115">6.3.0</text>
+  <text x="196" y="147">设计语言与表格</text>
+  <path class="flow" d="M196 166v22"/>
+  <rect x="36" y="192" width="321" height="84" rx="12" fill="#f4efff" stroke="#b5a3e6"/>
+  <text class="strong" x="196" y="225">6.3.1</text>
+  <text x="196" y="257">Flex 附加属性</text>
+  <path class="flow" d="M196 276v22"/>
+  <rect x="36" y="302" width="321" height="84" rx="12" fill="#f4efff" stroke="#b5a3e6"/>
+  <text class="strong" x="196" y="335">6.3.2</text>
+  <text x="196" y="367">独立字体包</text>
+  <path class="flow" d="M196 386v22"/>
+  <rect x="36" y="412" width="321" height="84" rx="12" fill="#f4efff" stroke="#b5a3e6"/>
+  <text class="strong" x="196" y="445">6.3.3</text>
+  <text x="196" y="477">Avalonia 12.2.1</text>
+  <rect x="463" y="82" width="321" height="84" rx="12" fill="#e8f7f0" stroke="#87beaa"/>
+  <text class="strong" x="623" y="115">6.2.15 旧程序</text>
+  <text x="623" y="147">保存草稿并备份</text>
+  <path class="flow" d="M623 166v22"/>
+  <rect x="463" y="192" width="321" height="84" rx="12" fill="#e8f7f0" stroke="#87beaa"/>
+  <text class="strong" x="623" y="225">6.3.3 目标程序</text>
+  <text x="623" y="257">转换副本，重建应用</text>
+  <path class="flow" d="M623 276v22"/>
+  <rect x="463" y="302" width="321" height="84" rx="12" fill="#e8f7f0" stroke="#87beaa"/>
+  <text class="strong" x="623" y="335">检查订单与主题</text>
+  <text x="623" y="367">保存并重启读回</text>
+  <path class="flow" d="M623 386v22"/>
+  <rect x="463" y="412" width="321" height="84" rx="12" fill="#e8f7f0" stroke="#87beaa"/>
+  <text class="strong" x="623" y="445">如需回退</text>
+  <text x="623" y="477">旧程序读取备份副本</text>
+  <path class="flow" d="M357 454H401Q410 454 410 445V243Q410 234 419 234H459"/>
+</svg>

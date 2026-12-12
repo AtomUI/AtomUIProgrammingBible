@@ -8,7 +8,7 @@ title: 开发 AI 会话界面
 
 会话 UI 负责呈现消息、采集输入和处理滚动。应用为每个会话保存消息、草稿与已完成的上下文，决定停止和重试如何更新它们。回复源按请求产生文本片段，观察取消令牌并报告完成或失败。本章用 `DemoReplySource` 验证这三层的交接。
 
-截至 2026-12-10，可核对的 `AtomUI.AI.Controls` 本地预览包为 `0.1.0-alpha.1`，面向 `net8.0` 和 `net10.0`，绑定 `AtomUI.Desktop.Controls 6.2.13`。其公开入口 `UseAIControls()` 用来注册扩展包，当前可核对的是注册基础。`Sender`、`BubbleList` 等会话控件仍处于设计阶段，NuGet.org 暂无该包。本章示例使用 AtomUI `6.3.3` 的桌面控件与 Avalonia `12.2.1`，目标框架为 `net10.0`。[本例项目文件](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/ConversationUI/ConversationUI.csproj)
+截至 2026-12-10，可核对的 `AtomUI.AI.Controls` 本地预览包为 `0.1.0-alpha.1`，面向 `net8.0` 和 `net10.0`，绑定 `AtomUI.Desktop.Controls 6.2.13`。其公开入口 `UseAIControls()` 用来注册扩展包，当前可核对的是注册基础。`Sender`、`BubbleList` 等会话控件仍处于设计阶段，NuGet.org 暂无该包。本章示例使用 AtomUI `6.3.5` 的桌面控件与 Avalonia `12.2.1`，目标框架为 `net10.0`。[本例项目文件](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/ConversationUI/ConversationUI.csproj)
 
 > [!IMPORTANT]
 > `Program.cs` 同时注册桌面控件和 Ant Design 的桌面取值。窗口 AXAML 以 `<atom:Window>` 为根，代码隐藏继承 `AtomUI.Desktop.Controls.Window`。
@@ -50,6 +50,17 @@ await foreach (var chunk in DemoReplySource.ReadAsync(session.Title, request, re
 
 > [!TIP]
 > 调试贴底时同时看 `Extent`、`Viewport` 和 `Offset`。只看 `Offset` 容易把新段落增加的内容高度误判成用户主动翻阅。
+
+### 在线练习
+
+下面用英语显示同一套发货与盘点流程。示例在浏览器本地按固定间隔生成片段，无需接入模型。只使用合成订单，不要填入真实客户信息。
+
+1. 在 **Dispatch** 中点 **Send**。第一段出现后点 **Stop**。文字停在原处，`Completed turns` 仍为 1。
+2. 点 **Fail once**。出现 `Interrupted` 后点 **Retry**。向上滚到已有消息，等下一段到达，阅读位置应保持。点 **Latest** 回到末尾。重试复用原回复，完整结束后计数变为 2。
+3. 输入一段草稿，切换到 **Inventory** 并发送默认问题。生成期间切回 **Dispatch**，检查草稿还在。再回盘点会话，确认回复已停止且没有混入发货内容。
+4. 点 **Reset**，两个会话回到各自的初始问答。下面的桌面练习通过输入「模拟失败」触发同一类错误。
+
+<case-preview version="release/6.0" library="AtomUIManualExamples" key="AI_ConversationStream" height="502" source="true" />
 
 ## 38.4 停止生成、失败与重试
 

@@ -18,12 +18,24 @@ title: 验证码输入
 | `Text` | 字段的完整值，适合绑定到单个属性。 |
 | `Completed` | 填满长度时通知应用，可从 `e.Text` 读取本次完成的文本。 |
 
-示例以 `A4-82619Z` 为合成输入。聚焦第一格后按平台粘贴快捷键，数字模式会保留 `482619`。检查分格内容、已输入位数及完成事件计数，再重置并重复。实际系统剪贴板的入口以所用桌面环境为准。 [OtpLineEdit 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Desktop.Controls/OtpLineEdit/OtpLineEdit.cs) · [共享输入实现](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Controls/Input/AbstractOtpInput.cs)
+### 试用粘贴和分格输入
 
-本节的完整示例使用桌面宿主。获取手册源码后，从仓库根目录用 .NET 10 SDK 运行。 [桌面验证示例](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/OtpEntryWorkbench)
+AtomUI 6.3.5 起，Browser 单视图可直接使用 `OtpLineEdit`。示例只使用合成数据。先在第一格输入 `482619`，填满后查看完成次数，然后点击 **Reset**。
+
+1. 复制 `A4-82619Z`，聚焦数字区第一格，使用系统粘贴快捷键。六格依次显示 `482619`，已输入位数为 6，完成事件触发一次。网页能否读取剪贴板取决于浏览器权限和嵌入方式。
+2. 在 **Character input** 中用输入法确认一个字符。观察计数只增加一次。候选组合期间的临时文字不应作为最终输入重复写入。
+3. 再点 **Reset**，检查两组内容及计数均已清空。
+
+[OtpLineEdit 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/OtpLineEdit/OtpLineEdit.cs) · [共享输入实现](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Controls/Input/AbstractOtpInput.cs) · [Browser 输入初始化](../../extensions-and-deployment/migration-and-compatibility.md)
+
+![合成验证码粘贴后只保留数字，六格填满并发出一次完成通知](./images/otp-line-edit-paste.webp)
+
+<case-preview version="release/6.0" library="AtomUIManualExamples" key="OtpLineEdit_Paste" height="402" source="true" />
+
+### 桌面练习
+
+需要核对从其他应用复制、切换窗口和粘贴时的焦点行为时，可使用桌面工程。获取手册源码后，从仓库根目录用 .NET 10 SDK 运行。 [桌面验证示例](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/OtpEntryWorkbench)
 
 ```sh
 dotnet run --project samples/OtpEntryWorkbench/OtpEntryWorkbench.csproj -c Release
 ```
-
-![合成验证码粘贴后只保留数字，六格填满并发出一次完成通知](./images/otp-line-edit-paste.webp)

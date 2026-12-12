@@ -6,6 +6,8 @@ title: 迁移与兼容性
 
 示例位于手册根目录的 `samples/MigrationAndCompatibility/`。两个工程共用窗口、保存流程和样本数据，分别引用各自版本的框架。下文命令从该示例目录执行。[完整示例](https://github.com/AtomUI/AtomUIProgrammingBible/tree/9b475af813c3d07a3c995f2f1b8c47b0e93d9fca/samples/DraftSaveWorkbench/MigrationAndCompatibility)
 
+逐版的项目改动和验证顺序见[跨版本升级](../changelog/upgrade-path.md)，需要按旧 API 查找时可用[变更索引](../changelog/by-component.md)。
+
 ## 36.1 确定升级范围
 
 先从项目的包引用和已发布应用的 `.deps.json` 确定实际起点。同一个解决方案可能有桌面控件、DataGrid、字体和生成器等多个包。查看直接引用与传递引用，核对正在运行的版本，再逐版阅读起点到目标之间的迁移说明。示例固定了以下组合。
@@ -62,6 +64,29 @@ Write(newFile, JsonSerializer.Serialize(converted, DraftJsonContext.Default.Draf
 
 > [!NOTE]
 > AtomUI 的主题 XML 有自己的 v1、v2 格式。应用如果携带旧 XML，先按 6.3.0 指南将它转换到独立的输出目录，再用新版启动验证实际主题。样例的 `--migrate` 处理订单草稿 JSON。
+
+### 6.3.5 的 Browser 升级
+
+AtomUI 6.3.5 为 Browser 开放 `SplitView`、`OtpLineEdit` 和 `TreeViewFlyout` 的默认呈现器 `TreeViewFlyoutPresenter`。以非多线程的 `browser-wasm` 项目为例，保持 `Avalonia.Browser` 12.2.1，统一应用所用的 AtomUI 控件、取值包和生成器版本，再重新构建和发布。手册的在线示例已统一锁定 AtomUI 6.3.5。字体包使用独立版本，例如 Alibaba Sans 6.3.2。本章的迁移对照工程仍固定在 6.2.15 和 6.3.3，以便复现旧版草稿转换。 [6.3.5 发布记录](https://github.com/AtomUI/AtomUI/releases/tag/v6.3.5) · [Browser 宿主说明](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/gallery/platforms/browser-gallery-porting-notes.md)
+
+| 检查项 | 升级后如何验证 |
+| --- | --- |
+| 侧栏 | 在单视图中开合 `SplitView`。比较 `Inline` 打开后的正文留位与 `Overlay` 的覆盖效果。 [侧栏](../controls/layout-containers/split-view.md) |
+| 普通文本与验证码 | 用目标浏览器的输入法提交合成文本，检查普通输入框和字符模式验证码只接收一次提交。数字模式再核对分格、过滤与 `Completed`。网页剪贴板行为受实际浏览器和页面权限约束。 [验证码输入](../controls/text-and-numeric-input/otp-line-edit.md) |
+| 树浮层 | 保留 Browser 覆盖层，使用默认 `TreeViewFlyoutPresenter`，打开后实际点击展开器并选择叶节点。为 6.3.4 自建的呈现器如承载额外布局，按应用需要迁移。 [树与浮层](../controls/lists-and-trees/floatable-tree-view.md) |
+
+`AtomUI.Native` 的构建资产会为这组 Browser 条件登记 `AtomUI.Native.lib.module.js`。如果应用原先手工安装了同类输入初始化器，升级时移除重复登记。部署同一次发布生成的整套静态资源，再确认入口、脚本和 WASM 都来自该构建。原生 `Window`、`WindowTitleBar`、系统窗口装饰、独立启动窗和独立窗口式弹层继续按对应桌面宿主验证。 [6.3.5 迁移指南](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/releases/6.3.5-api-changes.zh-CN.md) · [控件树与宿主](../fundamentals/control-tree-and-hosts.md)
+
+若应用同时使用下列功能，先核对 6.3.5 的接口和行为，再重建编译型 AXAML、生成登记和运行制品。
+
+| 功能 | 升级时需核对 |
+| --- | --- |
+| Upload | 文件集合改为只读。录入文件用 `AddFilesAsync`，准入用 `AdmissionPolicy`，传输改为 `IUploadTransport`，相应更新状态和事件。 |
+| TreeView、Select、TreeSelect | 加载完成以 `Node` 识别数据，`Target` 容器可为空。使用 `OptionsLoader` 时，等待新一轮加载和浮层打开，再访问候选项。 |
+| ListView、ListBox | `ListView.PageIndex` 为零基、只读，无当前页时为 `-1`。通过分页器或视图方法换页。按新契约配置共享视图、过滤、分组和行回收。 |
+| Transfer、Form、文本输入 | 通过 `SourceSelectedKeys` 和 `TargetSelectedKeys` 读取两侧最终勾选键。显式引用属性所有者时，检查 `AbstractForm`、`AbstractFormItem` 和 `AbstractTextInput`。整体赋值也会执行 `MaxLength`，可用 `EffectiveMaxLength` 核对有效上限。 |
+
+完整 API 对照和重建要求以对应的发行指南为准。 [6.3.5 更新日志](https://github.com/AtomUI/AtomUI/blob/v6.3.5/CHANGELOG.zh-CN.md#635) · [6.3.5 API 迁移表](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/releases/6.3.5-api-changes.zh-CN.md)
 
 ## 36.3 验证与回退
 

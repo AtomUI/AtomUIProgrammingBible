@@ -18,7 +18,7 @@ title: 分割面板
 </atom:Splitter>
 ```
 
-把尺寸附加属性设在面板直接子项上。`DefaultSize` 提供初始尺寸，`Size` 用于指定当前控制尺寸，`MinSize` 和 `MaxSize` 划定拖动边界。`IsResizable` 可禁止某面板参与拖动。`Collapsible` 配置折叠入口，`IsCollapsed` 可由应用读取或切换。可用尺寸紧张时，把两侧约束和分隔把手一起算入。 [Splitter 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.3/src/AtomUI.Desktop.Controls/Splitter/Splitter.cs)
+把尺寸附加属性设在面板直接子项上。`DefaultSize` 提供初始尺寸，`Size` 用于指定当前控制尺寸，`MinSize` 和 `MaxSize` 划定拖动边界。`IsResizable` 可禁止某面板参与拖动。`Collapsible` 配置折叠入口，`IsCollapsed` 可由应用读取或切换。可用尺寸紧张时，把两侧约束和分隔把手一起算入。 [Splitter 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/Splitter/Splitter.cs)
 
 从 220 DIP 起，拖动把手向左逼近 132 DIP。检查左侧停在约束内、右侧得到空出的空间。点击 Collapse list，再点击 Restore list，验证折叠和恢复。
 

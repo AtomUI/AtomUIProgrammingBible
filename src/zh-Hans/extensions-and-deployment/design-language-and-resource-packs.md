@@ -4,7 +4,7 @@ title: 设计语言与资源包
 
 沿用[第 33 章的草稿保存栏](./custom-control-package.md)和 `ORD-1001`，为同一个 `DraftSaveBar` 增加派生语言 Harbor、具名主题 Cedar 和双语文案。用独立应用安装这些包，在同一窗口切换外观与界面语言，再点击一次「保存」。看到间距、文字和保存次数各自按预期更新，就可以确认配置进入了实际控件。
 
-示例使用 AtomUI `6.3.3`、Avalonia `12.2.1` 和 `net10.0`。源码在手册仓库的 `samples/DesignLanguageAndResources/`。控件包、Ant Design 取值包与 `DraftViewModel.cs` 由同级的第 33 章示例提供。各示例共用 `samples/NuGet.Config`。本章继续使用版本 `1.0.0` 的本地示例包。正文的代码为关键片段，完整文件见各处源码链接。[获取完整示例](https://github.com/AtomUI/AtomUIProgrammingBible/tree/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources)
+示例使用 AtomUI `6.3.5`、Avalonia `12.2.1` 和 `net10.0`。源码在手册仓库的 `samples/DesignLanguageAndResources/`。控件包、Ant Design 取值包与 `DraftViewModel.cs` 由同级的第 33 章示例提供。各示例共用 `samples/NuGet.Config`。本章继续使用版本 `1.0.1` 的本地示例包。正文的代码为关键片段，完整文件见各处源码链接。[获取完整示例](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/DesignLanguageAndResources)
 
 | 包或项目 | 负责的内容 | 消费入口 |
 | --- | --- | --- |
@@ -20,9 +20,9 @@ title: 设计语言与资源包
 
 Harbor 继承 Ant Design 的桌面推导，把默认主色种子设为 `#3156C8`。它保留默认风格，声明 `Default` 和 `Compact` 两种密度，并用语言 Token `ActionGap` 表达草稿说明与主操作的距离。在常规密度下取 20 DIP，紧凑密度下取 14 DIP。明暗仍由选择中的 `Appearance` 传入基语言，本文的可复现对照固定为亮色。
 
-示例根目录的 `Directory.Build.props` 为下列包和消费工程统一设置目标框架与包版本。同目录的 `README.md` 用作 NuGet 包的运行说明。 [完整 Directory.Build.props](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Directory.Build.props)
+示例根目录的 `Directory.Build.props` 为下列包和消费工程统一设置目标框架与包版本。同目录的 `README.md` 用作 NuGet 包的运行说明。 [完整 Directory.Build.props](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Directory.Build.props)
 
-在此目录下创建 `Workbench.Extensions.DesignLanguages.Harbor/Workbench.Extensions.DesignLanguages.Harbor.csproj`。 [完整 Workbench.Extensions.DesignLanguages.Harbor.csproj](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.Extensions.DesignLanguages.Harbor/Workbench.Extensions.DesignLanguages.Harbor.csproj)
+在此目录下创建 `Workbench.Extensions.DesignLanguages.Harbor/Workbench.Extensions.DesignLanguages.Harbor.csproj`。 [完整 Workbench.Extensions.DesignLanguages.Harbor.csproj](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.Extensions.DesignLanguages.Harbor/Workbench.Extensions.DesignLanguages.Harbor.csproj)
 
 在同一项目创建 `HarborLanguage.cs`。`HarborToken` 继承 `AntDesignToken`，使框架能沿语言 Token 的继承关系查找基语言的控件取值。对全局颜色和排版，`DeriveGlobal` 继续调用 Ant Design 推导，并传入当前的变体与 Token。生成的 `DesignLanguageRegistration` 把 Harbor 加入应用可选语言目录。
 
@@ -48,13 +48,13 @@ public override void DeriveGlobal(in TokenEvaluationContext<HarborToken> context
     AntDesign.DeriveGlobal(new TokenEvaluationContext<AntDesignToken>(context.Variant, context.Language), token);
 ```
 
-[完整 HarborLanguage.cs](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.Extensions.DesignLanguages.Harbor/HarborLanguage.cs)
+[完整 HarborLanguage.cs](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.Extensions.DesignLanguages.Harbor/HarborLanguage.cs)
 
 ## 34.2 主题与取值包
 
 第 33 章的控件包已经声明 `DraftSaveBarToken.ActionSpacing`，默认模板会读取它。Harbor 的取值包给这个 Token 接上 `ActionGap`。模板、`action` 语义部件、命令和事件沿用控件包的现有实现。
 
-创建 `Workbench.Extensions.Controls.Themes.Harbor/Workbench.Extensions.Controls.Themes.Harbor.csproj`，引用派生语言项目和第 33 章的 Ant Design 取值包。后者把控件包及其所需的桌面 Ant Design 取值一起带入。`AtomUIThemeDefinition` 将具名主题加入构建输入。 [完整 Workbench.Extensions.Controls.Themes.Harbor.csproj](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.Extensions.Controls.Themes.Harbor/Workbench.Extensions.Controls.Themes.Harbor.csproj)
+创建 `Workbench.Extensions.Controls.Themes.Harbor/Workbench.Extensions.Controls.Themes.Harbor.csproj`，引用派生语言项目和第 33 章的 Ant Design 取值包。后者把控件包及其所需的桌面 Ant Design 取值一起带入。`AtomUIThemeDefinition` 将具名主题加入构建输入。 [完整 Workbench.Extensions.Controls.Themes.Harbor.csproj](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.Extensions.Controls.Themes.Harbor/Workbench.Extensions.Controls.Themes.Harbor.csproj)
 
 新建 `Workbench.Extensions.Controls.Themes.Harbor/Themes/Cedar.theme.xml`。`Language="Harbor"` 指明所属语言；`Id="HarborCedar"` 供应用选择。XML 只改主色，未固定密度，因此应用可用 Cedar 搭配 `Compact`。构建期校验语言和 Token 名称，并生成主题注册代码。
 
@@ -68,7 +68,7 @@ public override void DeriveGlobal(in TokenEvaluationContext<HarborToken> context
 </Theme>
 ```
 
-[完整 Cedar.theme.xml](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.Extensions.Controls.Themes.Harbor/Themes/Cedar.theme.xml)
+[完整 Cedar.theme.xml](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.Extensions.Controls.Themes.Harbor/Themes/Cedar.theme.xml)
 
 新建 `Workbench.Extensions.Controls.Themes.Harbor/HarborWorkbenchExtensions.cs`。`HarborDraftSaveBarRule` 将 `context.Language.ActionGap` 赋给 `target.Own.ActionSpacing`。注册时先登记继承所需的 Ant Design 取值，再登记 Harbor 的规则与 Cedar。模板内的普通桌面按钮仍能取得基语言的规则。
 
@@ -84,7 +84,7 @@ public static DesignLanguageBuilder<HarborLanguage> AddHarborWorkbench(
 }
 ```
 
-[完整 HarborWorkbenchExtensions.cs](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.Extensions.Controls.Themes.Harbor/HarborWorkbenchExtensions.cs)
+[完整 HarborWorkbenchExtensions.cs](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.Extensions.Controls.Themes.Harbor/HarborWorkbenchExtensions.cs)
 
 > [!IMPORTANT]
 > 应用需要为每组已启用的控件包和设计语言提供取值。派生语言可以继承取值，但要让基语言的规则参与登记。示例用 `AddHarborWorkbench()` 统一登记基语言取值，应用配置中的 `UseAntDesign()` 负责启用 Ant Design。
@@ -97,7 +97,7 @@ public static DesignLanguageBuilder<HarborLanguage> AddHarborWorkbench(
 
 ### 封装字体与图标
 
-创建 `Workbench.Extensions.Resources/Workbench.Extensions.Resources.csproj`。将示例保留的 `Inter-Regular.ttf` 放在 `Assets/`，并保留同项目的 `FONT-LICENSE.txt`。字体来自 Inter v4.1，遵循 SIL Open Font License 1.1。后续替换字体时，先确认实际字族名称、字符覆盖和分发许可能满足页面需要。[Inter v4.1](https://github.com/rsms/inter/releases/tag/v4.1) [完整 Workbench.Extensions.Resources.csproj](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.Extensions.Resources/Workbench.Extensions.Resources.csproj)
+创建 `Workbench.Extensions.Resources/Workbench.Extensions.Resources.csproj`。将示例保留的 `Inter-Regular.ttf` 放在 `Assets/`，并保留同项目的 `FONT-LICENSE.txt`。字体来自 Inter v4.1，遵循 SIL Open Font License 1.1。后续替换字体时，先确认实际字族名称、字符覆盖和分发许可能满足页面需要。[Inter v4.1](https://github.com/rsms/inter/releases/tag/v4.1) [完整 Workbench.Extensions.Resources.csproj](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.Extensions.Resources/Workbench.Extensions.Resources.csproj)
 
 新建 `Workbench.Extensions.Resources/WorkbenchFont.cs`。集合 URI `fonts:WorkbenchInter` 标识本包，`avares://` 地址定位嵌入资源所在程序集。完整字体族 URI 用 `#Inter` 选择内部字族，应用要在 `AppBuilder` 上注册该集合，再设置文本控件的 `FontFamily`。
 
@@ -115,9 +115,9 @@ private sealed class Collection() : EmbeddedFontCollection(CollectionKey,
     new Uri("avares://Workbench.Extensions.Resources/Assets"));
 ```
 
-[完整 WorkbenchFont.cs](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.Extensions.Resources/WorkbenchFont.cs)
+[完整 WorkbenchFont.cs](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.Extensions.Resources/WorkbenchFont.cs)
 
-在同一项目创建 `DraftMark.cs`，用 24 × 24 的视框定义一个文档图标。AtomUI `Icon` 从当前主题取得画刷，再把路径缩放到视图指定的大小。窗口在标题旁使用这个图标，标题文本提供可访问名称所需的信息。 [完整 DraftMark.cs](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.Extensions.Resources/DraftMark.cs)
+在同一项目创建 `DraftMark.cs`，用 24 × 24 的视框定义一个文档图标。AtomUI `Icon` 从当前主题取得画刷，再把路径缩放到视图指定的大小。窗口在标题旁使用这个图标，标题文本提供可访问名称所需的信息。 [完整 DraftMark.cs](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.Extensions.Resources/DraftMark.cs)
 
 ### 封装翻译
 
@@ -132,11 +132,11 @@ public enum WorkbenchLangResourceKind
 }
 ```
 
-[完整 WorkbenchResourcesExtensions.cs](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.Extensions.Resources/WorkbenchResourcesExtensions.cs)
+[完整 WorkbenchResourcesExtensions.cs](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.Extensions.Resources/WorkbenchResourcesExtensions.cs)
 
-在该项目的 `Localization/Workbench/en-US.xlf` 写英文源文案。`file` 的 `id` 是 Catalog 枚举的完整 CLR 名，`unit` 的 `id` 对应枚举成员。 [完整 en-US.xlf](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.Extensions.Resources/Localization/Workbench/en-US.xlf)
+在该项目的 `Localization/Workbench/en-US.xlf` 写英文源文案。`file` 的 `id` 是 Catalog 枚举的完整 CLR 名，`unit` 的 `id` 对应枚举成员。 [完整 en-US.xlf](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.Extensions.Resources/Localization/Workbench/en-US.xlf)
 
-创建 `Workbench.Extensions.Resources.I18n.ZhCN/Workbench.Extensions.Resources.I18n.ZhCN.csproj`。项目引用让构建工具取得英文源契约，静态翻译包交付 XLIFF、语言包清单和 NuGet 导入所需的构建资产。 [完整 Workbench.Extensions.Resources.I18n.ZhCN.csproj](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.Extensions.Resources.I18n.ZhCN/Workbench.Extensions.Resources.I18n.ZhCN.csproj)
+创建 `Workbench.Extensions.Resources.I18n.ZhCN/Workbench.Extensions.Resources.I18n.ZhCN.csproj`。项目引用让构建工具取得英文源契约，静态翻译包交付 XLIFF、语言包清单和 NuGet 导入所需的构建资产。 [完整 Workbench.Extensions.Resources.I18n.ZhCN.csproj](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.Extensions.Resources.I18n.ZhCN/Workbench.Extensions.Resources.I18n.ZhCN.csproj)
 
 在翻译项目的 `Localization/Workbench/zh-CN.xlf` 写译文。保持 Catalog ID、资源键和 `source` 内容一致，用 `target state="final"` 提供核定译文。
 
@@ -149,7 +149,7 @@ public enum WorkbenchLangResourceKind
 </unit>
 ```
 
-[完整 zh-CN.xlf](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.Extensions.Resources.I18n.ZhCN/Localization/Workbench/zh-CN.xlf)
+[完整 zh-CN.xlf](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.Extensions.Resources.I18n.ZhCN/Localization/Workbench/zh-CN.xlf)
 
 ### 在独立应用中验证
 
@@ -166,7 +166,7 @@ dotnet pack Workbench.Extensions.Resources -c Release -o ../artifacts/packages
 dotnet pack Workbench.Extensions.Resources.I18n.ZhCN -c Release -o ../artifacts/packages
 ```
 
-创建 `Workbench.LanguageConsumer/Workbench.LanguageConsumer.csproj`。它通过 NuGet 安装 Harbor 取值包与两个资源包，并从第 33 章链接同一个保存命令源文件。使用随章工程时，可直接执行下面的运行命令。 [完整 Workbench.LanguageConsumer.csproj](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.LanguageConsumer/Workbench.LanguageConsumer.csproj)
+创建 `Workbench.LanguageConsumer/Workbench.LanguageConsumer.csproj`。它通过 NuGet 安装 Harbor 取值包与两个资源包，并从第 33 章链接同一个保存命令源文件。使用随章工程时，可直接执行下面的运行命令。 [完整 Workbench.LanguageConsumer.csproj](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.LanguageConsumer/Workbench.LanguageConsumer.csproj)
 
 在 `Workbench.LanguageConsumer/App.cs` 接入控件、设计语言、源 Catalog 和支持的应用语言。`HarborDefault` 选择 Harbor 的默认外观，`CedarCompact` 在同一个语言上采用 Cedar 和紧凑密度。
 
@@ -186,9 +186,9 @@ public static void ConfigureAtomUI(IAtomUIBuilder builder)
 }
 ```
 
-[完整 App.cs](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.LanguageConsumer/App.cs)
+[完整 App.cs](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.LanguageConsumer/App.cs)
 
-新建 `Workbench.LanguageConsumer/Program.cs`。在桌面启动前注册字体集合。 [完整 Program.cs](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.LanguageConsumer/Program.cs)
+新建 `Workbench.LanguageConsumer/Program.cs`。在桌面启动前注册字体集合。 [完整 Program.cs](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.LanguageConsumer/Program.cs)
 
 新建 `Workbench.LanguageConsumer/MainWindow.axaml`。序号 `ORD-1001` 用自定义字体族显示。生成的 `WorkbenchLangResource` 让标题和 `SaveText` 随应用语言提交更新。
 
@@ -199,9 +199,9 @@ public static void ConfigureAtomUI(IAtomUIBuilder builder)
                   Command="{Binding SaveCommand}" />
 ```
 
-[完整 MainWindow.axaml](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.LanguageConsumer/MainWindow.axaml)
+[完整 MainWindow.axaml](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.LanguageConsumer/MainWindow.axaml)
 
-新建 `Workbench.LanguageConsumer/MainWindow.axaml.cs`。按钮处理程序调用 `ApplyAsync()` 切换外观，调用 `ChangeLanguage()` 切换文案。这些入口共用一个窗口和保存命令。 [完整 MainWindow.axaml.cs](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.LanguageConsumer/MainWindow.axaml.cs)
+新建 `Workbench.LanguageConsumer/MainWindow.axaml.cs`。按钮处理程序调用 `ApplyAsync()` 切换外观，调用 `ChangeLanguage()` 切换文案。这些入口共用一个窗口和保存命令。 [完整 MainWindow.axaml.cs](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.LanguageConsumer/MainWindow.axaml.cs)
 
 在 `DesignLanguageAndResources/` 执行 `dotnet run --project Workbench.LanguageConsumer -c Release`，在同一个窗口按顺序核对下表。初始语言为英文，计数从 0 开始。
 
@@ -213,7 +213,7 @@ public static void ConfigureAtomUI(IAtomUIBuilder builder)
 | 点击「简体中文」，然后点击「保存」一次 | 标题变为「订单草稿」，按钮变为「保存」，`Count: 0` 变为 `Count: 1`。 |
 | 切回「English」和「Ant Design」 | 英文标题和 12 DIP 间距恢复，计数仍是 1。 |
 
-保留工程的 `Workbench.LanguageConsumer.Tests` 使用同一个窗口与注册，在 Headless/Skia 下检查以上切换。测试从窗口指定的字体取得真实字面并检查 `O` 的字形，通过指针点击保存按钮，还核对 Token 值和本地化文本。在 `DesignLanguageAndResources/` 执行以下命令，预期发现并通过 1 项。[完整回归测试](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.LanguageConsumer.Tests/WorkbenchResourcesTests.cs)
+保留工程的 `Workbench.LanguageConsumer.Tests` 使用同一个窗口与注册，在 Headless/Skia 下检查以上切换。测试从窗口指定的字体取得真实字面并检查 `O` 的字形，通过指针点击保存按钮，还核对 Token 值和本地化文本。在 `DesignLanguageAndResources/` 执行以下命令，预期发现并通过 1 项。[完整回归测试](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.LanguageConsumer.Tests/WorkbenchResourcesTests.cs)
 
 ```sh
 dotnet test Workbench.LanguageConsumer.Tests -c Release --logger 'console;verbosity=normal'

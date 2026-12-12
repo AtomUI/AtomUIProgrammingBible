@@ -18,7 +18,7 @@ title: 搜索框
 | `IsOperating` | 为 `true` 时显示正在执行，并阻止控件重复发出搜索事件。远端调用完成后应在正确请求的生命周期中解除。 |
 | 清空 | 控件更新输入文本。示例检测到空文本后清除结果区，并保持原请求计数。 |
 
-示例用固定三条订单，输入 `tape` 后先按 Enter，确认返回 `ORD-1001`，再点击 Search，比较两个触发来源。随后点击清除按钮，检查没有第三次请求，结果区显示 No active results。对于真实网络请求，应用还需避免旧结果覆盖已清空或较新的状态。 [SearchEdit 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Desktop.Controls/Input/SearchEdit.cs) · [搜索事件参数](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Controls/Input/SearchRequestedEventArgs.cs)
+示例用固定三条订单，输入 `tape` 后先按 Enter，确认返回 `ORD-1001`，再点击 Search，比较两个触发来源。随后点击清除按钮，检查没有第三次请求，结果区显示 No active results。对于真实网络请求，应用还需避免旧结果覆盖已清空或较新的状态。 [SearchEdit 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/Input/SearchEdit.cs) · [搜索事件参数](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Controls/Input/SearchRequestedEventArgs.cs)
 
 ![搜索框已清空，结果区没有活动数据，请求计数仍保留](./images/search-edit-cleared.webp)
 

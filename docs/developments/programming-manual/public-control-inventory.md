@@ -1,7 +1,7 @@
 # AtomUI 公开控件与用法归属
 
 适用于 [BASE-01](tasks/BASE-01.md) 的框架快照 `59522218987fe677789e324a05945b19e792b6c7`。下表以 `net10.0` 的公开程序集类型为依据，按主讲节与 [控件插图和演示覆盖表](control-media-coverage.md) 对账。
-宿主范围从 Gallery 项目和场景入口核对。实际浏览器运行、原生操作及发布产物按对应章卡和平台卡签收。
+宿主范围从 Gallery 项目和场景入口核对。实际浏览器运行、原生操作及发布产物按对应章卡和平台卡签收。6.3.5 变更按 [BASE-03](tasks/BASE-03.md#本轮手册适配) 更新，15.2 的上传文件类型已迁至共享包。原快照的导航类型用于旧名检索，6.3.5 的现行名称与程序集查[附录 B](../../../src/zh-Hans/appendices/control-index.md)。
 
 ## 包与验证入口
 
@@ -30,7 +30,7 @@ Gallery 路径相对 `controlgallery/AtomUIGallery/ShowCases/`。各节所需宿
 | [8.4](tasks/CH-08.md) | Desktop · `Separator`、`VerticalSeparator` | 在线候选 `Separator_Basic`。有单列桌面场景 |
 | [8.5](tasks/CH-08.md) | Desktop · `Masonry` | 在线候选 `Masonry_Resize` |
 | [8.6](tasks/CH-08.md) | Desktop · `Splitter` | 在线候选 `Splitter_Resize` |
-| [8.7](tasks/CH-08.md) | Desktop · `SplitView` | 在线候选 `SplitView_Toggle` |
+| [8.7](tasks/CH-08.md) | Desktop · `SplitView` | 在线示例 `SplitView_Toggle` |
 | [8.8](tasks/CH-08.md) | Desktop · `ScrollViewer`、`ScrollBar` | 在线候选 `ScrollViewer_NestedScroll` |
 | [8.9](tasks/CH-08.md) | Controls · `MediaBreakPointIndicator` | 在线候选 `Layout_Responsive` |
 | [9.1](tasks/CH-09.md) | Controls · `SimpleButton`<br>Desktop · `Button` | 在线候选 `Button_SaveCommand` |
@@ -48,7 +48,7 @@ Gallery 路径相对 `controlgallery/AtomUIGallery/ShowCases/`。各节所需宿
 | [11.2](tasks/CH-11.md) | Desktop · `SearchEdit` | 在线候选 `SearchEdit_Requests` |
 | [11.3](tasks/CH-11.md) | Desktop · `AutoComplete`、`AutoCompleteSearchEdit`、`AutoCompleteTextArea` | 在线候选 `AutoComplete_Commit` |
 | [11.4](tasks/CH-11.md) | Desktop · `Mentions` | 在线候选 `Mentions_Trigger` |
-| [11.5](tasks/CH-11.md) | Desktop · `OtpLineEdit` | 在线候选 `OtpLineEdit_Paste`。有单列桌面场景 |
+| [11.5](tasks/CH-11.md) | Desktop · `OtpLineEdit` | 在线示例 `OtpLineEdit_Paste`。有单列桌面场景 |
 | [11.6](tasks/CH-11.md) | Desktop · `NumericUpDown`、`ButtonSpinner` | 在线候选 `NumericInput_Step` |
 | [11.7](tasks/CH-11.md) | Desktop · `Slider`、`Rate` | 在线候选 `SliderAndRate_Value` |
 | [12.1](tasks/CH-12.md) | Desktop · `CheckBox`、`CheckBoxGroup` | 在线候选 `CheckBox_Selection` |
@@ -66,7 +66,7 @@ Gallery 路径相对 `controlgallery/AtomUIGallery/ShowCases/`。各节所需宿
 | [14.1](tasks/CH-14.md) | ColorPicker · `ColorPicker`、`GradientColorPicker` | 在线候选 `ColorPicker_Gradient` |
 | [14.2](tasks/CH-14.md) | ColorPicker · `ColorPickerView`、`GradientColorPickerView` | 在线候选 `ColorPicker_Inline` |
 | [15.1](tasks/CH-15.md) | Desktop · `Upload` | 在线候选 `Upload_Queue`。有单列桌面场景 |
-| [15.2](tasks/CH-15.md) | Controls · `UploadFileItem` | 共用 `Upload_Queue`（主入口 15.1） |
+| [15.2](tasks/CH-15.md) | Shared · `UploadFile` | 共用 `Upload_Queue`（主入口 15.1） |
 | [16.1](tasks/CH-16.md) | Desktop · `Form`、`FormItem` | 在线候选 `Form_Basics` |
 | [16.2](tasks/CH-16.md) | 见主讲节回链 | 共用 `Order_Edit`（主入口 31.3） |
 | [16.3](tasks/CH-16.md) | Desktop · `SubmitButton`、`ResetButton` | 共用 `Order_Edit`（主入口 31.3） |
@@ -186,7 +186,7 @@ Gallery 路径相对 `controlgallery/AtomUIGallery/ShowCases/`。各节所需宿
 | [19.3](tasks/CH-19.md) | Desktop · `TreeViewItemDecoration` |
 | [20.8](tasks/CH-20.md) | DataGrid · `DataGridCell`、`DataGridCellsPresenter`、`DataGridColumnHeadersPresenter`、`DataGridDetailsPresenter`、`DataGridGroupColumnHeadersPresenter`、`DataGridRow`、`DataGridRowGroupHeader`、`DataGridRowHeader`、`DataGridRowsPresenter`、`DataGridFrozenGrid` |
 | [22.2](tasks/CH-22.md) | Controls · `ArrowIndicator`<br>Desktop · `ArrowDecoratedBox`、`FlyoutPresenter` |
-| [22.3](tasks/CH-22.md) | Desktop · `MenuFlyoutPresenter`、`TreeViewFlyoutPresenter` |
+| [22.3](tasks/CH-22.md) | Desktop · `MenuFlyoutPresenter`、`TreeViewFlyoutPresenter`（默认树呈现器自 6.3.5 起支持 Browser） |
 | [22.6](tasks/CH-22.md) | Desktop · `DialogButtonBox` |
 | [23.2](tasks/CH-23.md) | Controls · `SplashProgressBar` |
 

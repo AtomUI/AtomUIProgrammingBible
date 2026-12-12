@@ -15,7 +15,7 @@ title: 步骤条
 </atom:Steps>
 ```
 
-`Current` 从 0 开始。通常前面的步骤显示 Finish，当前显示 Process，后面的显示 Wait。将当前的 `Status` 设为 Error 可表达步骤异常。`Orientation` 可以切换横向和纵向；每步还有自己的标题与说明。开启 `IsItemClickable` 时，控件发出 `CurrentChangeRequested`，应用根据业务允许状态决定是否更新 `Current`。同时更新正文，可避免步骤条和表单处在不同步的位置。 [Steps 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Desktop.Controls/Steps/Steps.cs) · [步骤状态](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Controls/Steps/StepsStatus.cs)
+`Current` 从 0 开始。通常前面的步骤显示 Finish，当前显示 Process，后面的显示 Wait。将当前的 `Status` 设为 Error 可表达步骤异常。`Orientation` 可以切换横向和纵向；每步还有自己的标题与说明。开启 `IsItemClickable` 时，控件发出 `CurrentChangeRequested`，应用根据业务允许状态决定是否更新 `Current`。同时更新正文，可避免步骤条和表单处在不同步的位置。 [Steps 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/Steps/Steps.cs) · [步骤状态](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Controls/Steps/StepsStatus.cs)
 
 在案例中点 Toggle packing error，让打包标为 Error，接收仍为完成，发货等待。随后点 Next 或激活发货步骤，检查状态条和下面的面单内容是否一起更新。
 

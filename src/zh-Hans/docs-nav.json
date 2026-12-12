@@ -5,6 +5,216 @@
             "isIndex": true
         },
         {
+            "text": "变更日志",
+            "path": "changelog",
+            "items": [
+                {
+                    "text": "概述",
+                    "isIndex": true
+                },
+                {
+                    "text": "跨版本升级",
+                    "path": "upgrade-path.md"
+                },
+                {
+                    "text": "发布记录",
+                    "path": "release-notes.md"
+                },
+                {
+                    "text": "变更索引",
+                    "path": "by-component.md"
+                },
+                {
+                    "text": "手册修订",
+                    "path": "manual-revisions.md"
+                },
+                {
+                    "text": "6.3 系列",
+                    "items": [
+                        {
+                            "text": "6.3.5",
+                            "path": "releases/6-3-5.md"
+                        },
+                        {
+                            "text": "6.3.4",
+                            "path": "releases/6-3-4.md"
+                        },
+                        {
+                            "text": "6.3.3",
+                            "path": "releases/6-3-3.md"
+                        },
+                        {
+                            "text": "6.3.2",
+                            "path": "releases/6-3-2.md"
+                        },
+                        {
+                            "text": "6.3.1",
+                            "path": "releases/6-3-1.md"
+                        },
+                        {
+                            "text": "6.3.0",
+                            "path": "releases/6-3-0.md"
+                        }
+                    ]
+                },
+                {
+                    "text": "6.2 系列",
+                    "items": [
+                        {
+                            "text": "6.2.15",
+                            "path": "releases/6-2-15.md"
+                        },
+                        {
+                            "text": "6.2.14",
+                            "path": "releases/6-2-14.md"
+                        },
+                        {
+                            "text": "6.2.13",
+                            "path": "releases/6-2-13.md"
+                        },
+                        {
+                            "text": "6.2.12",
+                            "path": "releases/6-2-12.md"
+                        },
+                        {
+                            "text": "6.2.11",
+                            "path": "releases/6-2-11.md"
+                        },
+                        {
+                            "text": "6.2.10",
+                            "path": "releases/6-2-10.md"
+                        },
+                        {
+                            "text": "6.2.9",
+                            "path": "releases/6-2-9.md"
+                        },
+                        {
+                            "text": "6.2.8",
+                            "path": "releases/6-2-8.md"
+                        },
+                        {
+                            "text": "6.2.7",
+                            "path": "releases/6-2-7.md"
+                        },
+                        {
+                            "text": "6.2.6",
+                            "path": "releases/6-2-6.md"
+                        },
+                        {
+                            "text": "6.2.5",
+                            "path": "releases/6-2-5.md"
+                        },
+                        {
+                            "text": "6.2.4",
+                            "path": "releases/6-2-4.md"
+                        },
+                        {
+                            "text": "6.2.3",
+                            "path": "releases/6-2-3.md"
+                        },
+                        {
+                            "text": "6.2.2",
+                            "path": "releases/6-2-2.md"
+                        },
+                        {
+                            "text": "6.2.1",
+                            "path": "releases/6-2-1.md"
+                        },
+                        {
+                            "text": "6.2.0",
+                            "path": "releases/6-2-0.md"
+                        }
+                    ]
+                },
+                {
+                    "text": "6.1 系列",
+                    "items": [
+                        {
+                            "text": "6.1.9",
+                            "path": "releases/6-1-9.md"
+                        },
+                        {
+                            "text": "6.1.8",
+                            "path": "releases/6-1-8.md"
+                        },
+                        {
+                            "text": "6.1.7",
+                            "path": "releases/6-1-7.md"
+                        },
+                        {
+                            "text": "6.1.6",
+                            "path": "releases/6-1-6.md"
+                        },
+                        {
+                            "text": "6.1.5",
+                            "path": "releases/6-1-5.md"
+                        },
+                        {
+                            "text": "6.1.4",
+                            "path": "releases/6-1-4.md"
+                        },
+                        {
+                            "text": "6.1.3",
+                            "path": "releases/6-1-3.md"
+                        },
+                        {
+                            "text": "6.1.2",
+                            "path": "releases/6-1-2.md"
+                        },
+                        {
+                            "text": "6.1.1",
+                            "path": "releases/6-1-1.md"
+                        },
+                        {
+                            "text": "6.1.0",
+                            "path": "releases/6-1-0.md"
+                        }
+                    ]
+                },
+                {
+                    "text": "6.0 系列",
+                    "items": [
+                        {
+                            "text": "6.0.8",
+                            "path": "releases/6-0-8.md"
+                        },
+                        {
+                            "text": "6.0.7",
+                            "path": "releases/6-0-7.md"
+                        },
+                        {
+                            "text": "6.0.6",
+                            "path": "releases/6-0-6.md"
+                        },
+                        {
+                            "text": "6.0.5",
+                            "path": "releases/6-0-5.md"
+                        },
+                        {
+                            "text": "6.0.4",
+                            "path": "releases/6-0-4.md"
+                        },
+                        {
+                            "text": "6.0.3",
+                            "path": "releases/6-0-3.md"
+                        },
+                        {
+                            "text": "6.0.2",
+                            "path": "releases/6-0-2.md"
+                        },
+                        {
+                            "text": "6.0.1",
+                            "path": "releases/6-0-1.md"
+                        },
+                        {
+                            "text": "6.0.0",
+                            "path": "releases/6-0-0.md"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "text": "项目入门",
             "path": "get-started",
             "items": [
@@ -330,16 +540,305 @@
                     ]
                 },
                 {
-                    "text": "字段校验",
-                    "path": "controls/forms/validation.md"
+                    "text": "表单",
+                    "path": "controls/forms",
+                    "items": [
+                        {
+                            "text": "概述",
+                            "isIndex": true
+                        },
+                        {
+                            "text": "字段与布局",
+                            "path": "fields-and-layout.md"
+                        },
+                        {
+                            "text": "字段校验",
+                            "path": "validation.md"
+                        },
+                        {
+                            "text": "提交与重置",
+                            "path": "submit-and-reset.md"
+                        }
+                    ]
                 },
                 {
-                    "text": "抽屉",
-                    "path": "controls/overlays-and-dialogs/drawer.md"
+                    "text": "文本与图像",
+                    "path": "controls/text-and-images",
+                    "items": [
+                        {
+                            "text": "概述",
+                            "isIndex": true
+                        },
+                        {
+                            "text": "文本",
+                            "path": "text.md"
+                        },
+                        {
+                            "text": "长文本",
+                            "path": "long-text.md"
+                        },
+                        {
+                            "text": "图标",
+                            "path": "icons.md"
+                        },
+                        {
+                            "text": "异步图像",
+                            "path": "async-image.md"
+                        },
+                        {
+                            "text": "图片预览",
+                            "path": "image-preview.md"
+                        },
+                        {
+                            "text": "头像",
+                            "path": "avatar.md"
+                        },
+                        {
+                            "text": "二维码与水印",
+                            "path": "qr-and-watermark.md"
+                        },
+                        {
+                            "text": "文本动效",
+                            "path": "text-motion.md"
+                        }
+                    ]
+                },
+                {
+                    "text": "内容展示",
+                    "path": "controls/content-display",
+                    "items": [
+                        {
+                            "text": "概述",
+                            "isIndex": true
+                        },
+                        {
+                            "text": "卡片与分组框",
+                            "path": "card-and-group-box.md"
+                        },
+                        {
+                            "text": "描述列表",
+                            "path": "descriptions.md"
+                        },
+                        {
+                            "text": "展开与折叠",
+                            "path": "expand-and-collapse.md"
+                        },
+                        {
+                            "text": "标签",
+                            "path": "tag.md"
+                        },
+                        {
+                            "text": "徽标",
+                            "path": "badge.md"
+                        },
+                        {
+                            "text": "统计值",
+                            "path": "statistic.md"
+                        },
+                        {
+                            "text": "轮播",
+                            "path": "carousel.md"
+                        },
+                        {
+                            "text": "时间线",
+                            "path": "timeline.md"
+                        },
+                        {
+                            "text": "边框动效",
+                            "path": "border-beam.md"
+                        }
+                    ]
+                },
+                {
+                    "text": "列表与树",
+                    "path": "controls/lists-and-trees",
+                    "items": [
+                        {
+                            "text": "概述",
+                            "isIndex": true
+                        },
+                        {
+                            "text": "选择列表",
+                            "path": "list-box.md"
+                        },
+                        {
+                            "text": "内容列表",
+                            "path": "list-view.md"
+                        },
+                        {
+                            "text": "树视图",
+                            "path": "tree-view.md"
+                        },
+                        {
+                            "text": "树与浮层",
+                            "path": "floatable-tree-view.md"
+                        }
+                    ]
+                },
+                {
+                    "text": "数据表格",
+                    "path": "controls/data-grid",
+                    "items": [
+                        {
+                            "text": "概述",
+                            "isIndex": true
+                        },
+                        {
+                            "text": "基础表格",
+                            "path": "basic.md"
+                        },
+                        {
+                            "text": "列与表头",
+                            "path": "columns-and-headers.md"
+                        },
+                        {
+                            "text": "查询",
+                            "path": "query.md"
+                        },
+                        {
+                            "text": "选择与导航",
+                            "path": "selection-and-navigation.md"
+                        },
+                        {
+                            "text": "行编辑",
+                            "path": "row-editing.md"
+                        },
+                        {
+                            "text": "行详情与顺序",
+                            "path": "row-details-and-order.md"
+                        },
+                        {
+                            "text": "远端数据源",
+                            "path": "remote-source.md"
+                        },
+                        {
+                            "text": "表格外观",
+                            "path": "appearance.md"
+                        }
+                    ]
+                },
+                {
+                    "text": "加载与反馈",
+                    "path": "controls/loading-and-feedback",
+                    "items": [
+                        {
+                            "text": "概述",
+                            "isIndex": true
+                        },
+                        {
+                            "text": "加载与占位",
+                            "path": "loading-and-skeleton.md"
+                        },
+                        {
+                            "text": "进度",
+                            "path": "progress.md"
+                        },
+                        {
+                            "text": "空状态与结果",
+                            "path": "empty-and-result.md"
+                        },
+                        {
+                            "text": "页内警告",
+                            "path": "alert.md"
+                        },
+                        {
+                            "text": "即时消息与通知",
+                            "path": "message-and-notification.md"
+                        },
+                        {
+                            "text": "操作引导",
+                            "path": "tour.md"
+                        }
+                    ]
+                },
+                {
+                    "text": "浮层与对话框",
+                    "path": "controls/overlays-and-dialogs",
+                    "items": [
+                        {
+                            "text": "概述",
+                            "isIndex": true
+                        },
+                        {
+                            "text": "工具提示",
+                            "path": "tooltip.md"
+                        },
+                        {
+                            "text": "基础弹层",
+                            "path": "popups-and-flyouts.md"
+                        },
+                        {
+                            "text": "菜单与树浮层",
+                            "path": "menu-and-tree-flyouts.md"
+                        },
+                        {
+                            "text": "气泡确认",
+                            "path": "popup-confirm.md"
+                        },
+                        {
+                            "text": "抽屉",
+                            "path": "drawer.md"
+                        },
+                        {
+                            "text": "对话框与消息框",
+                            "path": "dialog-and-message-box.md"
+                        }
+                    ]
+                },
+                {
+                    "text": "桌面窗口",
+                    "path": "controls/desktop-windows",
+                    "items": [
+                        {
+                            "text": "概述",
+                            "isIndex": true
+                        },
+                        {
+                            "text": "窗口与标题栏",
+                            "path": "window-and-title-bar.md"
+                        },
+                        {
+                            "text": "启动屏",
+                            "path": "splash.md"
+                        },
+                        {
+                            "text": "ReactiveUI 窗口",
+                            "path": "reactive-window.md"
+                        }
+                    ]
                 },
                 {
                     "text": "开发 AI 会话界面",
                     "path": "ai-support/conversation-ui.md"
+                }
+            ]
+        },
+        {
+            "text": "主题与本地化",
+            "items": [
+                {
+                    "text": "设计语言",
+                    "path": "theming-and-localization/design-languages.md"
+                },
+                {
+                    "text": "令牌与局部主题",
+                    "path": "theming-and-localization/tokens-and-scoped-theming.md"
+                },
+                {
+                    "text": "语义部件与模板",
+                    "path": "theming-and-localization/semantic-parts-and-templates.md"
+                },
+                {
+                    "text": "动效与过渡",
+                    "path": "theming-and-localization/motion-and-transitions.md"
+                },
+                {
+                    "text": "字体与图标",
+                    "path": "theming-and-localization/fonts-and-icons.md"
+                },
+                {
+                    "text": "本地化",
+                    "path": "theming-and-localization/localization.md"
                 }
             ]
         },
@@ -378,6 +877,32 @@
                 {
                     "text": "迁移与兼容性",
                     "path": "extensions-and-deployment/migration-and-compatibility.md"
+                }
+            ]
+        },
+        {
+            "text": "附录",
+            "path": "appendices",
+            "items": [
+                {
+                    "text": "A　包与注册",
+                    "path": "packages-and-registration.md"
+                },
+                {
+                    "text": "B　控件索引",
+                    "path": "control-index.md"
+                },
+                {
+                    "text": "C　平台与宿主",
+                    "path": "platforms-and-hosts.md"
+                },
+                {
+                    "text": "D　故障诊断",
+                    "path": "troubleshooting.md"
+                },
+                {
+                    "text": "E　术语与版本",
+                    "path": "terms-and-versions.md"
                 }
             ]
         }

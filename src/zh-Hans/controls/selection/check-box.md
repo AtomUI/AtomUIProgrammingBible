@@ -24,7 +24,7 @@ Tasks.ItemsSource = options;
 Tasks.CheckedItems = new[] { options[0] };
 ```
 
-全选入口在组之外。监听 `CheckedChanged` 按已勾选数量重新计算父项。点击全选时，用新集合更新 `CheckedItems`。如果页面含有不可编辑的任务，先定义它们是否参与全选，再让父项读数和操作使用同一规则。 [CheckBoxGroup 实现](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Controls/CheckBox/AbstractCheckBoxGroup.cs)
+全选入口在组之外。监听 `CheckedChanged` 按已勾选数量重新计算父项。点击全选时，用新集合更新 `CheckedItems`。如果页面含有不可编辑的任务，先定义它们是否参与全选，再让父项读数和操作使用同一规则。 [CheckBoxGroup 实现](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Controls/CheckBox/AbstractCheckBoxGroup.cs)
 
 在案例中观察初始半选，点一次全选，再点一次取消全选。最后单独勾选 Wrap goods，检查组内读数和父项同步。上方的两个复选框有各自的状态。
 

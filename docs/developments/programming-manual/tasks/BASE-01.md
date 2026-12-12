@@ -99,3 +99,75 @@ AtomUI 本地及远端 `release/6.0` 为 `6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6
 ### 2026-12-10 · 第 15 章取材
 
 从 `v6.3.4@6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed` 的 Upload、拖放设计、准入和队列源码核对文件入口与传输责任。Browser 工程锁定 AtomUI 6.3.4、Avalonia 12.2.1 和 Alibaba Sans 6.3.2。 [第 15 章证据](CH-15.md#证据)
+
+### 2026-12-10 · 第 16 章取材
+
+本地 `release/6.0` 和 `v6.3.4` 均指向 `6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed`。按该快照的 Form、表单项、规则、操作按钮和 Gallery 核对公开契约。Browser 工程锁定 AtomUI 6.3.4、Avalonia 12.2.1 和 Alibaba Sans 6.3.2。 [第 16 章证据](CH-16.md#证据)
+
+### 2026-12-10 · 第 17 章取材
+
+按 `v6.3.4@6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed` 的文本、图像加载、预览、头像、二维码、水印和动效源码核对公开契约。以 `v6.3.3@26058128edbaf83deb0116e916d0978ed78512ee` 核对文本动效的首次正式版本。八个 Browser 工程使用 AtomUI 6.3.4、Avalonia 12.2.1 和 Alibaba Sans 6.3.2。 [第 17 章证据](CH-17.md#证据)
+
+### 2026-12-10 · 第 18 章取材
+
+本地及远端跟踪的 `release/6.0` 指向 `87c9b3d901ab007622002945800223a0bb1e42ec`。对照 `v6.3.4@6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed`，本章涉及的内容展示控件实现在两次修订之间一致。九个 Browser 工程使用 AtomUI 6.3.4、Avalonia 12.2.1 和 Alibaba Sans 6.3.2 发行包。 [第 18 章证据](CH-18.md#证据)
+
+### 2026-12-10 · 第 19 章取材
+
+本地及远端跟踪的 `release/6.0` 指向 `87c9b3d901ab007622002945800223a0bb1e42ec`，其中调整了默认树浮层呈现器的 Browser 声明及主题继承。章稿和四个 Browser 工程固定到 `v6.3.4@6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed` 对应的发行包，使用 Avalonia 12.2.1 与 Alibaba Sans 6.3.2。19.4 按 6.3.4 的平台契约构建浮层内容。 [第 19 章证据](CH-19.md#证据)
+
+### 2026-12-10 · 第 20 章取材
+
+本地 `release/6.0` 为 `6db499ab4e8d858e25e36028bffbc5981c220e71`，远端跟踪修订为 `59f4ac22a4600065f0bc57af9747f7c0ae77bc63`。以 `v6.3.4@6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed` 的 DataGrid 列、查询、编辑和范围数据源为文稿契约。NuGet.org 的 DataGrid 与 Ant Design 取值包 6.3.4 均可还原，案例配套 Avalonia 12.2.1 与 Alibaba Sans 6.3.2。 [第 20 章证据](CH-20.md#证据)
+
+### 2026-12-10 · 第 21 章取材
+
+本地及远端跟踪的 `release/6.0` 为 `6db499ab4e8d858e25e36028bffbc5981c220e71`。按 `v6.3.4@6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed` 的加载控件、进度、消息与通知管理器及 Tour 契约编写。六个 Browser 工程使用 AtomUI 6.3.4、Avalonia 12.2.1 和 Alibaba Sans 6.3.2。 [第 21 章证据](CH-21.md#证据)
+
+### 2026-12-10 · 第 22 章取材
+
+本地及远端跟踪的 `release/6.0` 为 `6db499ab4e8d858e25e36028bffbc5981c220e71`。按 `v6.3.4@6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed` 的 ToolTip、Popup、浮层呈现、Drawer 和 Dialog 宿主契约编写。六个 Browser 工程和原生对话框复验使用 AtomUI 6.3.4、Avalonia 12.2.1 与 Alibaba Sans 6.3.2。 [第 22 章证据](CH-22.md#证据)
+
+### 2026-12-10 · 第 23 章取材
+
+本地框架 `release/6.0` 为 `aa1bc5e0825e53d3e2510f1d562bdecfe08db79c`，远端跟踪为 `6db499ab4e8d858e25e36028bffbc5981c220e71`。窗口、标题栏、启动屏与 ReactiveUI 激活采用 `v6.3.4` 的公开接口，实测使用相应发布包。 [CH-23](CH-23.md#证据)
+
+### 2026-12-10 · 第 24 章取材
+
+设计语言登记、具名主题、视觉变体及切换使用 `v6.3.4@6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed` 的公开接口。Browser 示例以同版本的控件、生成工具与三种发布取值包校验。 [CH-24](CH-24.md#证据)
+
+### 2026-12-10 · 第 25 章取材
+
+品牌种子、`ThemeConfigProvider.Config`、恢复继承及 Popup 资源范围依据 `v6.3.4@6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed` 的公开接口和同版本发布包。Browser 用实际两区和覆盖层验证。 [CH-25](CH-25.md#证据)
+
+### 2026-12-10 · 第 26 章取材
+
+按钮和确认浮层的语义部件声明、专用 Style、Ant Design 与 Shadcn 模板均按 `v6.3.4@6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed` 取材，并用同版本发布包验收。 [CH-26](CH-26.md#证据)
+
+### 2026-12-10 · 第 27 章取材
+
+状态过渡、弹层动效、播放结果、减少动效与卸载使用 `v6.3.4@6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed` 的公开契约，采用同版本发布包在 Browser 实测。 [CH-27](CH-27.md#证据)
+
+### 2026-12-10 · 第 28 章取材
+
+字体选择、字体 Token 与图标设置按 `v6.3.4@6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed` 的公开接口取材，使用 6.3.2 的 Alibaba Sans 和 Alibaba PuHuiTi 独立字体包验证字形。 [CH-28](CH-28.md#证据)
+
+### 2026-12-10 · 第 29 章取材
+
+语言选择、XLIFF 回退、区域文化、应用方向设置和 Popup 镜像定位依据 `v6.3.4@6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed` 的公开接口和发布包，在同一 Browser 订单案例上核对。 [CH-29](CH-29.md#证据)
+
+### 2026-12-10 · 第 30 章在线取材
+
+沿用第 30 章的订单模型和查询服务。Browser 复验采用 `v6.3.4@6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed` 对应发布包的搜索框、日期选择、分页器和 DataGrid 数据源。 [CH-30](CH-30.md#在线例与截图复验)
+
+### 2026-12-10 · 第 31 章在线取材
+
+沿用第 30 章已验的订单模型、样本和查询服务，使用 `v6.3.4@6f0aa1dc9d8f1dc70fc78e17f5679198d5a9c6ed` 对应发布包的局部 Drawer、Form、字段校验和 DataGrid。Browser 实测与 Headless 辅助功能名称核验见 [CH-31](CH-31.md#在线例与截图复验)。
+
+### 2026-12-12 · 6.3.5 Browser 增量基线
+
+从 `v6.3.5@3d1a78e4d2fe5c42464c1c2799c50146ed158cce` 起，侧栏、验证码与默认树呈现器的 Browser 宿主结论取自本次发行，并以发表的 NuGet 包在同一视图复验。章内样例的实际版本见各章与案例锁文件。 [平台差异及运行证据](BASE-03.md)
+
+### 2026-12-12 本地交稿
+
+本轮开始核对 AtomUI `release/6.0` 提交 `4f4c7fb5bb4a206b16c63fdb0bcbb1c391180c0b`。发布事实按正式包及其仓库提交核对。未将框架工作区未提交修改计入正式包。[本轮技术核对](BOOK-02.md#本轮技术核对)。

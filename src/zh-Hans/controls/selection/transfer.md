@@ -6,6 +6,8 @@ title: 穿梭选择
 
 给订单分配多个打包工位时，用穿梭选择把全部项分成待分配与已分配两边。平铺的工位清单用 `ListTransfer`，按区域组织的工位用 `TreeTransfer`。
 
+用 `ItemKey` 标识工位。先把所有工位交给控件，再用 `TargetKeys` 给出已经分配的键。示例中，两个控件各有独立的键集合，便于比较相同操作的结果。
+
 ```csharp
 List.ItemsSource =
 [
@@ -22,14 +24,25 @@ List.TargetKeys = targetKeys;
 | `ItemsSource` | 提供所有可参与分配的记录，每项使用稳定、唯一的 `ItemKey`。 |
 | `SelectedKeys` | 记录当前勾选的项目，供下一次移动操作使用。 |
 | `TargetKeys` | 记录已经在目标侧的项目，适合作为提交的业务值。 |
-| `IsFilterEnabled` 和 `FilterValueSelector` | 为 `ListTransfer` 开启搜索并指定匹配字段。两侧各有搜索词，使用同一个取值规则。 |
+| `IsFilterEnabled` 和 `FilterValueSelector` | 两种控件都可开启搜索。两侧独立输入搜索词，取值规则由控件共用。 |
 
-树形的源侧由 `TransferTreeView` 保留父子关系，目标侧可以直接核对选中的工位。6.3.4 的 `TreeTransfer` 过滤作用于目标列表，源侧保留完整树，示例用展开分组定位工位。随着移动更新的是归属和目标键，完整源集合仍由应用维护。控件可以在原集合上增删目标键，所以示例监听 `ObservableCollection<EntityKey>.CollectionChanged` 更新读数。 [AbstractTransfer 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Desktop.Controls/Transfer/AbstractTransfer.cs) · [TreeTransfer 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Desktop.Controls/Transfer/TreeTransfer.cs)
+树形的源侧用 `TransferTreeView` 呈现父子关系。AtomUI 6.3.5 支持在源树和目标列表中分别搜索。默认匹配树节点的 `Header` 或列表项的 `Content`。需要自定义取值时，给 `FilterValueSelector` 提供能处理对应数据项的委托。
 
-两组初始都已分配 Quality check。分别在列表和树的源侧勾选 Pack A，点击向右按钮，核对目标键中新增 `pack-a`。在目标侧勾选 Pack A 并点击向左按钮，确认移回后仍保留原来的 `qa`。
+```xml
+<atom:TreeTransfer x:Name="Tree" IsFilterEnabled="True"
+                   FilterPlaceholderText="Find a station">
+    <atom:TreeTransfer.SourceView>
+        <atom:TransferTreeView IsDefaultExpandAll="True" />
+    </atom:TreeTransfer.SourceView>
+</atom:TreeTransfer>
+```
+
+`SelectionChanged` 的 `SourceSelectedKeys`、`TargetSelectedKeys` 分别给出两侧本轮操作结束时的勾选键。移动工位会更新 `TargetKeys`。控件可直接修改已经传入的集合，因此示例监听 `ObservableCollection<EntityKey>.CollectionChanged` 刷新已分配键。 [AbstractTransfer 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/Transfer/AbstractTransfer.cs) · [TreeTransfer 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/Transfer/TreeTransfer.cs)
+
+两组初始都已分配 Quality check。分别在列表和树的源侧勾选 Pack A，点击向右按钮，核对目标键中新增 `pack-a`。在源树搜索 `Pack B`，在右侧搜索 `Pack A`，观察两侧各自过滤，目标键仍为 `qa, pack-a`。在目标侧勾选 Pack A 并点击向左按钮，确认移回后仍保留原来的 `qa`。清空搜索词，再检查可见工位。
 
 ![移动前两个源侧都包含 Pack A，两个目标侧都只有 Quality check](./images/list-and-tree-transfer-before.webp)
 
 ![移动后两个目标侧都有 Pack A，读数保留相同的稳定键](./images/list-and-tree-transfer-after.webp)
 
-<case-preview version="release/6.0" library="AtomUIManualExamples" key="Transfer_MoveItems" height="730" source="true" />
+<case-preview version="release/6.0" library="AtomUIManualExamples" key="Transfer_MoveItems" height="776" source="true" />

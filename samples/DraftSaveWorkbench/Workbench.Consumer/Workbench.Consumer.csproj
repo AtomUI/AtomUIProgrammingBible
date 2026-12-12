@@ -9,7 +9,7 @@
 
     <ItemGroup>
         <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
-        <PackageReference Include="AtomUI.Generator" Version="6.3.3" PrivateAssets="all" />
-        <PackageReference Include="Workbench.Extensions.Controls.Themes.AntDesign" Version="1.0.0" />
+        <PackageReference Include="AtomUI.Generator" Version="6.3.5" PrivateAssets="all" />
+        <PackageReference Include="Workbench.Extensions.Controls.Themes.AntDesign" Version="1.0.1" />
     </ItemGroup>
 </Project>

@@ -25,7 +25,7 @@ title: 单选与选项按钮
 | `RadioButtonGroup` | `CheckedItem` | `Orientation`、`ItemSpacing` |
 | `OptionButtonGroup` | `SelectedItem` | `Orientation`、`ButtonStyle` |
 
-示例在 `InitializeComponent()` 后设置 `RadioChoices.CheckedItem = StandardRadio;`，让圆点状态和组值从同一项开始。给每个业务字段独立的组。直接声明子项时，可从被选中的控件读内容。绑定数据时，用业务对象中的 ID 持久化选项。 [RadioButtonGroup 实现](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Controls/RadioButton/AbstractRadioButtonGroup.cs) · [OptionButtonGroup 实现](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Controls/OptionButtonGroup/AbstractOptionButtonGroup.cs)
+示例在 `InitializeComponent()` 后设置 `RadioChoices.CheckedItem = StandardRadio;`，让圆点状态和组值从同一项开始。给每个业务字段独立的组。直接声明子项时，可从被选中的控件读内容。绑定数据时，用业务对象中的 ID 持久化选项。 [RadioButtonGroup 实现](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Controls/RadioButton/AbstractRadioButtonGroup.cs) · [OptionButtonGroup 实现](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Controls/OptionButtonGroup/AbstractOptionButtonGroup.cs)
 
 分别在两组中选 Express 或 Standard，观察每组只有一项被勾选。也可以用 Tab 进入圆点组，再用右方向键和空格选择 Express。选择被禁用的 Overnight 时，该组的读数保持原值。
 

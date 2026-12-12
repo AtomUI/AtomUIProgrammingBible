@@ -83,10 +83,16 @@ public static class OrderSamples
 
 ## 30.2 筛选与分页
 
-沿用[第一个应用](../get-started/first-application.md)的 `AtomUIQuickStart` 项目和 Ant Design 主题。本例用 `net10.0`、Avalonia `12.2.1` 和正式发行的 AtomUI `6.3.3` 复现。在 `AtomUIQuickStart.csproj` 所在目录运行以下命令，安装 DataGrid 的 Ant Design 取值包。
+在线例复用 30.1 的三笔订单和下方的查询服务，使用 AtomUI 6.3.5、Avalonia 12.2.1 与 Ant Design。界面英文用 Alibaba Sans，订单名称中的汉字用阿里巴巴普惠体回退。
+
+在 **Start date** 和 **End date** 分别选择并确认 2026 年 12 月 1 日和 8 日。搜索 `ORD`，再翻到第 2 页，表格显示 `ORD-1003`「设备标签」。可继续用 **Reload submitted filters** 恢复上一次提交的筛选条件与页码，或用 **Simulate query failure** 和 **Retry** 练习失败恢复。
+
+<case-preview version="release/6.0" library="AtomUIManualExamples" key="OrderWorkbench_Query" height="510" source="true" />
+
+沿用[第一个应用](../get-started/first-application.md)的 `AtomUIQuickStart` 项目和 Ant Design 主题。本例用 `net10.0`、Avalonia `12.2.1` 和正式发行的 AtomUI `6.3.5` 复现。在 `AtomUIQuickStart.csproj` 所在目录运行以下命令，安装 DataGrid 的 Ant Design 取值包。
 
 ```sh
-dotnet add package AtomUI.Desktop.Controls.DataGrid.Themes.AntDesign --version 6.3.3
+dotnet add package AtomUI.Desktop.Controls.DataGrid.Themes.AntDesign --version 6.3.5
 ```
 
 在 `Program.cs` 的 `UseAtomUI` 回调中，保留 `builder.UseDesktopControls()` 与 `builder.UseAntDesign(...)`，并加入 `builder.UseDesktopDataGrid()`。将 30.1 的两个文件放到项目的 `Models/` 目录，保留各自的命名空间。
@@ -218,7 +224,7 @@ public sealed class OrderQueries
 
 ![订单查询界面，日期范围已生效，第 2 页显示 ORD-1003 设备标签](./images/order-search-page.webp)
 
-*macOS 桌面运行画面。日期范围包含全部三笔订单，每页两笔，第 2 页显示最后一笔。*
+*Browser 案例视口。日期范围包含全部三笔订单，每页两笔，第 2 页显示最后一笔。*
 
 ## 30.3 查询状态
 
@@ -394,6 +400,8 @@ public partial class MainWindow : Window
 | 提交 `ORD`，随即提交 `设备` | 先显示 `ORD-1003`。等首条查询回包后，表格仍显示设备标签，计数仍为一笔。 |
 | 搜索 `不存在` | 显示「没有符合条件的订单。」，表格为空，分页器隐藏。 |
 | 在有结果的条件下点击「模拟查询失败」 | 显示失败原因和「重试」按钮。点击「重试」后恢复原条件和查询结果。 |
+
+在线例中，对应状态为 **Loading orders**、**No matching orders** 和 **Query failed**。也可在空日期范围下先提交 `ORD`，紧接着提交 `设备`，等待较慢的 `ORD` 请求结束，再核对较新的单条结果。需要为空结果加图文提示时，参照第 21 章同类状态的写法。 [空状态与结果](../controls/loading-and-feedback/empty-and-result.md)
 
 ## 30.4 保留筛选条件
 

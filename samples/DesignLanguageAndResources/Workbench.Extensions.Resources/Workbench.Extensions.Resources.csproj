@@ -4,10 +4,10 @@
         <AtomUILanguageModuleId>Workbench.Extensions.Resources</AtomUILanguageModuleId>
     </PropertyGroup>
     <ItemGroup>
-        <PackageReference Include="AtomUI.Core" Version="6.3.3" />
+        <PackageReference Include="AtomUI.Core" Version="6.3.5" />
         <PackageReference Include="AtomUI.Fonts.Shared" Version="1.0.0" />
         <PackageReference Include="Avalonia" Version="12.2.1" />
-        <PackageReference Include="AtomUI.Generator" Version="6.3.3" PrivateAssets="all" />
+        <PackageReference Include="AtomUI.Generator" Version="6.3.5" PrivateAssets="all" />
         <AvaloniaResource Include="Assets/Inter-Regular.ttf" />
         <None Update="FONT-LICENSE.txt" Pack="true" PackagePath="/" />
     </ItemGroup>

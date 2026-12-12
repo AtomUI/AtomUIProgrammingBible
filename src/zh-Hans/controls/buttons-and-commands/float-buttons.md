@@ -23,7 +23,7 @@ title: 悬浮按钮
 </atom:ScrollViewer>
 ```
 
-`Placement` 和 `FloatOffsetX/Y` 一起决定锚点和间距。`FloatButtonGroupHost.Trigger` 决定展开触发方式，`MenuPlacement` 决定成员相对于主按钮的展开方向。应用可通过 `IsOpen` 关闭一组操作。返回顶部宿主默认查找最近的祖先滚动容器，也可显式设置 `Target`，在有多个滚动容器时尤其应核对这一点。 `VisibilityHeight` 的默认值为 400 DIP，示例设置为 120 DIP，便于观察按钮出现和离场。 [悬浮按钮宿主](https://github.com/AtomUI/AtomUI/blob/v6.3.3/src/AtomUI.Desktop.Controls/FloatButton/FloatButtonHost.cs) · [返回顶部宿主](https://github.com/AtomUI/AtomUI/blob/v6.3.3/src/AtomUI.Controls/FloatButton/AbstractBackTopFloatButtonHost.cs)
+`Placement` 和 `FloatOffsetX/Y` 一起决定锚点和间距。`FloatButtonGroupHost.Trigger` 决定展开触发方式，`MenuPlacement` 决定成员相对于主按钮的展开方向。应用可通过 `IsOpen` 关闭一组操作。返回顶部宿主默认查找最近的祖先滚动容器，也可显式设置 `Target`，在有多个滚动容器时尤其应核对这一点。 `VisibilityHeight` 的默认值为 400 DIP，示例设置为 120 DIP，便于观察按钮出现和离场。 [悬浮按钮宿主](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/FloatButton/FloatButtonHost.cs) · [返回顶部宿主](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Controls/FloatButton/AbstractBackTopFloatButtonHost.cs)
 
 先滚过 120 DIP。展开操作组，点击其中一项并核对顶部反馈。再点击带向上箭头的按钮，读出同一列表的偏移回到 0。缩窄窗口时留意三种按钮是否仍落在所属区域内。 [滚动区域](../layout-containers/scrolling.md)
 

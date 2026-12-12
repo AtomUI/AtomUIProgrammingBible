@@ -2,9 +2,11 @@
 title: 文件上传
 ---
 
-给订单附上清单、标签打印说明或质检资料时，`Upload` 负责组织文件入口、准入和上传队列。应用通过 `IFileUploadTransport` 实现内容读取与传输，并根据任务结果保存业务附件。
+给订单附上清单、标签打印说明或质检资料时，`Upload` 负责组织文件入口、准入和上传队列。应用通过 `IUploadTransport` 实现内容读取与传输，并根据任务结果保存业务附件。
 
-本章用 AtomUI 6.3.4、Avalonia 12.2.1 和 Ant Design 桌面取值。`Upload` 随 `AtomUI.Desktop.Controls` 注册，AXAML 使用 `xmlns:atom="https://atomui.net"`。 [启动与注册](../../fundamentals/startup-and-registration.md)
+本章用 AtomUI 6.3.5、Avalonia 12.2.1 和 Ant Design 桌面取值。`Upload` 随 `AtomUI.Desktop.Controls` 注册，AXAML 使用 `xmlns:atom="https://atomui.net"`。 [启动与注册](../../fundamentals/startup-and-registration.md)
+
+添加一批文件后，先用 `BatchCompleted` 了解哪些文件获得准入，再用 `FileStatusChanged` 观察每项传输的状态。 [Upload 迁移指南](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/releases/6.3.5-api-changes.zh-CN.md#upload)
 
 | 读者任务 | 对应小节 |
 | --- | --- |

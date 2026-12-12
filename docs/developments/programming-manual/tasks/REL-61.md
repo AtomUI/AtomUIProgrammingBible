@@ -3,7 +3,8 @@
 | 字段 | 值 |
 | --- | --- |
 | 类型与负责方 | 共享。升级文档作者，技术审校复核。 |
-| 状态 | 待开始 |
+| 状态 | 完成 |
+| 文稿签收 | [全书文档审核](BOOK-02.md#全书文档审核) |
 | 需求 | [R09](../requirements.md) |
 | 前置产物 | [BASE-01](BASE-01.md) 的发行依据、正文与迁移版本身份。 |
 | 交付位置 | `src/zh-Hans/changelog/releases/` 下每个版本一个稳定页面。 |
@@ -27,4 +28,6 @@
 
 ## 证据
 
-待落稿后按版本登记。
+### 2026-12-12 本地交稿
+
+[6.1.9](../../../../src/zh-Hans/changelog/releases/6-1-9.md) · [6.1.8](../../../../src/zh-Hans/changelog/releases/6-1-8.md) · [6.1.7](../../../../src/zh-Hans/changelog/releases/6-1-7.md) · [6.1.6](../../../../src/zh-Hans/changelog/releases/6-1-6.md) · [6.1.5](../../../../src/zh-Hans/changelog/releases/6-1-5.md) · [6.1.4](../../../../src/zh-Hans/changelog/releases/6-1-4.md) · [6.1.3](../../../../src/zh-Hans/changelog/releases/6-1-3.md) · [6.1.2](../../../../src/zh-Hans/changelog/releases/6-1-2.md) · [6.1.1](../../../../src/zh-Hans/changelog/releases/6-1-1.md) · [6.1.0](../../../../src/zh-Hans/changelog/releases/6-1-0.md)。逐版依据见各页，范围与核对方法见[本轮技术核对](BOOK-02.md#本轮技术核对)。

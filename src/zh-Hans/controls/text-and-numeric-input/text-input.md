@@ -20,9 +20,9 @@ title: 文本框
 | `MaxLength`、`IsShowCount` | 限制输入长度并提供计数反馈。 |
 | `IsAllowClear` | 允许控件显示清除入口。启用状态、只读状态和焦点会影响该入口是否可用。 |
 
-`Text` 表达输入内容，装饰用独立属性提供。例如上面的订单编号文本读作 `1001`，应用要请求完整的键时，可在命令里拼接 `ORD-`。如果编辑中允许取消，先把输入写入草稿，确认后再更新业务对象。 [LineEdit 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Desktop.Controls/Input/LineEdit.cs) · [输入基类](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Controls/Input/AbstractTextInput.cs) · [属性与绑定](../../fundamentals/properties-and-binding.md)
+`Text` 表达输入内容，装饰用独立属性提供。例如上面的订单编号文本读作 `1001`，应用要请求完整的键时，可在命令里拼接 `ORD-`。如果编辑中允许取消，先把输入写入草稿，确认后再更新业务对象。 [LineEdit 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/Input/LineEdit.cs) · [输入基类](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Controls/Input/AbstractTextInput.cs) · [属性与绑定](../../fundamentals/properties-and-binding.md)
 
-在案例中改变订单尾号，比较装饰和 Text 读数。将仓库参考值切到可编辑，修改文本后点 Apply，确认应用提交的值随之更新。多行备注可以换行并观察计数。系统输入法组合与确认的边界按目标桌面宿主核对。
+在案例中改变订单尾号，比较装饰和 Text 读数。将仓库参考值切到可编辑，修改文本后点 Apply，确认应用提交的值随之更新。多行备注可以换行并观察计数。应用使用 AtomUI 6.3.5 和 Avalonia.Browser 12.2.1 的非多线程宿主时，需从重新发布的 Browser 制品复验 `LineEdit` 的输入法提交。6.3.5 的文本长度上限也应用于整体赋值，回填历史值时要核对截断。实机系统输入行为仍按交付宿主核对。 [6.3.5 Browser 升级](../../extensions-and-deployment/migration-and-compatibility.md)
 
 ![订单号有独立前缀，参考值和多行备注使用各自的输入控件](./images/text-input-variants.webp)
 

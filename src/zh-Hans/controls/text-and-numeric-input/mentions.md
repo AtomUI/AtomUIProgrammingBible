@@ -19,7 +19,7 @@ Note.OptionsSource =
 ];
 ```
 
-`TriggerPrefix` 用于指定触发字符。候选显示 `Header`，写入时优先使用 `Value`。从已知人员集合选择时设 `OptionsSource`，需要后端搜索时可使用异步加载器。应用读取 `Mentions.Value` 可取得整个文本，而人员 ID 可由候选的值或业务映射提供。 [Mentions 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Desktop.Controls/Mentions/Mentions.cs) · [MentionOption 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Desktop.Controls/Mentions/MentionOption.cs)
+`TriggerPrefix` 用于指定触发字符。候选显示 `Header`，写入时优先使用 `Value`。从已知人员集合选择时设 `OptionsSource`，需要后端搜索时可使用异步加载器。应用读取 `Mentions.Value` 可取得整个文本，而人员 ID 可由候选的值或业务映射提供。 [Mentions 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/Mentions/Mentions.cs) · [MentionOption 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/Mentions/MentionOption.cs)
 
 在案例中把光标移到 with 和 today 之间的空位，输入 `@a`，观察 Amy Chen 和 Alex Reed。用方向键和 Enter 选择，检查前后的 Follow up with 和 today 保留，插入的是人员值。退出候选后仍可继续编辑其他部分。
 

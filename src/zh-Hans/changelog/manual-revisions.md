@@ -1,0 +1,22 @@
+---
+title: 手册修订
+---
+
+这里按日期记录读者能看到的手册和示例修订。查框架的发布日期和 API 变更请看[发布记录](./release-notes.md)。
+
+## 2026-12-12
+
+- [升级路线](./upgrade-path.md)收录 6.0.0–6.3.5 的正式桌面包，补入可由 NuGet 核实的 6.0.4。新增[包与注册](../appendices/packages-and-registration.md)、[控件索引](../appendices/control-index.md)、[平台与宿主](../appendices/platforms-and-hosts.md)、[故障诊断](../appendices/troubleshooting.md)和[术语与版本](../appendices/terms-and-versions.md)。
+- [侧栏](../controls/layout-containers/split-view.md)和[验证码输入](../controls/text-and-numeric-input/otp-line-edit.md)增加 Browser 练习。[树与浮层](../controls/lists-and-trees/floatable-tree-view.md)使用默认树呈现器。
+- [上传任务](../controls/file-upload/upload-tasks.md)区分取消和移除。[表单校验](../controls/forms/validation.md)和[行编辑](../controls/data-grid/row-editing.md)补充从真实鼠标聚焦开始的键盘验证，避免旧输入混入新提交。
+- [开发 AI 会话界面](../ai-support/conversation-ui.md)补充本地模拟流式回复，覆盖停止、失败后重试和会话切换。示例无需模型服务。
+
+## 2026-12-10
+
+- [布局容器](../controls/layout-containers/index.md)等在线示例统一英文默认字体为 Alibaba Sans，更新对应截图和[字体注册说明](../theming-and-localization/fonts-and-icons.md)。
+- [表单](../controls/forms/index.md)补充必填、长度校验和提交快照的区别，串联[订单编辑](../order-workbench/order-editing.md)中的抽屉与草稿。
+
+## 2026-12-09
+
+- [迁移与兼容性](../extensions-and-deployment/migration-and-compatibility.md)补入 6.2.15 至 6.3.3 的草稿转换、重启读回和旧版回退步骤。
+- [发布与裁剪](../extensions-and-deployment/deployment-and-trimming.md)增加 macOS arm64 上的自包含、裁剪和 NativeAOT 发布物对照。

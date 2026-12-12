@@ -19,7 +19,7 @@ title: 标签页与标签栏
 </atom:CardTabControl>
 ```
 
-应用在 `AddTabRequest` 中添加标签，必要时将 `SelectedItem` 指向新项。点击关闭按钮会走 `CloseTab`，可在 `Closing` 中处理未保存内容并取消；成功后可在 `Closed` 中核对实际接替项。窄宽度下可以通过所用主题提供的溢出入口选回标签，应用仍可从 `SelectedItem` 读到真实选中项。 [BaseTabControl 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Desktop.Controls/TabControl/BaseTabControl.cs) · [CardTabControl 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Desktop.Controls/TabControl/CardTabControl.cs)
+应用在 `AddTabRequest` 中添加标签，必要时将 `SelectedItem` 指向新项。点击关闭按钮会走 `CloseTab`，可在 `Closing` 中处理未保存内容并取消；成功后可在 `Closed` 中核对实际接替项。窄宽度下可以通过所用主题提供的溢出入口选回标签，应用仍可从 `SelectedItem` 读到真实选中项。 [BaseTabControl 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/TabControl/BaseTabControl.cs) · [CardTabControl 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/TabControl/CardTabControl.cs)
 
 ```xml
 <atom:TabStrip x:Name="Filters" SelectionChanged="OnStripSelectionChanged">
@@ -28,7 +28,7 @@ title: 标签页与标签栏
 </atom:TabStrip>
 ```
 
-同样可以换为卡片条带，由 `SelectionChanged` 更新外部内容。示例在同一页面保留无卡片和卡片两组，并让两个条带的选择共同决定 App content 的读数。 [BaseTabStrip 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Desktop.Controls/TabControl/TabStrip/BaseTabStrip.cs)
+同样可以换为卡片条带，由 `SelectionChanged` 更新外部内容。示例在同一页面保留无卡片和卡片两组，并让两个条带的选择共同决定 App content 的读数。 [BaseTabStrip 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/TabControl/TabStrip/BaseTabStrip.cs)
 
 点击 Narrow card tabs，于窄态打开溢出菜单并选择 Archive。使用加号添加草稿，再关闭当前卡片页，观察 Hosted page 和 Selected card 是否同时更新。点击下方 Open、Closed 或 Local、Remote，会更新 App content。
 

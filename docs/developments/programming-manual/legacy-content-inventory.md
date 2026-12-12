@@ -14,8 +14,8 @@
 | 旧路径 | 旧导航 | 处置 | 供稿任务 | 目的地或归属 |
 | --- | --- | --- | --- | --- |
 | `Index.md` | 有 | 已重写 | [BOOK-01](tasks/BOOK-01.md) | `Index.md` |
-| `changelog/index.md` | 有 | 已删除 | [LOG-01](tasks/LOG-01.md) | `changelog/index.md` |
-| `changelog/release-notes.md` | 有 | 已删除 | [LOG-02](tasks/LOG-02.md) | `changelog/release-notes.md` |
+| `changelog/index.md` | 有 | 已重写 | [LOG-01](tasks/LOG-01.md) | `changelog/index.md` |
+| `changelog/release-notes.md` | 有 | 已重写 | [LOG-02](tasks/LOG-02.md) | `changelog/release-notes.md` |
 | `concepts/index.md` | 有 | 已删除 | [CH-01](tasks/CH-01.md) | `get-started/project-overview.md` |
 | `concepts/supported-platforms.md` | 有 | 已删除 | [CH-01](tasks/CH-01.md) | `get-started/project-overview.md` · 1.4 |
 | `concepts/what-is-antdesign.md` | 有 | 已删除 | [CH-01](tasks/CH-01.md) | `get-started/project-overview.md` · 1.2 |

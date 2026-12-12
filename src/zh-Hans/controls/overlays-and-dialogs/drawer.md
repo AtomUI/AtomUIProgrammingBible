@@ -2,7 +2,7 @@
 title: 抽屉
 ---
 
-订单详情需要留在列表旁边时，可以把 Drawer 限定在右侧详情区。下面的局部宿主示例取自[订单编辑](../../order-workbench/order-editing.md)，使用 AtomUI 6.3.3 的桌面控件。打开抽屉后，左侧列表和右侧编辑区应同屏可见。
+订单详情需要留在列表旁边时，可以把 Drawer 限定在右侧详情区。下面的局部宿主示例取自[订单编辑](../../order-workbench/order-editing.md)，使用 AtomUI 6.3.5 的桌面控件。打开抽屉后，左侧列表和右侧编辑区应同屏可见。
 
 ## 22.5 抽屉
 
@@ -28,3 +28,32 @@ title: 抽屉
 ![AtomUI Window 中左侧订单列表完整可见，右侧详情区打开订单编辑抽屉](./images/drawer-local-open.webp)
 
 打开一笔订单后，检查抽屉面板与右侧详情区对齐、左侧阴影落在间隙中，并确认列表仍显示当前订单号。关闭抽屉后，焦点应回到同一行的编辑按钮。长表单放在抽屉正文的滚动区，底部按钮位置在[订单编辑](../../order-workbench/order-editing.md)的滚动练习中回验。
+
+### 绑定开关与嵌套推移
+
+Browser 示例继续使用 `ORD-1001`，使用 AtomUI 6.3.5 和局部详情宿主。用双向绑定把 `IsOpen` 接到用户可见的开关。将子 Drawer 放入父 Drawer 的内容，子项可继承父项的 `OpenOn`，父项用 `PushOffsetPercent` 指定子项打开时的推移幅度。关闭子项后，先检查父项回到原位置，再关闭父项并核对开关写回。
+
+```xml
+<atom:Drawer IsOpen="{Binding #EditorToggle.IsChecked, Mode=TwoWay}"
+             OpenOn="{Binding #Details}" Placement="Right" DialogSize="290"
+             PushOffsetPercent="0.18" Title="Order details" IsShowMask="False">
+    <Panel>
+        <atom:Button Content="Open nested drawer" Click="ShowNested" />
+        <atom:Drawer x:Name="Nested" Title="Route check" Placement="Right" DialogSize="185" />
+    </Panel>
+</atom:Drawer>
+```
+
+### 从底部拖动关闭
+
+当详情区底部的抽屉允许拖动，设置 `Placement="Bottom"` 和 `IsDragToCloseEnabled="True"`。读者从顶部手柄沿向下方向拖动，释放后按拖动距离决定关闭或回弹。关闭时将 `IsOpen` 写回同一开关。示例的滑动和回写以 Browser 局部宿主为准。
+
+![向下拖动时，底部抽屉的手柄与标题一起下移，遮罩仍位于右侧详情范围](./images/drawer-bottom-drag.webp)
+
+### 在线操作
+
+1. 勾选 **Open details**，核对右侧抽屉出现而左侧列表仍可用。点击 **Inspect second order**，左侧的选中键可继续更新。
+2. 打开 **Open nested drawer** 比较父抽屉的位置。关闭子抽屉，确认父项回到原位置。关闭详情并核对 **Open details** 清除勾选。
+3. 勾选 **Open bottom notes**。向下短拖后释放，核对抽屉回弹。再次向下拖过关闭距离并释放，核对抽屉关闭及开关写回。
+
+<case-preview version="release/6.0" library="AtomUIManualExamples" key="Drawer_OpenClose" height="480" source="true" />

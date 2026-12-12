@@ -17,6 +17,14 @@
 
 从[链接按钮](CH-09.md)与[文本链接](CH-17.md)等主讲章接收本系统示例。按表在本卡登记小节、实际系统与宿主、稿件或工件、操作及观察值，向主讲章和附录 C 返回记录链接。
 
+### 第 17 章文本链接交接
+
+待在声明的 Linux 桌面宿主接续。按 17.1 将 `HyperLinkTextBlock` 的点击操作接到当前 `TopLevel.Launcher.LaunchUriAsync`，使用固定的公开 HTTPS 地址。分别点击和聚焦后按 Enter，读回默认浏览器收到的目标地址。 [17.1 文本](../../../../src/zh-Hans/controls/text-and-images/text.md)
+
 ## 证据
 
 待执行后登记。
+
+### 第 23 章桌面窗口交接
+
+用 Dispatch Workbench 样本记录实际 Linux 后端及窗口装饰，核对标题栏拖动和支持的系统命令。观察启动屏进度到主窗口首帧的交接及失败提示，再按章稿核对 ReactiveUI 窗口换模与关闭时的订阅释放。 [CH-23 章稿和复现起点](CH-23.md)

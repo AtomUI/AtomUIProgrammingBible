@@ -1,6 +1,6 @@
 # 验证码输入
 
-在有 .NET SDK 10.0.403 的桌面环境中，从手册仓库根目录运行。示例使用 AtomUI 6.3.4、Avalonia 12.2.1 和 Alibaba Sans 6.3.2。
+在有 .NET SDK 10.0.403 的桌面环境中，从手册仓库根目录运行。示例使用 AtomUI 6.3.5、Avalonia 12.2.1 和 Alibaba Sans 6.3.2。
 
 ```sh
 dotnet run --project samples/OtpEntryWorkbench/OtpEntryWorkbench.csproj -c Release

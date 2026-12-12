@@ -16,7 +16,7 @@ title: 分隔线
 </StackPanel>
 ```
 
-`Orientation` 决定线条方向，`Title` 和 `TitlePosition` 用于水平分隔，标题位置默认居中。竖线应有可用高度，可以让父布局提供，也可以像上例一样显式给出。`VerticalMarginBlock` 控制竖线在上下边缘的留白。主题在未设置相应本地值时提供有效间距。 [分隔线属性源码](https://github.com/AtomUI/AtomUI/blob/v6.3.3/src/AtomUI.Controls/Separator/AbstractSeparator.cs) · [桌面分隔线源码](https://github.com/AtomUI/AtomUI/blob/v6.3.3/src/AtomUI.Desktop.Controls/Separator/Separator.cs)
+`Orientation` 决定线条方向，`Title` 和 `TitlePosition` 用于水平分隔，标题位置默认居中。竖线应有可用高度，可以让父布局提供，也可以像上例一样显式给出。`VerticalMarginBlock` 控制竖线在上下边缘的留白。主题在未设置相应本地值时提供有效间距。 [分隔线属性源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Controls/Separator/AbstractSeparator.cs) · [桌面分隔线源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/Separator/Separator.cs)
 
 给内容四周画边界时，可用 `DashedBorder` 的 `StrokeDashArray` 声明虚线，或用 `PixelAlignedBorder` 处理边框对齐。本例在 Browser 中展示基本边框外观。实际桌面缩放下的细线表现需要按目标宿主和缩放值核对。
 

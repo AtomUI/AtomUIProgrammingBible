@@ -2,7 +2,7 @@
 title: 选择控件
 ---
 
-在订单页选择仓库、交付区域、审核队列或打包工位时，先确定保存的是一个布尔值、一个选项、多个键，还是一条层级路径。本章按 AtomUI 6.3.4、Avalonia 12.2.1 和 Ant Design 桌面取值编写。AXAML 使用 `xmlns:atom="https://atomui.net"`，示例沿用桌面控件的注册入口。 [启动与注册](../../fundamentals/startup-and-registration.md)
+在订单页选择仓库、交付区域、审核队列或打包工位时，先确定保存的是一个布尔值、一个选项、多个键，还是一条层级路径。本章按 AtomUI 6.3.5、Avalonia 12.2.1 和 Ant Design 桌面取值编写。AXAML 使用 `xmlns:atom="https://atomui.net"`，示例沿用桌面控件的注册入口。 [启动与注册](../../fundamentals/startup-and-registration.md)
 
 ## 组合框、选择器与自动完成怎么选
 

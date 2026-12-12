@@ -4,7 +4,9 @@ title: 发布与裁剪
 
 从[第 33 章的草稿保存栏](./custom-control-package.md)和[第 34 章的消费应用](./design-language-and-resource-packs.md)继续，把 `Workbench.LanguageConsumer` 发布成三种桌面产物。在输出目录直接启动，对照同一笔 `ORD-1001` 验证裁剪后还能切换 Cedar、读到中文译文并保存草稿。
 
-本文以 .NET SDK `10.0.403`、运行时及 ILCompiler `10.0.14`、AtomUI `6.3.3`、Avalonia `12.2.1` 为例，目标为 `osx-arm64`。实际宿主是 macOS 27.2.1 arm64，NativeAOT 构建使用 Xcode 26.6。先按第 33、34 章命令准备六个本地 NuGet 包，再进入 `samples/DesignLanguageAndResources/`。[完整消费应用源码](https://github.com/AtomUI/AtomUIProgrammingBible/tree/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.LanguageConsumer)
+本文以 .NET SDK `10.0.403`、运行时及 ILCompiler `10.0.14`、AtomUI `6.3.5`、Avalonia `12.2.1` 为例，目标为 `osx-arm64`。原始示例的运行环境是 macOS 27.2.1 arm64，NativeAOT 构建使用 Xcode 26.6。先按第 33、34 章命令准备六个本地 NuGet 包，再进入 `samples/DesignLanguageAndResources/`。[完整消费应用源码](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/DesignLanguageAndResources/Workbench.LanguageConsumer)
+
+使用 AtomUI 6.3.5 的非多线程 Browser 应用要随 WASM 一并部署同次构建的静态资源，以装载 `AtomUI.Native` 提供的输入兼容初始化器。 [6.3.5 Browser 升级](./migration-and-compatibility.md)
 
 ## 35.1 桌面发布
 
@@ -36,7 +38,7 @@ dotnet publish Workbench.LanguageConsumer -c Release -r osx-arm64 \
 
 ## 35.2 NativeAOT
 
-先检查参与裁剪的引用路径。在示例的 `MainWindow.axaml`，根声明 `x:DataType="vm:DraftViewModel"`，项目启用编译绑定。下面是绑定保存命令的片段，`MainWindow.axaml.cs` 提供同一个数据上下文。链接器可以跟随编译后的绑定和 `DraftSaveBar` 类型引用。[完整 MainWindow.axaml](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.LanguageConsumer/MainWindow.axaml) · [消费项目配置](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.LanguageConsumer/Workbench.LanguageConsumer.csproj)
+先检查参与裁剪的引用路径。在示例的 `MainWindow.axaml`，根声明 `x:DataType="vm:DraftViewModel"`，项目启用编译绑定。下面是绑定保存命令的片段，`MainWindow.axaml.cs` 提供同一个数据上下文。链接器可以跟随编译后的绑定和 `DraftSaveBar` 类型引用。[完整 MainWindow.axaml](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.LanguageConsumer/MainWindow.axaml) · [消费项目配置](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.LanguageConsumer/Workbench.LanguageConsumer.csproj)
 
 ```xml
 <ext:DraftSaveBar x:Name="SaveBar" Caption="ORD-1001"
@@ -44,7 +46,7 @@ dotnet publish Workbench.LanguageConsumer -c Release -r osx-arm64 \
                   Command="{Binding SaveCommand}" />
 ```
 
-`App.ConfigureAtomUI()` 通过 `UseDesktopControls()`、`UseWorkbenchControls()`、`UseAntDesign()`、`UseHarbor()` 和 `UseWorkbenchResources()` 启用各包，并选定语言和主题。资源与模板由 AtomUI 生成器和发布工具链处理。应用代码用确定的 CLR 类型、编译 AXAML 和类型化注册表达依赖。需要按业务配置选择控件时，可以把允许的配置值映射到确定的工厂方法，再分别从发布物覆盖这些入口。[完整 App.cs](https://github.com/AtomUI/AtomUIProgrammingBible/blob/c9ad4f15bc73cfbe79c0c42123362867a822965f/examples/CustomControlPackage/DesignLanguageAndResources/Workbench.LanguageConsumer/App.cs) · [AtomUI 第三方控件包指南](https://github.com/AtomUI/AtomUI/blob/26058128edbaf83deb0116e916d0978ed78512ee/docs/guides/theming/third-party-control-packages.md)
+`App.ConfigureAtomUI()` 通过 `UseDesktopControls()`、`UseWorkbenchControls()`、`UseAntDesign()`、`UseHarbor()` 和 `UseWorkbenchResources()` 启用各包，并选定语言和主题。资源与模板由 AtomUI 生成器和发布工具链处理。应用代码用确定的 CLR 类型、编译 AXAML 和类型化注册表达依赖。需要按业务配置选择控件时，可以把允许的配置值映射到确定的工厂方法，再分别从发布物覆盖这些入口。[完整 App.cs](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DesignLanguageAndResources/Workbench.LanguageConsumer/App.cs) · [AtomUI 第三方控件包指南](https://github.com/AtomUI/AtomUI/blob/26058128edbaf83deb0116e916d0978ed78512ee/docs/guides/theming/third-party-control-packages.md)
 
 按下列顺序发布裁剪版和 NativeAOT。两次使用相同的项目与依赖。`TrimmerSingleWarn=false` 让裁剪警告尽量定位到具体调用。出现 `IL2026` 时检查被调用的裁剪不兼容 API 以及静态可达性，出现 `IL3050` 时检查运行时生成代码的调用。把反射选择改成类型化入口后，重新发布并复验受影响操作。[排查裁剪警告](https://learn.microsoft.com/en-us/dotnet/core/deploying/trimming/fixing-warnings) · [NativeAOT 分析器](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/)
 
@@ -54,6 +56,8 @@ dotnet publish Workbench.LanguageConsumer -c Release -r osx-arm64 \
 dotnet publish Workbench.LanguageConsumer -c Release -r osx-arm64 \
   -p:PublishProfile=NativeAot -o ../artifacts/publish/osx-arm64/NativeAot
 ```
+
+使用 AtomUI 6.3.5 正式包时，`AtomUI.Controls.Shared` 可能报告 `IL2104`。在同一发布命令中设置 `-p:TrimmerSingleWarn=false` 可展开明细。若出现 `IL2075` 且指向 `ListCollectionView.ItemType`，说明裁剪器无法确认运行时取到的集合类型保留了 `GetInterfaces()` 所需的接口信息。用实际裁剪产物核对排序和空集合首次新增，再按所用框架版本核对修复。保留这条诊断，避免用关闭分析代替验证。
 
 > [!IMPORTANT]
 > 保留三次 `dotnet publish` 的日志。发布退出码和诊断检查用于确认生成阶段，资源和交互由发布物运行结果确认。如果启动报告缺少取值，优先检查真实入口调用、语言与取值包的对应关系，以及实际发布所安装的包版本。
@@ -69,7 +73,7 @@ otool -L "$publish_root/NativeAot/Workbench.LanguageConsumer"
 shasum -a 256 "$publish_root/NativeAot/Workbench.LanguageConsumer"
 ```
 
-| 检查对象 | 取证方法 | 本例结果 |
+| 检查对象 | 取证方法 | 验证目标 |
 | --- | --- | --- |
 | 控件与静态注册 | 打开同一个 AtomUI `Window`，核对 `DraftSaveBar` 的实际按钮和绑定 | 保存按钮可聚焦并执行原命令。 |
 | 主题与取值 | 在当前窗口选择 Harbor、Cedar，再切回 Ant Design | `HarborCedar` 状态和绿色按钮可见，切回后计数保持。 |
@@ -95,6 +99,6 @@ publish_mode=NativeAot
 
 ![NativeAOT 应用显示订单草稿、文档图标、订单号、Cedar 主题的保存按钮和计数 1](./images/published-app-smoke.webp)
 
-*macOS 27.2.1 arm64 上直接运行 `osx-arm64` NativeAOT 发布物。选用 Cedar 紧凑主题与简体中文，按一次空格完成保存后的实际画面。*
+*图中为原始 AtomUI 6.3.3 示例在 macOS 27.2.1 arm64 上直接运行的 `osx-arm64` NativeAOT 发布物。选用 Cedar 紧凑主题与简体中文，按一次空格完成保存后的实际画面。*
 
 本轮三种 macOS arm64 产物均通过启动、切换、聚焦、空格保存与关闭验证。若应用面向其他系统或架构，使用对应产物复验同一条操作路径，再核对各平台的窗口装饰、系统依赖和分发配置。

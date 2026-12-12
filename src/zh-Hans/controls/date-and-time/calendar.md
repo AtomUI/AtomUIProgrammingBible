@@ -25,7 +25,7 @@ Solar.CellTemplate = new FuncDataTemplate<CalendarCellContext>((cell, _) =>
 
 案例把两个控件放在同一公历月份，初始日期都为 2 月 17 日。左侧的 Audit 是应用添加的内容，右侧可用 `SelectedLunarDateInfo` 读取对应农历月日。试选另一天，再用年月入口切换月份，观察公历读数和农历投影如何更新。
 
-`ShowTraditionalFestivals` 和 `ShowSolarTerms` 控制内置节日与节气的呈现。需要显示项目使用的假日、休息日或调休数据时，由应用实现 `HolidayProvider` 并开启 `ShowHolidays`。 [Calendar 契约](https://github.com/AtomUI/AtomUI/blob/v6.3.4/docs/controls/desktop/data-display/calendar/overview.md) · [LunarCalendar 农历设计](https://github.com/AtomUI/AtomUI/blob/v6.3.4/docs/controls/desktop/data-display/calendar/lunar-calendar-design.md)
+`ShowTraditionalFestivals` 和 `ShowSolarTerms` 控制内置节日与节气的呈现。需要显示项目使用的假日、休息日或调休数据时，由应用实现 `HolidayProvider` 并开启 `ShowHolidays`。 [Calendar 契约](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/controls/desktop/data-display/calendar/overview.md) · [LunarCalendar 农历设计](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/controls/desktop/data-display/calendar/lunar-calendar-design.md)
 
 ![两个日历同时显示同一个月份的选中日，左侧日格带 Audit 标记，右侧带农历次级信息](./images/calendar-and-lunar-cells.webp)
 

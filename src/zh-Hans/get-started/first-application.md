@@ -6,7 +6,7 @@ title: 第一个应用
 
 ## 2.1 开发环境
 
-本章示例使用 `.NET 10 SDK`、目标框架 `net10.0`、Avalonia `12.2.1` 和 AtomUI `6.3.3` 的 Ant Design 取值包。从空目录开始时，先按安装指南装好模板和依赖。已有验证项目的读者可直接打开 `AtomUIQuickStart.csproj`。 [安装 Avalonia 和 AtomUI](./installation.md)
+本章示例使用 `.NET 10 SDK`、目标框架 `net10.0`、Avalonia `12.2.1` 和 AtomUI `6.3.5` 的 Ant Design 取值包。从空目录开始时，先按安装指南装好模板和依赖。已有验证项目的读者可直接打开 `AtomUIQuickStart.csproj`。 [安装 Avalonia 和 AtomUI](./installation.md)
 
 ## 2.2 创建项目
 

@@ -16,7 +16,7 @@ title: 数值输入与步进
 
 `NumericUpDown.Value` 保存解析后的数值。`Minimum`、`Maximum` 限定取值，`Increment` 控制步进幅度。用户可以输入合理的非步进倍数，步进量描述按钮每次加减的步长。程序消费的是已解析值，遇到非法输入时应查看验证状态与实际保留的值。
 
-`ButtonSpinner` 将操作方向交给应用。示例把纸箱数量约束在 0 到 3，之后根据当前数量更新 `ValidSpinDirection`，使达到上限时只允许减小。 [NumericUpDown 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Desktop.Controls/NumericUpDown/NumericUpDown.cs) · [ButtonSpinner 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.4/src/AtomUI.Desktop.Controls/ButtonSpinner/ButtonSpinner.cs)
+`ButtonSpinner` 将操作方向交给应用。示例把纸箱数量约束在 0 到 3，之后根据当前数量更新 `ValidSpinDirection`，使达到上限时只允许减小。 [NumericUpDown 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/NumericUpDown/NumericUpDown.cs) · [ButtonSpinner 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/ButtonSpinner/ButtonSpinner.cs)
 
 在案例中让首个输入框从 8 步进到 10，再尝试增加并核对值。第二组从 2 增加到 3，观察 Allowed 的读数，再减回 2。也可以在首组手动输入有效值，确认后读取已解析结果。
 

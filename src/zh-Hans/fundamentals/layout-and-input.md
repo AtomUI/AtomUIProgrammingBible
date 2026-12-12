@@ -24,7 +24,7 @@ AtomUI 桌面滚动容器 `AtomUI.Desktop.Controls.ScrollViewer` 沿用 Avalonia
 
 ![双层滚动几何示意，内层视口位于自身内容范围内，内外两层各有偏移和边界](./images/nested-scroll-geometry.svg)
 
-两层都把 `VerticalScrollBarVisibility` 设为 `Visible` 以便观察。如果改变可用高度后内层内容可全部显示，先用 `Extent` 和 `Viewport` 判断是否仍有滚动距离。 [滚动容器源码](https://github.com/AtomUI/AtomUI/blob/v6.3.3/src/AtomUI.Desktop.Controls/ScrollViewer/ScrollViewer.cs)
+两层都把 `VerticalScrollBarVisibility` 设为 `Visible` 以便观察。如果改变可用高度后内层内容可全部显示，先用 `Extent` 和 `Viewport` 判断是否仍有滚动距离。 [滚动容器源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/ScrollViewer/ScrollViewer.cs)
 
 ## 6.3 命中与路由
 
@@ -64,10 +64,10 @@ Outer.AddHandler(InputElement.PointerWheelChangedEvent, (_, e) =>
 
 ## 6.5 指针手势
 
-AtomUI 6.3.3 提供 `AtomUI.Controls.Input` 中的 `HorizontalDragGesture` 和 `HoldGesture`。本例分别把它们挂在一个专用表面上，表面内的文字不参与命中。每种手势只在自己的表面起手，普通按钮、滚动条和编辑器保留各自的输入行为。 [手势接入文档](https://github.com/AtomUI/AtomUI/blob/v6.3.3/docs/modules/controls/gesture-input-integration.md)
+AtomUI 6.3.5 提供 `AtomUI.Controls.Input` 中的 `HorizontalDragGesture` 和 `HoldGesture`。本例分别把它们挂在一个专用表面上，表面内的文字不参与命中。每种手势只在自己的表面起手，普通按钮、滚动条和编辑器保留各自的输入行为。 [手势接入文档](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/modules/controls/gesture-input-integration.md)
 
-在横拖区用鼠标主键按下。先明显纵向移动，再横向移动，这一轮已让出。重新起手，先在横向跨过默认 8 DIP 门槛，再继续横拖，观察读数从认领时的 0 开始按 DIP 更新。纵向让出只表示横拖识别器放弃这一轮，进一步出现哪种滚动取决于所在容器的输入配置。 [横拖实现](https://github.com/AtomUI/AtomUI/blob/v6.3.3/src/AtomUI.Controls/Input/Gestures/HorizontalDragGesture.cs)
+在横拖区用鼠标主键按下。先明显纵向移动，再横向移动，这一轮已让出。重新起手，先在横向跨过默认 8 DIP 门槛，再继续横拖，观察读数从认领时的 0 开始按 DIP 更新。纵向让出只表示横拖识别器放弃这一轮，进一步出现哪种滚动取决于所在容器的输入配置。 [横拖实现](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Controls/Input/Gestures/HorizontalDragGesture.cs)
 
-在长按区先试快速松手，再按住至少 650 ms 并在表面内松手。达到时长时可显示满进度，实际确认在符合条件的释放后发生。代码检查 `CancellationReason` 才执行确认逻辑。该表面关闭 Avalonia 自带的鼠标 Holding，以免同一输入有两套长按处理。 [长按实现](https://github.com/AtomUI/AtomUI/blob/v6.3.3/src/AtomUI.Controls/Input/Gestures/HoldGesture.cs)
+在长按区先试快速松手，再按住至少 650 ms 并在表面内松手。达到时长时可显示满进度，实际确认在符合条件的释放后发生。代码检查 `CancellationReason` 才执行确认逻辑。该表面关闭 Avalonia 自带的鼠标 Holding，以免同一输入有两套长按处理。 [长按实现](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Controls/Input/Gestures/HoldGesture.cs)
 
 在 `LayoutView.axaml.cs` 的挂载回调中登记两种手势，并保存返回的 `GestureAttachment`。页面移除时释放句柄。键盘可访问的业务确认应走独立的按钮或命令。 [挂载与卸载](./control-tree-and-hosts.md)

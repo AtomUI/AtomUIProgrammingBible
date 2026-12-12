@@ -21,7 +21,7 @@ title: 时间选择器
 
 打开左边的选择器，将 09:00 改到 09:15 并确认。在右边打开结束端，将 03:00 PM 改到 03:30 PM。把指针移出候选列，输入框显示当前候选，底部仍读出已确认的 15:00。点 OK 后底部更新为 15:30。保留原来的开始时间，再确认一次完成本次区间编辑。
 
-把 `TimeSpan` 与选定业务日期组装成订单时间。对于跨日窗口，在保存时明确结束端属于哪一天，并按业务规则校验。 [时间选择器契约](https://github.com/AtomUI/AtomUI/blob/v6.3.4/docs/controls/desktop/data-entry/time-picker/overview.md)
+把 `TimeSpan` 与选定业务日期组装成订单时间。对于跨日窗口，在保存时明确结束端属于哪一天，并按业务规则校验。 [时间选择器契约](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/controls/desktop/data-entry/time-picker/overview.md)
 
 ![24 小时制单点和 12 小时制时间范围并排展示，并标出各自的分钟步进](./images/time-picker-intervals.webp)
 

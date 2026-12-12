@@ -1,6 +1,6 @@
 # 框架原理示例
 
-在 macOS、Windows 或 Linux 的 Avalonia 桌面开发环境中，用 .NET SDK 10.0.403 运行。项目使用 `net10.0`、Avalonia 12.2.1 和 AtomUI 6.3.3。由手册仓库根目录执行。
+在 macOS、Windows 或 Linux 的 Avalonia 桌面开发环境中，用 .NET SDK 10.0.403 运行。项目使用 `net10.0`、Avalonia 12.2.1 和 AtomUI 6.3.5。由手册仓库根目录执行。
 
 ```sh
 dotnet run --project samples/FrameworkPrinciples/FrameworkPrinciples.csproj -c Release

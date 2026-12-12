@@ -4,7 +4,7 @@ title: 启动与注册
 
 沿用「第一个应用」的桌面启动方式。本章用含属性、滚动和抽屉三页的示例，分辨哪个入口选择宿主，哪个入口启用控件，何时能创建窗口和读取主题。运行后应看到浅色的「框架原理」窗口，并能在三页之间切换。 [第一个应用](../get-started/first-application.md)
 
-示例使用 .NET SDK 10.0.403、`net10.0`、Avalonia 12.2.1 和 AtomUI 6.3.3 的正式包。取得手册源码后，从仓库根目录运行。后续三章沿用同一项目。 [完整示例](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/FrameworkPrinciples)
+示例使用 .NET SDK 10.0.403、`net10.0`、Avalonia 12.2.1 和 AtomUI 6.3.5 的正式包。取得手册源码后，从仓库根目录运行。后续三章沿用同一项目。 [完整示例](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/FrameworkPrinciples)
 
 ```sh
 dotnet run --project samples/FrameworkPrinciples/FrameworkPrinciples.csproj -c Release
@@ -14,7 +14,7 @@ dotnet run --project samples/FrameworkPrinciples/FrameworkPrinciples.csproj -c R
 
 Avalonia 的 `AppBuilder` 将应用类型与窗口系统、渲染和生命周期入口组合起来。桌面端用 `UseAtomUIPlatformDetect()` 选择 Avalonia 桌面后端，`WithAtomUIDefaultOptions()` 为当前平台设置 AtomUI 推荐的选项。`StartWithClassicDesktopLifetime(args)` 启动桌面应用生命周期。
 
-在示例的 `Program.cs` 中，`ConfigureAtomUI` 接收已选择宿主的构建器。用同一配置启动单视图宿主时，改动发生在构建器的宿主和启动入口，以及应用最终赋值的容器。控件注册和页面数据可以复用。 [桌面宿主入口源码](https://github.com/AtomUI/AtomUI/blob/v6.3.3/src/AtomUI.Desktop.Controls/DesktopAppBuilderExtensions.cs)
+在示例的 `Program.cs` 中，`ConfigureAtomUI` 接收已选择宿主的构建器。用同一配置启动单视图宿主时，改动发生在构建器的宿主和启动入口，以及应用最终赋值的容器。控件注册和页面数据可以复用。 [桌面宿主入口源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/DesktopAppBuilderExtensions.cs)
 
 ```csharp
 [STAThread]
@@ -37,7 +37,7 @@ public static void Main(string[] args) => ConfigureAtomUI(
 | `AtomUI.Desktop.Controls`、可选桌面包 | 页面上的控件由哪个包启用，DataGrid 等额外控件需要哪些引用。 |
 | Ant Design 设计语言与对应取值包 | 控件有哪些已注册的设计语言取值，初始界面使用哪种外观。 |
 
-保留窗口、数据和控件包，把 `WithAppearance` 从 `Light` 改为 `Dark` 后重新启动。对照窗口初始外观，并用一次相同输入确认编辑行为。这个改动作用于初始主题选择。 [启动与注册架构](https://github.com/AtomUI/AtomUI/blob/v6.3.3/docs/architecture/foundations/startup-and-registration.md)
+保留窗口、数据和控件包，把 `WithAppearance` 从 `Light` 改为 `Dark` 后重新启动。对照窗口初始外观，并用一次相同输入确认编辑行为。这个改动作用于初始主题选择。 [启动与注册架构](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/architecture/foundations/startup-and-registration.md)
 
 ## 4.3 包注册
 
@@ -52,16 +52,16 @@ public static AppBuilder ConfigureAtomUI(AppBuilder builder) => builder.UseAtomU
 });
 ```
 
-这里 `UseDesktopControls()` 启用控件包，`UseAntDesign(...)` 登记设计语言，`AddDesktopControls()` 显式提供桌面及共用控件的 Ant Design 取值。使用生成式包注册的应用，也可由构建时链接的包和启动时启用的语言推导适用取值。排查启动错误时，依次检查实际还原的包版本、控件包启用、语言登记及取值覆盖。 [Ant Design 桌面取值入口](https://github.com/AtomUI/AtomUI/blob/v6.3.3/src/DesignLanguages/AntDesign/AtomUI.Desktop.Controls.Themes.AntDesign/AntDesignDesktopControlsExtensions.cs)
+这里 `UseDesktopControls()` 启用控件包，`UseAntDesign(...)` 登记设计语言，`AddDesktopControls()` 显式提供桌面及共用控件的 Ant Design 取值。使用生成式包注册的应用，也可由构建时链接的包和启动时启用的语言推导适用取值。排查启动错误时，依次检查实际还原的包版本、控件包启用、语言登记及取值覆盖。 [Ant Design 桌面取值入口](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/DesignLanguages/AntDesign/AtomUI.Desktop.Controls.Themes.AntDesign/AntDesignDesktopControlsExtensions.cs)
 
 > [!IMPORTANT]
 > 保留 `App : Application` 上的 `partial`。应用生成的 `RegisterServices()` 覆写负责挂接 AtomUI。一次启动只在同一个 `AppBuilder` 上登记一次 `UseAtomUI`。
 
-`UseAtomUI` 调用登记配置回调。普通桌面启动在平台服务就绪后运行该回调，随后生成的挂接入口在应用初始化早期提交 AtomUI 内核。Browser 等单线程运行时使用挂接时的同步路径。依赖应用资源或已打开窗口的工作放到相应的应用或视图生命周期。 [启动生命周期](https://github.com/AtomUI/AtomUI/blob/v6.3.3/docs/architecture/systems/startup/lifecycle.md)
+`UseAtomUI` 调用登记配置回调。普通桌面启动在平台服务就绪后运行该回调，随后生成的挂接入口在应用初始化早期提交 AtomUI 内核。Browser 等单线程运行时使用挂接时的同步路径。依赖应用资源或已打开窗口的工作放到相应的应用或视图生命周期。 [启动生命周期](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/architecture/systems/startup/lifecycle.md)
 
 ## 4.4 应用生命周期
 
-应用在 `App.cs` 的 `OnFrameworkInitializationCompleted()` 中接收宿主提供的生命周期。桌面端把窗口设为 `MainWindow`，单视图端把同一个 `LabView` 设为 `MainView`。要运行单视图分支，需要实际提供 `ISingleViewApplicationLifetime` 的入口，例如上游 Browser Gallery 的 `StartBrowserAppAsync`。本示例的启动命令使用桌面入口。 [Avalonia 应用生命周期](https://docs.avaloniaui.net/docs/fundamentals/application-lifetimes) · [AtomUI Browser Gallery](https://github.com/AtomUI/AtomUI/tree/v6.3.3/controlgallery/AtomUIGallery.Browser)
+应用在 `App.cs` 的 `OnFrameworkInitializationCompleted()` 中接收宿主提供的生命周期。桌面端把窗口设为 `MainWindow`，单视图端把同一个 `LabView` 设为 `MainView`。要运行单视图分支，需要实际提供 `ISingleViewApplicationLifetime` 的入口，例如上游 Browser Gallery 的 `StartBrowserAppAsync`。本示例的启动命令使用桌面入口。 [Avalonia 应用生命周期](https://docs.avaloniaui.net/docs/fundamentals/application-lifetimes) · [AtomUI Browser Gallery](https://github.com/AtomUI/AtomUI/tree/v6.3.5/controlgallery/AtomUIGallery.Browser)
 
 ```csharp
 public override void OnFrameworkInitializationCompleted()

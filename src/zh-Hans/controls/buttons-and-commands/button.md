@@ -22,7 +22,7 @@ title: 按钮
 | `IsDanger` | 在预设取色的路径上表达危险操作。行为确认仍由应用的命令或对话流程负责。 |
 | `IsLoading` | 显示加载反馈，默认 `false`。示例用同一个忙碌状态刷新 `CanExecute`，使等待期间的保存命令不可执行。 |
 
-共享层的 `AtomUI.Controls.Commons.SimpleButton` 继承 Avalonia 的 `Button`，本身没有桌面 Button 的颜色、变体和加载属性。需要在共用控件中保留标准按钮输入与命令、并自行提供外观时可以使用。示例通过 `xmlns:common="using:AtomUI.Controls.Commons"` 声明该类型，为它设置一个简短模板，并接入同一保存命令。 [桌面 Button 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.3/src/AtomUI.Desktop.Controls/Buttons/Button.cs) · [SimpleButton 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.3/src/AtomUI.Controls/Buttons/SimpleButton.cs)
+共享层的 `AtomUI.Controls.Commons.SimpleButton` 继承 Avalonia 的 `Button`，本身没有桌面 Button 的颜色、变体和加载属性。需要在共用控件中保留标准按钮输入与命令、并自行提供外观时可以使用。示例通过 `xmlns:common="using:AtomUI.Controls.Commons"` 声明该类型，为它设置一个简短模板，并接入同一保存命令。 [桌面 Button 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/Buttons/Button.cs) · [SimpleButton 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Controls/Buttons/SimpleButton.cs)
 
 ![常用按钮预设与具备自定义模板的 SimpleButton](./images/button-variants.webp)
 

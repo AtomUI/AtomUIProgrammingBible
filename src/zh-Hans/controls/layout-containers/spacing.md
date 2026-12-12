@@ -20,7 +20,7 @@ title: 间距与紧凑组合
 </atom:CompactSpace>
 ```
 
-`Space.Orientation` 决定排列方向。`ItemSpacing` 用于项间间距，`LineSpacing` 用于行间间距。需要在相邻项之间放分隔线时可设置 `SplitTemplate`。`CompactSpace.ItemSize` 默认按内容度量（`Auto`），可指定固定尺寸或星号份额。需要给组尾保留剩余空间时，可放一个 `CompactSpaceFiller`，位置必须在最后。样式支持紧凑组合的控件会根据自己在组里的位置处理边角和相邻边框。 [Space 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.3/src/AtomUI.Desktop.Controls/Space/Space.cs) · [CompactSpace 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.3/src/AtomUI.Desktop.Controls/Space/CompactSpace.cs)
+`Space.Orientation` 决定排列方向。`ItemSpacing` 用于项间间距，`LineSpacing` 用于行间间距。需要在相邻项之间放分隔线时可设置 `SplitTemplate`。`CompactSpace.ItemSize` 默认按内容度量（`Auto`），可指定固定尺寸或星号份额。需要给组尾保留剩余空间时，可放一个 `CompactSpaceFiller`，位置必须在最后。样式支持紧凑组合的控件会根据自己在组里的位置处理边角和相邻边框。 [Space 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/Space/Space.cs) · [CompactSpace 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/Space/CompactSpace.cs)
 
 点击 Increase spacing，在 8 和 24 DIP 间切换。点击 Toggle vertical 改变排列方向。再把焦点从一个输入框移到另一个，观察连接处的边框。
 

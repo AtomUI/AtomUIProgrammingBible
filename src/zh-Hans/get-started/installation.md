@@ -19,7 +19,7 @@ dotnet --version
 | --- | --- |
 | 生成 Avalonia 桌面工程 | `Avalonia.Templates` `12.0.2` |
 | 运行桌面窗口 | `Avalonia` 和 `Avalonia.Desktop` `12.2.1` |
-| 使用 AtomUI 桌面控件及 Ant Design 取值 | `AtomUI.Desktop.Controls.Themes.AntDesign` `6.3.3` |
+| 使用 AtomUI 桌面控件及 Ant Design 取值 | `AtomUI.Desktop.Controls.Themes.AntDesign` `6.3.5` |
 
 ## 2. 安装 Avalonia 模板并运行窗口
 
@@ -39,10 +39,10 @@ dotnet run
 
 ## 3. 安装并启用 AtomUI
 
-安装桌面控件的 Ant Design 取值包。它会引入桌面控件及所需的设计语言包。还原后可列出直接与传递依赖，检查 `Avalonia` 解析到 `12.2.1`，`AtomUI.Desktop.Controls` 与取值包解析到 `6.3.3`。[AtomUI 6.3.3 NuGet 包](https://www.nuget.org/packages/AtomUI.Desktop.Controls.Themes.AntDesign/6.3.3)
+安装桌面控件的 Ant Design 取值包。它会引入桌面控件及所需的设计语言包。还原后可列出直接与传递依赖，检查 `Avalonia` 解析到 `12.2.1`，`AtomUI.Desktop.Controls` 与取值包解析到 `6.3.5`。[AtomUI 6.3.5 NuGet 包](https://www.nuget.org/packages/AtomUI.Desktop.Controls.Themes.AntDesign/6.3.5)
 
 ```sh
-dotnet add package AtomUI.Desktop.Controls.Themes.AntDesign --version 6.3.3
+dotnet add package AtomUI.Desktop.Controls.Themes.AntDesign --version 6.3.5
 dotnet list package --include-transitive
 ```
 
@@ -79,7 +79,7 @@ internal class Program
 }
 ```
 
-保留 `App.axaml` 中的 `FluentTheme`，它继续为模板使用的 Avalonia 控件提供样式。[AtomUI 应用入口配置](https://github.com/AtomUI/AtomUI/blob/v6.3.3/README.zh-CN.md#配置程序入口文件)
+保留 `App.axaml` 中的 `FluentTheme`，它继续为模板使用的 Avalonia 控件提供样式。[AtomUI 应用入口配置](https://github.com/AtomUI/AtomUI/blob/v6.3.5/README.zh-CN.md#配置程序入口文件)
 
 ## 4. 验证控件和点击事件
 

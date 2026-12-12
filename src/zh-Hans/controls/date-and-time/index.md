@@ -4,7 +4,7 @@ title: 日期与时间
 
 给订单加日期过滤、选上门时间或浏览整月安排时，先确定字段需要公历日期、一天中的时间、区间，还是随月份呈现的日历。这个选择会决定提交时机和应用保存的数据类型。
 
-本章使用 AtomUI 6.3.4、Avalonia 12.2.1 和 Ant Design 桌面取值，AXAML 使用 `xmlns:atom="https://atomui.net"`。日期与时间示例使用固定数据，方便比较操作前后的值。 [启动与注册](../../fundamentals/startup-and-registration.md)
+本章使用 AtomUI 6.3.5、Avalonia 12.2.1 和 Ant Design 桌面取值，AXAML 使用 `xmlns:atom="https://atomui.net"`。日期与时间示例使用固定数据，方便比较操作前后的值。 [启动与注册](../../fundamentals/startup-and-registration.md)
 
 | 读者任务 | 对应小节 |
 | --- | --- |
