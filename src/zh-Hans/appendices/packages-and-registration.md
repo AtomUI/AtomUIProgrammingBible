@@ -2,7 +2,7 @@
 title: 附录 A　包与注册
 ---
 
-从[已能启动的桌面工程](../get-started/installation.md)出发，先决定宿主、设计语言和实际用到的可选控件，再看注册代码。下表按 AtomUI 6.3.5、Avalonia 12.2.1、Ant Design 和 `net10.0` 编写。Browser 项目使用 `net10.0-browser` 和 `Avalonia.Browser`。
+从[已能启动的桌面工程](../get-started/installation.md)出发，先决定宿主、设计语言和实际用到的可选控件，再看注册代码。下表按 AtomUI 6.3.5、Avalonia 12.2.1、Ant Design 和 `net10.0` 编写。配套的 Browser 示例使用 `net11.0-browser` 和 `Avalonia.Browser`，构建时需要 .NET 11 SDK 和 `wasm-tools` 工作负载。
 
 ## 按控件查包
 

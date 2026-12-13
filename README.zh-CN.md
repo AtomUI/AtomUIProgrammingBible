@@ -160,7 +160,7 @@ dotnet run -c Release
 
 ## 配套示例
 
-**浏览器示例** · 安装 .NET WebAssembly 工作负载后，在[示例库](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0)根目录执行 `./scripts/build-entry.sh Button_SaveCommand`，再通过 HTTP 访问发布目录下的 `wwwroot`，即可试用保存命令。
+**浏览器示例** · 安装 .NET 11 SDK 和 `wasm-tools` 工作负载后，在[示例库](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0)根目录执行 `./scripts/build-entry.sh Button_SaveCommand`，再通过 HTTP 访问发布目录下的 `wwwroot`，即可试用保存命令。
 
 [保存命令](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0/entries/controls/button/save-command) · [订单编辑](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0/entries/order-workbench/edit) · [流式会话](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0/entries/ai-support/conversation-stream) · [完整示例清单](https://github.com/AtomUI/AtomUI.ManualExamples/blob/release/6.0/catalog.json)
 

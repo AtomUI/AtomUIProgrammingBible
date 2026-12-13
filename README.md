@@ -160,7 +160,7 @@ Expand a section to browse its chapters. The AI chapters follow Getting Started 
 
 ## Example code
 
-**Browser examples** · To try the save command, install the .NET WebAssembly workload and run `./scripts/build-entry.sh Button_SaveCommand` from the root of the [companion repository](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0). Serve the published `wwwroot` directory over HTTP.
+**Browser examples** · To try the save command, install the .NET 11 SDK and the `wasm-tools` workload and run `./scripts/build-entry.sh Button_SaveCommand` from the root of the [companion repository](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0). Serve the published `wwwroot` directory over HTTP.
 
 [Save command](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0/entries/controls/button/save-command) · [Order editor](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0/entries/order-workbench/edit) · [Streaming chat](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0/entries/ai-support/conversation-stream) · [Full catalog](https://github.com/AtomUI/AtomUI.ManualExamples/blob/release/6.0/catalog.json)
 
