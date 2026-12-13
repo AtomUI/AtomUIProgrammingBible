@@ -190,6 +190,14 @@ dotnet run -c Release
 
 [AtomUI](https://github.com/AtomUI/AtomUI) 为 [Avalonia](https://github.com/AvaloniaUI/Avalonia) 应用提供控件与主题。[AtomUI.AgentDocs](https://github.com/AtomUI/AtomUI.AgentDocs) 为编程助手提供按版本组织的 API 资料。
 
+#### 赞助与孵化
+
+感谢通明湖中心为 AtomUI OSS 提供赞助与孵化支持。
+
+<div style="margin-top: 50px">
+  <img src="./resources/images/TLAIC.svg" width="400" alt="通明湖中心" />
+</div>
+
 #### 社区交流
 
 <div align="center">

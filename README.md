@@ -190,6 +190,14 @@ Upgrading an application? Start with the [upgrade path](src/zh-Hans/changelog/up
 
 [AtomUI](https://github.com/AtomUI/AtomUI) provides the controls and themes for [Avalonia](https://github.com/AvaloniaUI/Avalonia). [AtomUI.AgentDocs](https://github.com/AtomUI/AtomUI.AgentDocs) provides versioned API references for coding assistants.
 
+#### Sponsor and Incubator
+
+Thank you to Tongming Lake Center for sponsoring and incubating AtomUI OSS.
+
+<div style="margin-top: 50px">
+  <img src="./resources/images/TLAIC.svg" width="400" alt="Tongming Lake Center" />
+</div>
+
 #### Community
 
 <div align="center">
