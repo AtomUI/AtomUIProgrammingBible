@@ -12,6 +12,9 @@
   <a href="https://github.com/AtomUI/AtomUI"><img src="https://img.shields.io/badge/AtomUI-6.x-cc1730?style=flat-square" alt="AtomUI 6.x" /></a>
   <a href="https://github.com/AvaloniaUI/Avalonia"><img src="https://img.shields.io/badge/Avalonia-12.x-6D56CF?style=flat-square" alt="Avalonia 12.x" /></a>
   <a href="src/zh-Hans/Index.md"><img src="https://img.shields.io/badge/Docs-zh--Hans-1677ff?style=flat-square" alt="简体中文" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-27845d?style=flat-square" alt="GPL-3.0" /></a>
+  <a href="https://github.com/AtomUI/AtomUIProgrammingBible/graphs/contributors"><img src="https://img.shields.io/github/contributors/AtomUI/AtomUIProgrammingBible?style=flat-square" alt="贡献者" /></a>
+  <a href="https://github.com/AtomUI/AtomUIProgrammingBible"><img src="https://img.shields.io/github/stars/AtomUI/AtomUIProgrammingBible?style=flat-square" alt="GitHub 星标" /></a>
 </p>
 
 <p align="center">
@@ -21,8 +24,6 @@
   <a href="samples/README.md">示例</a> ·
   <a href="src/zh-Hans/changelog/upgrade-path.md">升级</a>
 </p>
-
-用 C# 和 AXAML 制作发货核对单，再搭建支持查询和编辑的订单工作台。全书共 **38 章、182 节**，配套 **91 个浏览器示例**和 **9 组桌面示例工程**。
 
 ## 从哪里开始
 
@@ -52,7 +53,7 @@ dotnet run -c Release
 [![订单工作台在右侧抽屉中编辑 ORD-1001，左侧保留订单列表和查询条件](src/zh-Hans/get-started/images/workbench-overview.webp)](src/zh-Hans/order-workbench/order-editing.md)
 
 <details>
-<summary><strong>展开六个示例预览</strong> · 点击截图进入对应章节</summary>
+<summary><strong>示例预览</strong> · 点击截图进入对应章节</summary>
 
 <table>
   <tr>
@@ -159,12 +160,12 @@ dotnet run -c Release
 
 ## 配套示例
 
-**浏览器示例** · [AtomUI.ManualExamples](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0) 收录 91 个独立的 Avalonia WebAssembly 工程。安装 .NET WebAssembly 工作负载后，在示例库根目录执行 `./scripts/build-entry.sh Button_SaveCommand`，再将发布目录下的 `wwwroot` 作为本地 HTTP 服务器的根目录，即可在浏览器中试用保存命令。
+**浏览器示例** · 安装 .NET WebAssembly 工作负载后，在[示例库](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0)根目录执行 `./scripts/build-entry.sh Button_SaveCommand`，再通过 HTTP 访问发布目录下的 `wwwroot`，即可试用保存命令。
 
 [保存命令](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0/entries/controls/button/save-command) · [订单编辑](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0/entries/order-workbench/edit) · [流式会话](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0/entries/ai-support/conversation-stream) · [完整示例清单](https://github.com/AtomUI/AtomUI.ManualExamples/blob/release/6.0/catalog.json)
 
 <details>
-<summary><strong>桌面示例</strong> · 展开查看 9 组工程的源码与运行说明</summary>
+<summary><strong>桌面示例</strong> · 源码与运行说明</summary>
 
 - [ExistingApplication](samples/ExistingApplication/README.md) — 对照发货核对单接入 AtomUI 前后的变化。
 - [FrameworkPrinciples](samples/FrameworkPrinciples/README.md) — 试验绑定、焦点、嵌套滚动和弹层宿主。
@@ -220,8 +221,6 @@ dotnet run -c Release
 如果步骤有遗漏，或示例运行结果与文中描述不符，欢迎[提交文档问题](https://github.com/AtomUI/AtomUIProgrammingBible/issues)。请附上页面链接、依赖版本和实际现象。参与修订请阅读[贡献指南](CONTRIBUTING.md)。
 
 感谢参与撰写、审校、运行示例和反馈问题的每一位开发者。
-
-[![GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-27845d?style=flat-square)](LICENSE) [![贡献者](https://img.shields.io/github/contributors/AtomUI/AtomUIProgrammingBible?style=flat-square)](https://github.com/AtomUI/AtomUIProgrammingBible/graphs/contributors) [![GitHub 星标](https://img.shields.io/github/stars/AtomUI/AtomUIProgrammingBible?style=flat-square)](https://github.com/AtomUI/AtomUIProgrammingBible)
 
 ## 许可证
 

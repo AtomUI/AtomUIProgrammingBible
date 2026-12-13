@@ -12,6 +12,9 @@
   <a href="https://github.com/AtomUI/AtomUI"><img src="https://img.shields.io/badge/AtomUI-6.x-cc1730?style=flat-square" alt="AtomUI 6.x" /></a>
   <a href="https://github.com/AvaloniaUI/Avalonia"><img src="https://img.shields.io/badge/Avalonia-12.x-6D56CF?style=flat-square" alt="Avalonia 12.x" /></a>
   <a href="src/zh-Hans/Index.md"><img src="https://img.shields.io/badge/Docs-zh--Hans-1677ff?style=flat-square" alt="简体中文" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-27845d?style=flat-square" alt="GPL-3.0" /></a>
+  <a href="https://github.com/AtomUI/AtomUIProgrammingBible/graphs/contributors"><img src="https://img.shields.io/github/contributors/AtomUI/AtomUIProgrammingBible?style=flat-square" alt="Contributors" /></a>
+  <a href="https://github.com/AtomUI/AtomUIProgrammingBible"><img src="https://img.shields.io/github/stars/AtomUI/AtomUIProgrammingBible?style=flat-square" alt="GitHub stars" /></a>
 </p>
 
 <p align="center">
@@ -21,8 +24,6 @@
   <a href="samples/README.md">Samples</a> ·
   <a href="src/zh-Hans/changelog/upgrade-path.md">Upgrade</a>
 </p>
-
-Use C# and AXAML to build a shipping checklist and an order workbench. The manual is written in **Simplified Chinese** and covers **38 chapters and 182 sections**, with 91 browser examples and nine sets of desktop samples.
 
 ## Start here
 
@@ -52,7 +53,7 @@ Follow one order through three chapters. [Filter the list](src/zh-Hans/order-wor
 [![The order list stays visible while order ORD-1001 is edited in a drawer on the right](src/zh-Hans/get-started/images/workbench-overview.webp)](src/zh-Hans/order-workbench/order-editing.md)
 
 <details>
-<summary><strong>Explore six more examples</strong> · Select a screenshot to open its chapter</summary>
+<summary><strong>Explore more examples</strong> · Select a screenshot to open its chapter</summary>
 
 <table>
   <tr>
@@ -159,12 +160,12 @@ Expand a section to browse its chapters. The AI chapters follow Getting Started 
 
 ## Example code
 
-**Browser examples** · The [companion repository](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0) contains 91 standalone Avalonia WebAssembly projects. With the .NET WebAssembly workload installed, run `./scripts/build-entry.sh Button_SaveCommand` from that repository’s root. Serve the published `wwwroot` directory over HTTP to try the save command.
+**Browser examples** · To try the save command, install the .NET WebAssembly workload and run `./scripts/build-entry.sh Button_SaveCommand` from the root of the [companion repository](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0). Serve the published `wwwroot` directory over HTTP.
 
 [Save command](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0/entries/controls/button/save-command) · [Order editor](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0/entries/order-workbench/edit) · [Streaming chat](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0/entries/ai-support/conversation-stream) · [Full catalog](https://github.com/AtomUI/AtomUI.ManualExamples/blob/release/6.0/catalog.json)
 
 <details>
-<summary><strong>Desktop samples</strong> · Nine sets of examples with run instructions</summary>
+<summary><strong>Desktop samples</strong> · Source and run instructions</summary>
 
 - [ExistingApplication](samples/ExistingApplication/README.md) — Compare a shipping checklist before and after adopting AtomUI.
 - [FrameworkPrinciples](samples/FrameworkPrinciples/README.md) — Experiment with binding, focus, nested scrolling, and popup hosts.
@@ -220,8 +221,6 @@ Thank you to Tongming Lake Center for sponsoring and incubating AtomUI OSS.
 Found a missing step or a broken example? [Report a documentation issue](https://github.com/AtomUI/AtomUIProgrammingBible/issues) with the page link, package versions, and what you observed. To propose an edit, see [Contributing](CONTRIBUTING.md).
 
 Thanks to the authors, reviewers, and developers who test these examples and report what they find.
-
-[![GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-27845d?style=flat-square)](LICENSE) [![Contributors](https://img.shields.io/github/contributors/AtomUI/AtomUIProgrammingBible?style=flat-square)](https://github.com/AtomUI/AtomUIProgrammingBible/graphs/contributors) [![GitHub stars](https://img.shields.io/github/stars/AtomUI/AtomUIProgrammingBible?style=flat-square)](https://github.com/AtomUI/AtomUIProgrammingBible)
 
 ## License
 
