@@ -186,31 +186,30 @@ dotnet run -c Release
 
 [变更日志](src/zh-Hans/changelog/index.md) · [发布记录](src/zh-Hans/changelog/release-notes.md) · [手册修订](src/zh-Hans/changelog/manual-revisions.md) · [5.x 历史手册](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/5.0/src/zh_CN/index.md)
 
-## 相关项目与社区
+## 相关项目
 
 [AtomUI](https://github.com/AtomUI/AtomUI) 为 [Avalonia](https://github.com/AvaloniaUI/Avalonia) 应用提供控件与主题。[AtomUI.AgentDocs](https://github.com/AtomUI/AtomUI.AgentDocs) 为编程助手提供按版本组织的 API 资料。
 
+#### 社区交流
+
+<div align="center">
+    <table>
+      <tr>
+        <th>Telegram</th>
+        <th>WhatsApp</th>
+        <th>微信交流群</th>
+        <th>QQ 交流群</th>
+      </tr>
+      <tr>
+        <td><img src="resources/images/atomui-telegram.png" width="240" alt="Telegram二维码" /> </td>
+        <td><img src="resources/images/atomui-whatsapp.png" width="240" alt="WhatsApp二维码" /> </td>
+        <td><img src="resources/images/atomui-wechat.png" width="240" alt="微信交流群二维码" /></td>
+        <td><img src="resources/images/atomui-qq.png" width="240" alt="QQ 交流群二维码" /></td>
+      </tr>
+    </table>
+</div>
+
 如果步骤有遗漏，或示例运行结果与文中描述不符，欢迎[提交文档问题](https://github.com/AtomUI/AtomUIProgrammingBible/issues)。请附上页面链接、依赖版本和实际现象。参与修订请阅读[贡献指南](CONTRIBUTING.md)。
-
-<details>
-<summary>微信公众号、微信交流群与 QQ 交流群</summary>
-
-<p align="center">
-  <a href="resources/images/qinware-wechatpress.png"><img src="resources/images/qinware-wechatpress.png" width="156" alt="微信公众号" /></a><br />
-  微信公众号
-</p>
-
-<p align="center">
-  <a href="resources/images/atomui-wechat.png"><img src="resources/images/atomui-wechat.png" width="156" alt="微信交流群" /></a><br />
-  微信交流群
-</p>
-
-<p align="center">
-  <a href="resources/images/atomui-qq.png"><img src="resources/images/atomui-qq.png" width="156" alt="QQ 交流群" /></a><br />
-  QQ 交流群
-</p>
-
-</details>
 
 感谢参与撰写、审校、运行示例和反馈问题的每一位开发者。
 

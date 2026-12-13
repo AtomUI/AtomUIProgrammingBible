@@ -186,31 +186,30 @@ Upgrading an application? Start with the [upgrade path](src/zh-Hans/changelog/up
 
 [Changelog](src/zh-Hans/changelog/index.md) · [Release notes](src/zh-Hans/changelog/release-notes.md) · [Manual revisions](src/zh-Hans/changelog/manual-revisions.md) · [5.x manual](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/5.0/src/zh_CN/index.md)
 
-## Projects and community
+## Related projects
 
 [AtomUI](https://github.com/AtomUI/AtomUI) provides the controls and themes for [Avalonia](https://github.com/AvaloniaUI/Avalonia). [AtomUI.AgentDocs](https://github.com/AtomUI/AtomUI.AgentDocs) provides versioned API references for coding assistants.
 
+#### Community
+
+<div align="center">
+    <table>
+      <tr>
+        <th>Telegram</th>
+        <th>WhatsApp</th>
+        <th>WeChat Group</th>
+        <th>QQ Group</th>
+      </tr>
+      <tr>
+        <td><img src="resources/images/atomui-telegram.png" width="240" alt="Telegram QR code" /> </td>
+        <td><img src="resources/images/atomui-whatsapp.png" width="240" alt="WhatsApp QR code" /> </td>
+        <td><img src="resources/images/atomui-wechat.png" width="240" alt="WeChat Group QR code" /></td>
+        <td><img src="resources/images/atomui-qq.png" width="240" alt="QQ Group QR code" /></td>
+      </tr>
+    </table>
+</div>
+
 Found a missing step or a broken example? [Report a documentation issue](https://github.com/AtomUI/AtomUIProgrammingBible/issues) with the page link, package versions, and what you observed. To propose an edit, see [Contributing](CONTRIBUTING.md).
-
-<details>
-<summary>WeChat and QQ community channels</summary>
-
-<p align="center">
-  <a href="resources/images/qinware-wechatpress.png"><img src="resources/images/qinware-wechatpress.png" width="156" alt="WeChat official account" /></a><br />
-  WeChat official account
-</p>
-
-<p align="center">
-  <a href="resources/images/atomui-wechat.png"><img src="resources/images/atomui-wechat.png" width="156" alt="WeChat group" /></a><br />
-  WeChat group
-</p>
-
-<p align="center">
-  <a href="resources/images/atomui-qq.png"><img src="resources/images/atomui-qq.png" width="156" alt="QQ group" /></a><br />
-  QQ group
-</p>
-
-</details>
 
 Thanks to the authors, reviewers, and developers who test these examples and report what they find.
 
