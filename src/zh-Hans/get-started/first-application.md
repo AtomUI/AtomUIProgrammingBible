@@ -4,6 +4,8 @@ title: 第一个应用
 
 本章把安装验证窗口改成一张发货核对单。以示例订单 `ORD-1001`「办公耗材」为例，勾选一项，进度就增加一项。发现遗漏时可取消单项，点击「重新核对」可以清空整张核对单。做完后，你将有一个能在桌面运行的 AtomUI 应用，能用同一组状态更新文字、进度条和按钮。
 
+要先看完成效果，可以在手册仓库根目录执行 `dotnet run --project samples/AtomUIQuickStart -c Release`。自己动手时，保留安装验证工程，按 2.4 和 2.5 同时替换窗口的两份文件。[完整工程与核对步骤](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/AtomUIQuickStart)
+
 ## 2.1 开发环境
 
 本章示例使用 `.NET 10 SDK`、目标框架 `net10.0`、Avalonia `12.2.2` 和 AtomUI `6.4.0-preview.1` 的 Ant Design 取值包。从空目录开始时，先按安装指南装好模板和依赖。已有验证项目的读者可直接打开 `AtomUIQuickStart.csproj`。 [安装 Avalonia 和 AtomUI](./installation.md)

@@ -6,6 +6,8 @@ title: 穿梭选择
 
 给订单分配多个打包工位时，用穿梭选择把全部项分成待分配与已分配两边。平铺的工位清单用 `ListTransfer`，按区域组织的工位用 `TreeTransfer`。
 
+`TransferListView` 用 `TransferListItem` 呈现每行，`TransferTreeView` 用 `TransferTreeViewItem` 呈现各级节点。不可勾选的移除式列表行通过 `TransferRemoveItemButton` 发出移除请求。常规双向模式则先勾选、再用箭头移动。读取 `TransferSelectionChangedEventArgs` 时，快照还包含被过滤或翻页隐藏的勾选键。
+
 用 `ItemKey` 标识工位，代码中从 `AtomUI.Controls` 引入 `EntityKey`。先把所有工位交给控件，再用 `TargetKeys` 给出已经分配的键。示例中，两个控件各有独立的键集合，便于比较相同操作的结果。
 
 ```csharp

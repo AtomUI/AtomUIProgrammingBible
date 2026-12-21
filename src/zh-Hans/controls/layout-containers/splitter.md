@@ -6,6 +6,8 @@ title: 分割面板
 
 让用户拖动订单列表与详情之间的边界时，用 `AtomUI.Desktop.Controls.Splitter`。该控件的默认 `Orientation="Vertical"` 指分隔把手竖直，两个面板左右排列。`Horizontal` 则把面板排在上下。
 
+分割条上的 `AtomUI.Controls.Primitives.Thumb` 通过 `DragStarted`、`DragDelta` 和 `DragCompleted` 报告一次拖动。把手还能移动而面板不再缩小时，先读两侧面板的最小尺寸，再判断拖动是否失效。
+
 ```xml
 <atom:Splitter Orientation="Vertical" Height="160" HandleSize="12">
     <Border atom:Splitter.DefaultSize="220" atom:Splitter.MinSize="132"

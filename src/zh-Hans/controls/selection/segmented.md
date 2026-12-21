@@ -6,6 +6,8 @@ title: 分段选择
 
 在同一区域切换少量固定视图时，用 `Segmented`。以 `SelectedItem` 表示当前条件，或在顺序固定时读取 `SelectedIndex`。`SelectionChanged` 之后再更新内容区。自定义选中滑块时，背景用 `IndicatorBackground`，边线用 `IndicatorBorderBrush` 和 `IndicatorBorderThickness`，圆角用 `IndicatorCornerRadius`。需要调整阴影时用 `IndicatorBoxShadows`。清除本地值即可恢复主题。
 
+`SegmentedThumb` 绘制滑动的选中标记。连续切换两项时，业务视图跟随选中项更新，无需等待标记移动结束。
+
 ```xml
 <atom:Segmented x:Name="Views" SelectedIndex="0">
     <atom:SegmentedItem Content="Overview" />

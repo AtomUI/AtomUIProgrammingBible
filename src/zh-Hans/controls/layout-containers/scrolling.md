@@ -6,6 +6,8 @@ title: 滚动区域
 
 用 `AtomUI.Desktop.Controls.ScrollViewer` 将溢出内容放入固定视口，滚动条 `ScrollBar` 由容器模板连接到相应轴。嵌套场景中，分别读取内外两层的 `Extent`、`Viewport` 和 `Offset`，即可判断这一格滚轮移动了哪层。
 
+`ScrollBarThumb` 是滚动条中随偏移移动的把手。拖动内层把手时，观察内层偏移变化及外层位置。把手的移动距离与内容滚动距离采用不同的比例，保存阅读位置时使用滚动容器的 `Offset`。
+
 ```xml
 <atom:ScrollViewer x:Name="Outer" Height="270" VerticalScrollBarVisibility="Visible"
                    IsLiteMode="False">

@@ -6,6 +6,8 @@ title: 内容列表
 
 用 `ListView` 同时展示分组、行内详情和分页。示例从六条派送记录开始，按作业阶段分为 Packing 与 Dispatch，每页显示三条记录。用户可以点击标题或订单键所在的行内容选中记录，也可以通过行内复选框展开详情。
 
+自定义集合视图时，`IListCollectionView` 同时继承 `IPagedListCollectionView` 和 `IEditableListCollectionView`。前者按业务记录分页，后者把视图中的编辑位置映射回源记录。分组后从第二页修改一行，回到第一页再按业务键确认修改落在正确的记录上。
+
 在 AtomUI 6.4.0-preview.1 中，`ListView.PageIndex` 是从 0 开始的只读索引，无当前页时为 `-1`。示例显示的第 2 页对应索引 1。要跳到这一页，可操作分页器，也可调用集合视图的 `MoveToPage(1)`。 [6.4.0-preview.1 迁移指南](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/docs/releases/6.4.0-preview.1-api-changes.zh-CN.md#lists)
 
 ### 配置分组和分页

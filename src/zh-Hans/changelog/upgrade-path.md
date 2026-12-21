@@ -55,7 +55,7 @@ app.WithFontAlibabaSans().UseAtomUI(builder =>
 
 1. [第 36 章](../extensions-and-deployment/migration-and-compatibility.md)给出了旧文件备份、转换与恢复的步骤。当前示例的 After 目标是预览版。若目标为 6.3.3，按本节的历史依赖构建对应应用。转换练习只处理草稿。表格查询和伸缩布局在使用这些控件的应用中另验。
 2. 使用 After 的 `--migrate` 将旧文件转换到**新的文件名**。核对订单号与名称不变，`Dark` 和 `Compact` 分别进入外观和密度。重复执行同一个输出路径应拒绝覆盖。另有自定义主题 XML 时，按 6.3.0 的指南单独转换。
-3. 在消费项目目录执行 `dotnet restore`、`dotnet build -c Release --no-restore`。检查依赖变动后更新锁文件，再用部署目标的 RID 重新发布。按[订单查询](../order-workbench/order-query.md)切换筛选及分页，恢复初始查询，核对 ORD-1001 的行键和名称。
+3. 在消费项目目录执行 `dotnet restore`、`dotnet build -c Release --no-restore`。检查依赖变动后更新锁文件，再用部署目标的 RID 重新发布。参照[订单查询](../order-workbench/order-query.md)中的操作切换筛选及分页，恢复初始查询，核对 ORD-1001 的行键和名称。第 30 章代码面向 6.4 预览版。目标为 6.3.3 时，搜索按钮用 `SearchButtonText`，表格自动生成列用 `AutoGenerateColumns`。日期端点分别读写 `RangeStartSelectedDate` 和 `RangeEndSelectedDate`，不要直接复制预览版的 `SelectedRange` 与 `DateTimeRange`。
 4. 使用新程序保存更改，退出并重启后检查新版草稿。需要回退时停止写入，保留新文件，另复制旧备份供 Before 打开。升级后新增的业务改动应先核对并单独带回，避免丢失。
 
 ## 继续升到 6.3.5

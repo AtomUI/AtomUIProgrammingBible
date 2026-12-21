@@ -8,7 +8,7 @@ title: 布局与输入
 
 父布局测量时提供可用尺寸，子元素报告 `DesiredSize`。随后父布局按自身规则分配排列矩形，元素得到相对父元素的 `Bounds`。`DesiredSize`、排列结果和绘制可见区域可能不同。视口、裁剪与变换决定最终能在屏幕上看到多少。
 
-示例的 `LayoutView.axaml` 为外层滚动区提供有界的 `Grid` 星号行，为内层显式给出 `Height="180"`。内层接收 20 行，每个按钮高度 34 DIP，因此在这个示例中内容高度为 680 DIP。将内层改为 214 DIP 后，滚动到底时内层可见行增多，最大纵向偏移相应减少 34 DIP。 [Avalonia 布局系统](https://docs.avaloniaui.net/docs/layout)
+示例的 `LayoutView.axaml` 为外层滚动区提供有界的 `Grid` 星号行，为内层显式给出 `Height="180"`。内层接收 20 行，每个按钮高度 34 DIP，因此在这个示例中内容高度为 680 DIP。将内层改为 214 DIP 后，滚动到底时内层可见行增多，最大纵向偏移从 500 降至 466 DIP。完成对照后把高度改回 `Height="180"` 并重新运行，后面的读数都按 180 DIP 视口计算。 [Avalonia 布局系统](https://docs.avaloniaui.net/docs/layout)
 
 观察裁剪时，先记下布局给控件的范围，再查 `ClipToBounds`、显式 `Clip` 以及祖先的滚动视口。如果可见区域发生变化，保留原有高度和内容，只改一个限制重试。这样可以判断差异发生在测量、排列还是裁剪。
 
@@ -26,11 +26,15 @@ AtomUI 桌面滚动容器 `AtomUI.Desktop.Controls.ScrollViewer` 沿用 Avalonia
 
 两层都把 `VerticalScrollBarVisibility` 设为 `Visible` 以便观察。如果改变可用高度后内层内容可全部显示，先用 `Extent` 和 `Viewport` 判断是否仍有滚动距离。 [滚动容器源码](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Desktop.Controls/ScrollViewer/ScrollViewer.cs)
 
+### 模板中的内容视口
+
+在[展开与折叠](../controls/content-display/expand-and-collapse.md)中展开详情，再收起。默认 `Expander` 模板的 `PART_ContentViewport` 是 `AtomUI.Controls.Primitives.ContentViewport`。动画改变它在父布局中占用的空间，里面的内容仍按自然尺寸排列，超出部分默认被裁剪。旁边的内容会随之移动。要读列表滚到了哪里，仍从 `ScrollViewer` 读取 `Offset`。两者的用途不同。[展开模板](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Desktop.Controls/Expander/Themes/ExpanderTheme.axaml) · [ContentViewport 源码](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Controls/Primitives/ContentViewport.cs)
+
 ## 6.3 命中与路由
 
 在 `LayoutView.axaml` 的内层列表里，分别把指针移到同一行的左、中、右侧。可从 `TopLevel` 坐标查询命中的视觉元素，再沿视觉祖先确认它属于哪个按钮、视口和外层容器。具有非零布局尺寸的区域还可能被其他元素覆盖，或落在祖先裁剪之外。添加空白区域的交互时，为该表面显式设置背景。纯装饰内容可以用 `IsHitTestVisible="False"` 将命中留给表面本身。
 
-路由事件由注册时定义的路由策略分发。隧道阶段从根向目标，冒泡阶段从目标向上。控件可以将处理过的事件标记为 `Handled`。调试路由时，可以临时用 `AddHandler` 在外层观察已经处理的事件，记录 `e.Source` 和 `e.Handled`。
+路由事件由注册时定义的路由策略分发。隧道阶段从根向目标，冒泡阶段从目标向上。控件可以将处理过的事件标记为 `Handled`。调试路由时，可以临时用 `AddHandler` 在外层观察已经处理的事件，记录 `e.Source` 和 `e.Handled`。将片段插入 `LayoutView.axaml.cs` 的构造函数，在 IDE 中切换到 Debug 配置并启动调试。把指针放在内层按钮上滚动，在调试输出中找事件源和已处理标记。第 4 章的 Release 配置默认会省去 `Debug.WriteLine` 调用。
 
 ```csharp
 // LayoutView.InitializeComponent() 之后的临时观测。使用 Avalonia.Input 和 Avalonia.Interactivity。

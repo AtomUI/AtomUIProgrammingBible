@@ -6,6 +6,8 @@ title: 单选与选项按钮
 
 同一个订单只能选一种交付速度。希望显示单选圆点时用 `RadioButtonGroup` 和 `RadioButton`。需要并排的按钮形态时，用 `OptionButtonGroup` 和 `OptionButton`。
 
+`OptionButtonGroupChrome` 负责组合外框、分隔线和选中轮廓。替换组模板后如果选择值正确而轮廓消失，检查该构件是否仍在模板里。
+
 ```xml
 <atom:RadioButtonGroup x:Name="RadioChoices">
     <atom:RadioButton x:Name="StandardRadio" Content="Standard" />

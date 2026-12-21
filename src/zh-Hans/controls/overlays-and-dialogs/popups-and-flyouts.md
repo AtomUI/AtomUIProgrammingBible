@@ -6,6 +6,8 @@ title: 基础弹层
 
 给订单附加简短提示或输入入口时，先明确锚点、承载方式和焦点。示例一边用 `Popup` 直接管理这些行为，一边用 `FlyoutHost` 组合触发按钮和 `Flyout` 内容。
 
+`FlyoutPresenter` 在弹出层里承载 `Flyout` 的内容，继承 `ArrowDecoratedBox` 的外框。检查弹层边缘时，比较锚点和实际呈现器的边界，内容本身的宽度不包含全部外框。
+
 | 控件 | 用法 |
 | --- | --- |
 | `Popup` | 设置 `PlacementTarget`、`Placement` 与 `IsOpen`，由应用安排何时打开、怎样聚焦。 |

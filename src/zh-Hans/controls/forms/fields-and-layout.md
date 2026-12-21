@@ -6,6 +6,8 @@ title: 字段与布局
 
 把订单 `ORD-1001` 的名称和核对备注放进一张表单。每个 `FormItem` 用 `FieldName` 指定取值键，用 `LabelText` 指定可见标签。键使用稳定且唯一的名称，例如 `name` 和 `note`。即使界面切换语言，提交代码仍使用相同的键。
 
+扩展表单时，`AbstractForm` 按字段名汇总值并协调提交，`AbstractFormItem` 跟踪单个值控件并执行字段规则。排查某个值没有随表单提交时，先核对字段名和该项承载的值控件。
+
 ### 放置输入控件和操作区
 
 在 `MainView.axaml` 的根视图声明 `xmlns:atom="https://atomui.net"`，然后加入以下表单。`LineEdit` 可直接作为表单项的值控件。需要把短说明与输入框并排时，用 `FormItemDecorator` 包装输入框，将说明放进 `Extra`。装饰器会把取值、写值和校验转交给被包装的输入控件。

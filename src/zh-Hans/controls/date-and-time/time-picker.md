@@ -6,6 +6,8 @@ title: 时间选择器
 
 为当日提货选一个时刻时，用 `TimePicker`。需要指定可接单的起止时刻时，用 `RangeTimePicker`。单值 `SelectedTime` 为 `TimeOnly?`。区间 `SelectedRange` 为 `TimeRange?`，只有两端都存在才有值。要在用户只填了一端时保留草稿，分别读 `StartTime` 和 `EndTime`。
 
+`TimeViewCell` 是小时、分钟或秒列中的单个候选。选中某个单元格后先看候选时间，再按确认并读绑定值。列滚动到某个位置本身不能作为提交依据。
+
 ```xml
 <atom:TimePicker ClockIdentifier="HourClock24" MinuteIncrement="15"
                  IsConfirmationRequired="True" />

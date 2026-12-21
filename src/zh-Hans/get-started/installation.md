@@ -4,6 +4,9 @@ title: 安装 Avalonia 和 AtomUI
 
 从空目录创建一个 Avalonia 桌面应用，再给它装上 AtomUI 控件。先确认模板自带的窗口可以打开，最后点击窗口里的蓝色「验证 AtomUI」按钮，看到反馈文字改变。这样可以分别检验 .NET 环境、Avalonia 宿主和 AtomUI 的控件注册。
 
+> [!TIP]
+> 已解压离线手册并安装 .NET 10 SDK 时，先进入解压目录的 `samples`，执行 `dotnet run --project MigrationFrom5/After -c Release`，可用包内依赖直接检查安装验证窗口。再运行 `dotnet run --project AtomUIQuickStart -c Release` 进入核对单。下面从空目录建项的路线需要安装 Avalonia 模板并取得 NuGet 包。
+
 ## 1. 准备 .NET SDK
 
 本文使用 .NET 10 SDK，项目目标框架为 `net10.0`。从 .NET 下载页选择与你的系统和 CPU 架构对应的 **SDK**。Linux 可按下载页提供的发行版说明安装。安装后重新打开终端，运行下面的命令，确认 SDK 列表中有 `10.0`，当前目录使用的版本可构建 `net10.0` 项目。[.NET 10 SDK 下载](https://dotnet.microsoft.com/download/dotnet/10.0)
@@ -141,6 +144,8 @@ public partial class MainWindow : Window
 ![安装验证窗口中蓝色的 AtomUI 主按钮，以及点击后显示的确认文字](./images/installation-verified.webp)
 
 *macOS 桌面运行画面。按钮使用 Ant Design 的 DaybreakBlue 主题。*
+
+需要对照文件时，可运行[安装验证工程](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/MigrationFrom5)。在手册根目录执行 `dotnet run --project samples/MigrationFrom5/After -c Release`。`After` 引用同级 `Shared` 中的窗口和应用资源。按本页从模板建项时，这些文件直接位于项目根目录。
 
 ## 遇到安装问题时
 

@@ -64,4 +64,6 @@ public async Task<TreeItemLoadResult> LoadAsync(ITreeItemNode target, Cancellati
 
 输入查询词的自动完成由输入变化触发，状态跟随当前查询，较旧的响应不能替换新结果。树加载从展开动作开始，结果属于该父节点；选择器的本地过滤则在现有候选中筛选，提交值取决于用户选中的项目。 [自动完成](../text-and-numeric-input/auto-complete.md) · [组合框与选择器](../selection/combo-box-and-select.md)
 
+监听 `TreeItemLoaded` 时，从 `TreeViewItemLoadedEventArgs` 同时取得目标节点和加载结果。同一时间展开两条分支时，按事件携带的节点更新状态，不能假定当前选中项就是完成加载的节点。
+
 <case-preview version="release/6.0" library="AtomUIManualExamples" key="TreeView_LazySelection" height="465" source="true" />

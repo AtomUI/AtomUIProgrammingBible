@@ -54,4 +54,6 @@ Scope.PublishBreakpoint(Indicator.MediaBreakPoint);
 
 `RevealWidth` 和 `CompactRevealWidth` 比较的是面板自己得到的宽度。缩小时低于 160 就失去完整展示，恢复时需达到 176。`RestoreDelta` 只影响恢复时机。布局完成后读 `ContentState`，若需判断入口是否仍可见，还要看 `IsContentVisible`。焦点可能随内容隐藏时，把 `FocusFallback` 指向持续可用的控件。[分配规则](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Controls/AdaptiveLayout/AdaptiveLayout.cs) · [面板契约](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Controls/AdaptiveLayout/AdaptivePane.cs)
 
+在 C# 中，`GrowthRange` 的类型为 `PaneGrowthRange?`。`ContentState` 返回 `AdaptivePaneState`，在示例的三档宽度依次读到 `Expanded`、`Compact`、`Collapsed`。紧凑状态下宽度仍可能不足以容纳短入口，要同时检查 `IsContentVisible`。
+
 <case-preview version="release/6.0" library="AtomUIManualExamples" key="Layout_Responsive" height="498" source="true" />

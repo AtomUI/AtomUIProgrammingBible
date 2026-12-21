@@ -64,6 +64,13 @@ uv run tools/query_api.py --docs "$docs_dir" \
   info ProgressBar IsProgressInfoVisible --version 6.3.3
 ```
 
+使用本书离线包时，历史清单与知识包已放入上面的 `docs_dir`。在 `samples/AiAssistedDevelopment` 中可直接执行下列只读查询，跳过下载步骤。启动 MCP 服务还需安装下文的 Python SDK。
+
+```sh
+python3 tools/query_api.py --docs ../artifacts/ai-assisted-development/agentdocs-6.3.3 \
+  info ProgressBar IsProgressInfoVisible --version 6.3.3
+```
+
 结果应包含版本 `6.3.3`、包 `AtomUI.Desktop.Controls`、属性类型 `bool` 和 `read-write` 访问权限。使用已下载的知识包请求 `--version 6.4.0-preview.1` 时，CLI 返回非零退出码，并报告请求版本 `6.4.0-preview.1` 和资料版本 `6.3.3`。检查项目解析版本及 `--docs` 的目录，再重试。
 
 MCP 客户端以 `serve` 启动同一程序。以下是 Codex 的 stdio 配置示例。将参数中的路径替换为本机的绝对路径。若客户端的 `PATH` 中找不到 `uv`，将 `command` 指向它的实际可执行文件。[Codex MCP 配置](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) · [MCP Python SDK 1.26.0](https://pypi.org/project/mcp/1.26.0/)

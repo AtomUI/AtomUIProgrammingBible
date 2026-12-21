@@ -44,6 +44,30 @@ title: 卡片与分组框
 
 ![分组框中的标题居中，两个封签核对项位于同一边界内](./images/group-box-content.webp)
 
+### 对照网格布局与页签内容
+
+在 `MainView.axaml` 的同一个 `StackPanel` 中添加两张卡片。第一张让 `CardGridContent` 直接占据卡片正文，用 `CardGridItem` 的 `Row`、`Column` 和 `ColumnSpan` 定位。第二张用 `CardTabsContent` 承载两个 `TabItem`，用户切换的是同一张卡片的正文。
+
+```xml
+<atom:Card Header="Packing stations">
+    <atom:CardGridContent x:Name="Stations" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
+        <atom:CardGridItem Row="0" Column="0" Content="Dock B" />
+        <atom:CardGridItem Row="0" Column="1" Content="3 cartons" />
+        <atom:CardGridItem Row="1" Column="0" ColumnSpan="2" Content="Seal check required" />
+    </atom:CardGridContent>
+</atom:Card>
+<atom:Card>
+    <atom:CardTabsContent>
+        <atom:TabItem Header="Packing" Content="Pack three cartons at Dock B." />
+        <atom:TabItem Header="Dispatch" Content="Check the seal before handoff." />
+    </atom:CardTabsContent>
+</atom:Card>
+```
+
+点 **Grid and tabs**，上方两列起初等宽。点 **Change width**，事件处理器设置 `Stations.ColumnDefinitions = new ColumnDefinitions("2*,*")`。第一列变为第二列的两倍宽，下方封签提示仍横跨两列。点 **Dispatch**，只有下方卡片换成交接提示。再切回 Packing，确认上方列宽保持。通过 **Back to review** 返回审核界面。
+
+![上方卡片第一列占三分之二，封签提示横跨两列，下方卡片选中 Dispatch 并显示交接提示](./images/card-grid-and-tabs.webp)
+
 ### 在线操作
 
 点击 **Show notes** 展开说明，点击卡片底部的勾选图标并核对 **Review complete**。勾选 **Seal confirmed** 后点击 **Move group title**，观察标题移到中间，核对项继续保持勾选。

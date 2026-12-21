@@ -43,7 +43,7 @@ title: 动效与过渡
 
 ## 27.3 播放中断
 
-点击 **Play card fade** 后，趁卡片仍在淡出按 **Cancel fade**。结果为 `Cancelled`，卡片回到没有播放时的值。重播后点击 **Detach card**，该次请求以 `Detached` 收尾。点击 **Attach card**，核对卡片恢复为可用状态，并可再次播放。左侧浮层则能在退出期间切换到减少动效，提前完成正在等待的关闭。
+若沿用上一节的减少动效设置，先点 **Allow motion**，确认显示 `Motion: enabled`。点击 **Play card fade** 后，趁卡片仍在淡出按 **Cancel fade**。结果为 `Cancelled`，卡片回到没有播放时的值。重播后点击 **Detach card**，该次请求以 `Detached` 收尾。点击 **Attach card**，核对卡片恢复为可用状态，并可再次播放。左侧浮层则能在退出期间切换到减少动效，提前完成正在等待的关闭。
 
 ```csharp
 using AtomUI.Animations;

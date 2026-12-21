@@ -35,4 +35,4 @@ title: 附录 E　术语与版本
 
 - [预览版发行源码](https://github.com/AtomUI/AtomUI/tree/30eb16d1bfcbda37ad285b98356d87fb1c86ced3)与本轮维护线快照相同，对应 `v6.4.0-preview.1`。文中的旧版截图用于辨认操作和数据，外观以当前主题和宿主为准。旧平台实测在[附录 C](./platforms-and-hosts.md)注明版本。
 - [手册维护线](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0)保存 6.x 的滚动修订。本轮修改前的手册提交为 `88ec09463c7ac28bea33ffe870bf4bfcb915261a`。示例库同用 `release/6.0`，嵌入标记中的 `version` 指它的源码分支。
-- [5.x 手册](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/5.0/src/zh_CN/index.md)与[5.1.4 框架记录](https://github.com/AtomUI/AtomUI/blob/v5.1.4/CHANGELOG.md)用于查旧写法。核对变化时，从[6.0.0 的接入说明](../changelog/releases/6-0-0.md)开始。
+- [5.x 手册](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/5.0/src/zh_CN/index.md)与[5.1.4 框架记录](https://github.com/AtomUI/AtomUI/blob/v5.1.4/CHANGELOG.md)用于查旧写法。从 5.1.4 升到本书预览版可运行[迁移对照](../extensions-and-deployment/migration-and-compatibility.md#从-5x-迁移)。核对早期变化时，从[6.0.0 的接入说明](../changelog/releases/6-0-0.md)开始。

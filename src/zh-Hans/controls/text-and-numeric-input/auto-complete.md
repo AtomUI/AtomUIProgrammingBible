@@ -15,10 +15,20 @@ title: 自动完成
 在视图中为控件留出实际输入宽度，如下方案例在两列中让三个输入框各自铺满可用宽度。定义候选时可用 `AutoCompleteOption.Header` 提供显示名称，`Content` 提供确认后写入的文本。
 
 ```xml
-<atom:AutoComplete x:Name="Queued" HorizontalAlignment="Stretch"
-                   IsCompletionEnabled="False" QueryDelay="0:0:0"
-                   MinQueryLength="1" />
+<atom:CompactSpace HorizontalAlignment="Stretch">
+    <atom:CompactSpaceAddOn Content="Order" />
+    <atom:AutoComplete x:Name="Queued" atom:CompactSpace.ItemSize="1*"
+                       HorizontalAlignment="Stretch" IsCompletionEnabled="False"
+                       PopupHostMode="Overlay" PlaceholderText="Type p then a"
+                       QueryDelay="0:0:0" QueryTimeout="0:1:0" />
+</atom:CompactSpace>
 ```
+
+### 让候选列表与编辑区对齐
+
+把上方片段放到 `MainView.axaml` 的左列。`AutoComplete` 与 `AutoCompleteSearchEdit` 都继承了 `CompactSpaceAwareAutoComplete`，可以直接放入[紧凑组合](../layout-containers/spacing.md)。`Order` 前缀按内容占宽，编辑区拿走剩余宽度。输入时，检查焦点边框从前缀右侧开始，候选弹层的左右边缘与编辑区对齐。前缀本身不计入请求文本。
+
+候选弹层内的 `CandidateList` 用 `CandidateListItem` 呈现每个选项。用方向键移动高亮时先看当前项，再看下方的提交读数。按 Esc 可以关闭候选而保留已输入的前缀。
 
 ### 用乱序响应验证候选
 

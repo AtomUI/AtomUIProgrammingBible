@@ -6,6 +6,8 @@ title: 滑块与评分
 
 用户要在范围内调整优先级时，用桌面包的 `AtomUI.Desktop.Controls.Slider`。用星级评价时，使用 `Rate`，根据需要开启半星或只读展示。
 
+拖动时，`SliderThumb` 报告位移，`SliderTrack` 将指针位置与取值范围关联。核对拖动过程是否回写时，观察滑块的值和绑定源，避免从把手所在像素反推提交时机。
+
 ```xml
 <atom:Slider x:Name="Priority" Minimum="0" Maximum="100" Value="40"
              TickFrequency="20" IsSnapToTickEnabled="True" />

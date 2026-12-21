@@ -35,7 +35,7 @@ languages.ChangeLanguage(LanguageTags.EnGB);
 <TextBlock Text="{orders:OrderLangResource ShipDate}" />
 ```
 
-预览中先从 `en-US` 切到 `en-GB`，检查发货日期标签的覆盖与其余文案的回退。再切到 `zh-CN`，检查订单标题、导航和已打开备注的译文。选择目前已生效的语言会得到 `NoOp`；需要直接调用 API 时，可先从 `SupportedLanguages` 取得可选项。
+预览中先从 `en-US` 切到 `en-GB`，检查发货日期标签的覆盖与其余文案的回退。点 **Show details** 打开备注，保持浮层打开，再切到 `zh-CN`。核对订单标题和导航，备注中应显示「发货备注」和「请在 B 区核对封签。」。检查后关闭备注。选择目前已生效的语言会得到 `NoOp`；需要直接调用 API 时，可先从 `SupportedLanguages` 取得可选项。
 
 <case-preview version="release/6.0" library="AtomUIManualExamples" key="Localization_OrderLayout" height="490" source="true" />
 

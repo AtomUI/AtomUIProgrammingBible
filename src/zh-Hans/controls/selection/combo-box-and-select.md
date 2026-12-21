@@ -39,13 +39,13 @@ Picker.FilterValueSelector = Select.HeaderFilterPropertySelector;
 ```
 
 1. 两边都从 North dock 开始。在左边替换编辑文本为 `east`，观察候选只留 East dock，并比较 Text、Selected 和源项数。
-2. 按 Esc 关闭候选，检查仓库键仍为 `north`。重新筛选后选择 East dock，核对键变为 `east`。
+2. 按 Esc 关闭候选。左侧保留 `Text: east` 和 `Selected: none`，右侧仍为 `Selected: north`。重新筛选并点击 East dock 后，左侧的键才变为 `east`。
 3. 在右边打开选择器，先输入 `east`，再用退格键清空。比较可见候选，同时确认搜索文字与已选值分别显示。再次筛选并选定候选后，检查提交值与源项数。
 
-![组合框筛出 East dock，原选中的 north 和源集合数量仍保留](./images/combo-box-and-select-open.webp)
+![左侧组合框筛出 East dock，选中项已清空，右侧仍为 north，两边的源项数都是 3](./images/combo-box-and-select-open.webp)
 
 ![选择器显示搜索值与过滤过的候选，当前已提交值可单独读出](./images/select-filtered-result.webp)
 
-过滤只更新可见候选。需要边输入边向后端请求建议时，参见 [11.3 自动完成](../text-and-numeric-input/auto-complete.md)。层级节点按展开加载属于第 19.3 节的任务。 [过滤指南](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/docs/guides/control-infrastructure/filtering.md) · [ComboBox 源码](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Desktop.Controls/ComboBox/ComboBox.cs) · [Select 源码](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Desktop.Controls/Select/Select.cs)
+两边的源集合都保留三项。编辑 `ComboBox` 文本可能清除旧选择，按 Esc 只收起候选。`Select` 的搜索词与已选项分别保存，输入搜索词后仍需明确选择仓库。需要边输入边向后端请求建议时，参见 [11.3 自动完成](../text-and-numeric-input/auto-complete.md)。层级节点按展开加载属于第 19.3 节的任务。 [过滤指南](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/docs/guides/control-infrastructure/filtering.md) · [ComboBox 源码](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Desktop.Controls/ComboBox/ComboBox.cs) · [Select 源码](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Desktop.Controls/Select/Select.cs)
 
 <case-preview version="release/6.0" library="AtomUIManualExamples" key="Select_FilterAndCommit" height="460" source="true" />

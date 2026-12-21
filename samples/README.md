@@ -6,6 +6,8 @@
 
 | 示例 | 用途 |
 | --- | --- |
+| [AtomUIQuickStart](AtomUIQuickStart/README.md) | 第 2 章，逐项核对发货信息、取消勾选并重置进度。 |
+| [MigrationFrom5](MigrationFrom5/README.md) | 安装验证与第 36.1 节，对照 5.1.4 和 6.4.0-preview.1 的包引用和启动入口。 |
 | [ExistingApplication](ExistingApplication/README.md) | 第 3 章，在已有 Avalonia 发货核对单中接入 AtomUI。 |
 | [AiAssistedDevelopment](AiAssistedDevelopment/README.md) | 第 37 章，核对已还原版本和 AgentDocs，并经 CLI、MCP 与桌面操作验证进度窗口。 |
 | [ConversationUI](ConversationUI/README.md) | 第 38 章，以本地样本验证会话界面、流式滚动、取消和重试。 |

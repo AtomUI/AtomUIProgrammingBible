@@ -1,0 +1,18 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:atom="https://atomui.net"
+        x:Class="AtomUIQuickStart.MainWindow"
+        Title="AtomUI 安装验证"
+        Width="480"
+        Height="240">
+    <StackPanel Margin="32" Spacing="16" VerticalAlignment="Center">
+        <TextBlock Text="验证 AtomUI 安装" FontSize="24" FontWeight="SemiBold" />
+        <TextBlock x:Name="StatusText"
+                   Text="点击按钮确认控件可以使用。"
+                   TextWrapping="Wrap" />
+        <atom:Button Content="验证 AtomUI"
+                     ButtonType="Primary"
+                     HorizontalAlignment="Left"
+                     Click="OnVerifyClick" />
+    </StackPanel>
+</Window>

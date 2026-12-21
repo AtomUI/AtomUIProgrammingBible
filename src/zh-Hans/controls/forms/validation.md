@@ -39,7 +39,7 @@ title: 字段校验
 
 ### 条件字段隐藏后要不要校验
 
-订单选择「自提」会隐藏配送地址。`Form.ValidateScope` 默认为 `VisibleOnly`，隐藏地址通常不再阻止提交。若隐藏的订单号仍须检查，在那个 `FormItem` 上显式设置 `IsValidatedWhenHidden="True"`。反过来，选择 `ValidateScope="All"` 后，可以用 `IsValidatedWhenHidden="False"` 让隐藏地址退出校验。未设置单项值时才跟随表单范围。
+订单选择「自提」会隐藏配送地址。`Form.ValidateScope` 的类型为 `FormValidateScope`，默认值是 `VisibleOnly`，隐藏地址通常不再阻止提交。若隐藏的订单号仍须检查，在那个 `FormItem` 上显式设置 `IsValidatedWhenHidden="True"`。反过来，选择 `ValidateScope="All"` 后，可以用 `IsValidatedWhenHidden="False"` 让隐藏地址退出校验。未设置单项值时才跟随表单范围。隐藏项的命名值仍可能出现在提交快照中，需要排除时另行筛选。
 
 纯说明行把 `IsValueItem` 设为 `False`。切换自提和配送各提交一次，分别检查错误列表与提交字段。若应用还要删除失效的旧地址，应在组装请求时按配送方式处理。
 

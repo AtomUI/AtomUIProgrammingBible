@@ -29,4 +29,31 @@ Solar.CellTemplate = new FuncDataTemplate<CalendarCellContext>((cell, _) =>
 
 ![两个日历同时显示同一个月份的选中日，左侧日格带 Audit 标记，右侧带农历次级信息](./images/calendar-and-lunar-cells.webp)
 
+### 给跨月盘点标出起止日期
+
+用 `CalendarRangeBar` 给一段日期加上连续标记。将上方 `Solar` 的自闭合标签展开，在里面放入以下集合。`Presentation="Content"` 和 `Mode="Month"` 同时满足时才绘制范围条。起止日都算在内，日格里已有的 Audit 标记和当前选中日仍然独立。
+
+```xml
+<atom:Calendar.RangeBars>
+    <atom:CalendarRangeBar StartDate="2026-02-26" EndDate="2026-03-03"
+                           Label="Stocktake" Background="{atom:SharedTokenResource ColorPrimary}" />
+</atom:Calendar.RangeBars>
+```
+
+从两个日历均显示 2026 年 2 月的初始状态开始，查看左侧二月的 26–28 日以及下一行的 1–3 日。点 **Show March**，左侧选中 3 月 2 日，蓝色盘点条仍在 3 日结束，右侧保留原日期（初始为 2 月 17 日）。点 **Show February** 恢复 2 月 17 日。也可切到 Year 观察范围条隐藏，再切回 Month。
+
+![三月视图中蓝色盘点条覆盖一日至三日，选中二日，右边的农历日历仍显示二月](./images/calendar-march-stocktake.webp)
+
+按钮通过代码设置 `Solar.Value`。需要同时跟踪代码赋值和界面选日时，像 `MainView.axaml.cs` 一样观察属性变化，在 `ShowState` 里读取 `Solar.Value`。只订阅用户选日事件会错过按钮引起的赋值。
+
+```csharp
+Solar.PropertyChanged += (_, change) =>
+{
+    if (change.Property == AtomUI.Desktop.Controls.Calendar.ValueProperty)
+    {
+        ShowState();
+    }
+};
+```
+
 <case-preview version="release/6.0" library="AtomUIManualExamples" key="Calendar_Month" height="545" source="true" />

@@ -59,6 +59,8 @@ public static AppBuilder ConfigureAtomUI(AppBuilder builder) => builder.UseAtomU
 
 `UseAtomUI` 调用登记配置回调。普通桌面启动在平台服务就绪后运行该回调，随后生成的挂接入口在应用初始化早期提交 AtomUI 内核。Browser 等单线程运行时使用挂接时的同步路径。依赖应用资源或已打开窗口的工作放到相应的应用或视图生命周期。 [启动生命周期](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/docs/architecture/systems/startup/lifecycle.md)
 
+启用 Extras 时，`UseDesktopExtras()` 是 `ExtrasThemeManagerBuilderExtensions` 提供的扩展方法。若编译器找不到它，先检查 `AtomUI.Desktop.Controls.Extras` 包引用与 `using AtomUI.Desktop.Controls`，再检查桌面主包是否一并注册。
+
 ## 4.4 应用生命周期
 
 应用在 `App.cs` 的 `OnFrameworkInitializationCompleted()` 中接收宿主提供的生命周期。桌面端把窗口设为 `MainWindow`，单视图端把同一个 `LabView` 设为 `MainView`。要运行单视图分支，需要实际提供 `ISingleViewApplicationLifetime` 的入口，例如上游 Browser Gallery 的 `StartBrowserAppAsync`。本示例的启动命令使用桌面入口。 [Avalonia 应用生命周期](https://docs.avaloniaui.net/docs/fundamentals/application-lifetimes) · [AtomUI Browser Gallery](https://github.com/AtomUI/AtomUI/tree/v6.4.0-preview.1/controlgallery/AtomUIGallery.Browser)

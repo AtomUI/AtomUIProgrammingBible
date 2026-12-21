@@ -289,7 +289,7 @@
 | --- | --- | --- | --- | --- |
 | 8.3 `CompactSpaceAddOn` | 带前缀的输入组合 | 保持聚焦边框和相邻边角 | `Space_Compact` |  |
 | 8.3 `CompactSpaceFiller` | 在组合中给中间编辑区分配剩余宽度 | 缩窄后观察填充和裁剪 | `Space_Compact` |  |
-| 8.8 `ContentViewport` | 在受限区域呈现溢出的内容 | 对照视口大小与内容裁剪 | `ScrollViewer_NestedScroll` |  |
+| 6.2 `ContentViewport` | 展开详情时对照布局占位和内容裁剪 | 观察展开和收起时相邻内容的位置，滚动偏移另查 8.8 | `ExpanderCollapse_Toggle` |  |
 | 8.8 `ScrollBarThumb` | 观察滚动条把手及位置 | 通过拖动核对偏移与命中 | `ScrollViewer_NestedScroll` |  |
 | 9.5 `FloatButtonHost` | 把单个浮动操作放入宿主 | 核对位置与内容边界 | `FloatButton_Scroll` |  |
 | 9.5 `FloatButtonGroupHost` | 在宿主中显示一组操作 | 展开后执行其中一个动作并收起 | `FloatButton_Scroll` |  |
@@ -297,9 +297,9 @@
 | 10.1 `MenuItem` | 选择一条绑定命令的菜单项 | 键盘选中并展开子菜单 | `Menu_CommandPaths` |  |
 | 10.1 `MenuItemGroup` | 分组呈现两类操作 | 核对组标签与可选项的焦点顺序 | `Menu_CommandPaths` |  |
 | 10.1 `MenuSeparator` | 把两组动作视觉隔开 | 随菜单基础例验证不进入可执行项 | `Menu_CommandPaths` |  |
-| 10.2 `NavMenuGroup` | 为一组导航提供标题 | 对照组与普通节点在展开时的呈现 | `NavMenu_Path` |  |
-| 10.2 `NavMenuNode` | 绑定一个父节点和叶子项 | 核对选中键与展开路径 | `NavMenu_Path` |  |
-| 10.2 `NavMenuDivider` | 在导航数据中分隔组 | 随本页基础例 | `NavMenu_Path` |  |
+| 10.2 `NavGroup` | 为一组导航提供标题 | 对照组与普通节点在展开时的呈现 | `NavMenu_Path` |  |
+| 10.2 `NavNode` | 绑定一个父节点和叶子项 | 核对选中键与展开路径 | `NavMenu_Path` |  |
+| 10.2 `NavDivider` | 在导航数据中分隔组 | 随本页基础例 | `NavMenu_Path` |  |
 | 10.3 `BreadcrumbItem` | 定义并激活一个父级节点 | 在路径中区分当前项和返回入口 | `Breadcrumb_Path` |  |
 | 10.4 `StepsItem` | 定义一步的标题和内容 | 切换该步的当前、完成或异常状态 | `Steps_Status` |  |
 | 10.5 `TabItem` | 为内容页提供标题与正文 | 验证关闭后接替选中项 | `Tabs_Selection` |  |

@@ -6,6 +6,8 @@ title: 轮播
 
 把打单和交接说明分别放进 `CarouselPage`。`Carousel.SelectedIndex` 从 0 开始，读取业务对象时优先看 `SelectedItem`。自定义过渡可用 `PageTransitionOverride`。替换模板时保留 `PART_ItemsPresenter`，按 `IsPreviousButtonVisible` 和 `IsNextButtonVisible` 控制两端按钮。
 
+`CarouselNavButton` 是上一页和下一页按钮使用的图标按钮类型。检查边界行为时，从第一页后退、从末页前进，分别记录当前页与指示器，核对循环设置。
+
 ```xml
 <atom:Carousel x:Name="Slides" Height="200" IsShowNavButtons="True"
                IsInfinite="True" IsSwipeEnabled="True"

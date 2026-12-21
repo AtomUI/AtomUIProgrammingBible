@@ -96,7 +96,7 @@ title: 附录 B　控件索引
 | [12.3 开关](../controls/selection/toggle-switch.md) | ToggleSwitch | Desktop · `ToggleSwitch`<br>Controls · `SwitchKnob`、`SwitchTrack`、`ToggleSwitchContentPanel` |
 | [12.4 分段选择](../controls/selection/segmented.md) | Segmented | Desktop · `Segmented`、`SegmentedItem`<br>Controls · `SegmentedThumb` |
 | [12.5 组合框与选择器](../controls/selection/combo-box-and-select.md) | ComboBox · Select | Desktop · `ComboBox`、`Select`、`ComboBoxItem`、`SelectOption` |
-| [12.6 级联选择](../controls/selection/cascader.md) | Cascader | Desktop · `Cascader`、`CascaderView`、`CascaderViewItem` |
+| [12.6 级联选择](../controls/selection/cascader.md) | Cascader | Desktop · `Cascader`、`CascaderView`、`CascaderViewItem`、`CascaderOption`、`BindableCascaderOption` |
 | [12.7 树选择](../controls/selection/tree-select.md) | TreeSelect | Desktop · `TreeSelect` |
 | [12.8 穿梭选择](../controls/selection/transfer.md) | Transfer | Desktop · `ListTransfer`、`TreeTransfer`、`TransferListItem`、`TransferListView`、`TransferRemoveItemButton`、`TransferTreeView`、`TransferTreeViewItem`、`TransferSelectionChangedEventArgs` |
 
@@ -137,7 +137,7 @@ title: 附录 B　控件索引
 | --- | --- | --- |
 | [17.1 文本](../controls/text-and-images/text.md) | 见正文 | Desktop · `TextBlock`、`SelectableTextBlock`、`HighlightableTextBlock`、`HyperLinkTextBlock` |
 | [17.2 长文本](../controls/text-and-images/long-text.md) | 见正文 | Desktop · `MarqueeLabel`、`OverflowTip` |
-| [17.3 图标](../controls/text-and-images/icons.md) | Icon | Controls · `IconPresenter`、`IconTemplatePresenter`<br>Icons · `AntDesignIcon`、`AntDesignIconProvider` |
+| [17.3 图标](../controls/text-and-images/icons.md) | Icon | Controls · `IconPresenter`、`IconTemplate`、`IconTemplatePresenter`<br>Icons · `AntDesignIcon`、`AntDesignIconProvider` |
 | [17.4 异步图像](../controls/text-and-images/async-image.md) | ImagePreviewer | Controls · `AsyncImage` |
 | [17.5 图片预览](../controls/text-and-images/image-preview.md) | ImagePreviewer | Desktop · `ImagePreviewer`、`ImageGroupPreviewer`<br>Shared · `ImagePreviewItem`、`ImageSwitchMode` |
 | [17.6 头像](../controls/text-and-images/avatar.md) | Avatar | Controls · `Avatar`<br>Desktop · `AvatarGroup` |
@@ -149,14 +149,14 @@ title: 附录 B　控件索引
 | 主讲节 | Gallery | 类型与程序集 |
 | --- | --- | --- |
 | [18.1 卡片与分组框](../controls/content-display/card-and-group-box.md) | Card · GroupBox | Desktop · `Card`、`GroupBox`、`CardActionButton`、`CardGridContent`、`CardGridItem`、`CardMetaContent`、`CardTabsContent` |
-| [18.2 描述列表](../controls/content-display/descriptions.md) | Descriptions | Desktop · `Descriptions`、`DescriptionItem` |
+| [18.2 描述列表](../controls/content-display/descriptions.md) | Descriptions | Desktop · `Descriptions`、`DescriptionItem`、`DescriptionItems` |
 | [18.3 展开与折叠](../controls/content-display/expand-and-collapse.md) | Expander · Collapse | Desktop · `Expander`、`Collapse`、`CollapseItem` |
 | [18.4 标签](../controls/content-display/tag.md) | Tag | Desktop · `Tag`、`CheckableTag`、`CheckableTagGroup` |
 | [18.5 徽标](../controls/content-display/badge.md) | Badge | Desktop · `CountBadge`、`DotBadge`、`RibbonBadge` |
 | [18.6 统计值](../controls/content-display/statistic.md) | Statistic | Desktop · `Statistic`、`StatisticCountUp`、`TimerStatistic` |
 | [18.7 轮播](../controls/content-display/carousel.md) | Carousel | Desktop · `Carousel`、`CarouselPage`、`CarouselNavButton` |
 | [18.8 时间线](../controls/content-display/timeline.md) | Timeline | Desktop · `Timeline`、`TimelineItem` |
-| [18.9 边框动效](../controls/content-display/border-beam.md) | BorderBeam | Desktop · `BorderBeam`<br>Controls · `DashedBorder`、`PixelAlignedBorder` |
+| [18.9 边框动效](../controls/content-display/border-beam.md) | BorderBeam | Desktop · `BorderBeam`、`BorderBeamColorStop`<br>Controls · `DashedBorder`、`PixelAlignedBorder` |
 
 ## 列表与树
 
@@ -164,7 +164,7 @@ title: 附录 B　控件索引
 | --- | --- | --- |
 | [19.1 选择列表](../controls/lists-and-trees/list-box.md) | List | Desktop · `ListBox`、`ListBoxItem` |
 | [19.2 内容列表](../controls/lists-and-trees/list-view.md) | List | Desktop · `ListView`、`ListViewItem`<br>Shared · `IListCollectionView`、`IEditableListCollectionView`、`IPagedListCollectionView` |
-| [19.3 树视图](../controls/lists-and-trees/tree-view.md) | TreeView | Desktop · `TreeView`、`TreeViewItem`、`TreeViewItemDecoration`、`TreeViewItemLoadedEventArgs` |
+| [19.3 树视图](../controls/lists-and-trees/tree-view.md) | TreeView | Desktop · `TreeView`、`BindableTreeItemNode`、`TreeViewItem`、`TreeViewItemDecoration`、`TreeViewItemLoadedEventArgs` |
 | [19.4 树与浮层](../controls/lists-and-trees/floatable-tree-view.md) | TreeView | Desktop · `FloatableTreeView` |
 
 ## 数据表格
@@ -206,7 +206,7 @@ title: 附录 B　控件索引
 
 | 主讲节 | Gallery | 类型与程序集 |
 | --- | --- | --- |
-| [23.1 窗口与标题栏](../controls/desktop-windows/window-and-title-bar.md) | Window | Desktop · `Window`、`WindowTitleBar`、`WindowTitleBarButton`、`WindowTitleBarToggleButton` |
+| [23.1 窗口与标题栏](../controls/desktop-windows/window-and-title-bar.md) | Window | Desktop · `Window`、`WindowTitleBar`、`WindowTitleBarButton`、`WindowTitleBarToggleButton`、`MacStandardWindowButtons` |
 | [23.2 启动屏](../controls/desktop-windows/splash.md) | Splash | Controls · `Splash`、`SplashWindow`、`SplashDefaultTheme`、`SplashProgressBar` |
 | [23.3 ReactiveUI 窗口](../controls/desktop-windows/reactive-window.md) | Window | Desktop · `ReactiveWindow<TViewModel>` |
 
@@ -220,7 +220,7 @@ title: 附录 B　控件索引
 
 | 主讲节 | Gallery | 类型与程序集 |
 | --- | --- | --- |
-| [6.2 系列](../changelog/release-notes.md) | 见正文 | Controls · `ContentViewport` |
+| [6.2 视口与偏移](../fundamentals/layout-and-input.md#62-视口与偏移) | 见正文 | Controls · `ContentViewport` |
 
 ## 控件树与宿主
 

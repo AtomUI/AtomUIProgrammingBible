@@ -37,3 +37,5 @@ title: 行列栅格
 ![宽容器中的 24 列布局，订单摘要和操作同处一行](./images/responsive-grid-wide.webp)
 
 ![窄容器中的 24 列布局，订单摘要和操作分两行](./images/responsive-grid-narrow.webp)
+
+要在同一断点改变跨度和顺序，先把上例两列中的 `TextBlock` 改为可聚焦的 `atom:Button`，把原来的 `Text` 文案写到 `Content`。只将第一列的 `Xs="24"` 换成 `Xs="{atom:ColInfo Span=24, Order=2}"`。这里的 `ColInfo` 标记扩展生成 `GridColSize`，没有指定的成员沿用列上的设置。调窄后对照画面顺序与 Tab 顺序，避免只靠视觉排序表达操作次序。

@@ -69,7 +69,7 @@ public async Task<UploadResult> UploadAsync(
 
 先看批次读数 `Added: 3` 和 `Rejected: 3`。文件重试只增加一次传输尝试，不会把它作为新文件再次准入。
 
-1. 打开[共用在线案例](./file-selection-and-drop.md)，点击 **Add sample batch**。manifest.txt 完成，labels.txt 首次失败，notes.txt 停在 50%。
+1. 打开[共用在线案例](./file-selection-and-drop.md)。如果沿用上一节已经添加过文件的页面，先点 **Reset queue**。等队列清空后点击 **Add sample batch**。manifest.txt 完成，labels.txt 首次失败，notes.txt 停在 50%。
 2. 点击 labels.txt 右侧的重试图标。示例在同一个文件对象上读到成功状态，显示 `retry succeeded on the same item`。
 3. 点击 **Cancel notes**。示例调用 `CancelAsync(file)`，出现 `Cancelled: notes.txt`，文件仍在列表中。
 4. 把指针移到 notes.txt 行，点击移除图标。该行消失，`FileRemoved` 触发，读数改为 `Removed: notes.txt`。

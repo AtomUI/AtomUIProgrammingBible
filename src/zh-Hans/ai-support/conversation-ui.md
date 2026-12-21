@@ -60,6 +60,10 @@ await foreach (var chunk in DemoReplySource.ReadAsync(session.Title, request, re
 3. 输入一段草稿，切换到 **Inventory** 并发送默认问题。生成期间切回 **Dispatch**，检查草稿还在。再回盘点会话，确认回复已停止且没有混入发货内容。
 4. 点 **Reset**，两个会话回到各自的初始问答。下面的桌面练习通过输入「模拟失败」触发同一类错误。
 
+![Dispatch 会话在 Streaming 状态分段输出同一条清单，Stop 可用，已完成轮数仍为 1](./images/conversation-streaming.webp)
+
+*浏览器示例正在生成第二条清单项。Stop 会保留当前消息，只有完整结束才累计轮数。*
+
 <case-preview version="release/6.0" library="AtomUIManualExamples" key="AI_ConversationStream" height="502" source="true" />
 
 ## 38.4 停止生成、失败与重试
@@ -71,6 +75,10 @@ await foreach (var chunk in DemoReplySource.ReadAsync(session.Title, request, re
 | 发送任意问题，等出现第一段，再点「停止生成」 | 已有文字保留，显示「已停止生成」，可以输入并发送下一条。 |
 | 发送「模拟失败」并等候 | 收到开头和第一节后显示「样本流已中断，可以重试」，停止按钮禁用。 |
 | 点「重试」 | 从原请求的快照重新生成同一条助手消息。重试清空失败片段，完整回复后隐藏错误和重试入口。用户消息只占一条。 |
+
+![前一条回复已停止，当前请求在第一项后中断，Interrupted 与可用的 Retry 按钮同时出现](./images/conversation-retry.webp)
+
+*浏览器示例先停止一次，再点 Fail once。中断时仍为 1 轮。点 Retry 后对照同一个问题，检查清单完整显示四项且轮数变为 2。*
 
 ## 38.5 会话切换与上下文
 

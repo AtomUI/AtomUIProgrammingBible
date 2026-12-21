@@ -6,6 +6,8 @@ title: 分隔线
 
 在订单详情中用 `AtomUI.Desktop.Controls.Separator` 分隔段落。要在同一行分隔两个操作，用默认竖直的 `VerticalSeparator`。普通水平分隔可省略标题，有标题时再设置位置。
 
+带标题的分隔线由标题两侧的 `SeparatorRail` 分段绘制。移动标题时，两段长度会重新分配。只想调整标题位置时，从分隔线本身设置，避免给模板内的线段固定宽度。
+
 ```xml
 <atom:Separator />
 <atom:Separator Title="配送" TitlePosition="Center" />

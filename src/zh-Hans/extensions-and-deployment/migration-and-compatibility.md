@@ -2,13 +2,69 @@
 title: 迁移与兼容性
 ---
 
-本章把订单草稿应用从 AtomUI `6.2.15` 升到 `6.4.0-preview.1`。同一笔 `ORD-1001` 在旧版保存后，先把主题偏好转换到新文件，再用新版打开、保存和重启。最后用旧版发布物打开升级前的备份，确认回退后仍能工作。
+从 5.x 接入的读者先用同一个验证窗口迁移包和启动代码。已有 6.x 项目的读者可以直接从订单草稿开始。下面的连续练习把订单草稿应用从 AtomUI `6.2.15` 升到 `6.4.0-preview.1`。同一笔 `ORD-1001` 在旧版保存后，先把主题偏好转换到新文件，再用新版打开、保存和重启。最后用旧版发布物打开升级前的备份，确认回退后仍能工作。
 
-示例位于手册根目录的 `samples/MigrationAndCompatibility/`。两个工程共用窗口、保存流程和样本数据，分别引用各自版本的框架。下文命令从该示例目录执行。[完整示例](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/MigrationAndCompatibility)
+5.x 的两个对照工程在 `samples/MigrationFrom5/`。6.x 草稿示例位于手册根目录的 `samples/MigrationAndCompatibility/`。草稿示例的两个工程共用窗口、保存流程和样本数据，分别引用各自版本的框架。[完整示例](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/MigrationAndCompatibility)
 
 逐版的项目改动和验证顺序见[跨版本升级](../changelog/upgrade-path.md)，需要按旧 API 查找时可用[变更索引](../changelog/by-component.md)。
 
 ## 36.1 确定升级范围
+
+### 从 5.x 迁移
+
+先用独立的验证窗口对照主题和点击行为，保留原工程和数据，再逐个接入实际项目用到的可选包。以下练习选取 `AtomUI.Desktop.Controls` 5.1.4，目标为本书的 6.4.0-preview.1。两端都使用 `net10.0`。其他 5.x 项目先查自己的包版本和目标框架。若目标是首个 6.x 版本，使用[6.0.0 的启动方式](../changelog/releases/6-0-0.md)，该版仍在应用初始化时注册。
+
+从手册仓库根目录进入[迁移对照工程](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/MigrationFrom5)，运行旧版。记录点击结果后关闭窗口。保留原工程、可运行制品、配置和数据备份，迁移练习只使用合成数据。
+
+```sh
+cd samples/MigrationFrom5
+dotnet restore Before
+dotnet list Before/Before.csproj package --include-transitive
+dotnet run --project Before -c Release
+```
+
+| 文件 | 5.1.4 的起点 | 6.4.0-preview.1 的改动 |
+| --- | --- | --- |
+| 项目文件 | 桌面主包 5.1.4，Avalonia 11.3.10 | 将 Avalonia、Desktop、Fluent 和 Inter 对齐到 12.2.2。换成同版 Ant Design 桌面取值包和 Generator，移除旧版桌面包的直接引用。 |
+| `App.axaml.cs` | 加载 AXAML 后，在 `Initialize` 里调用 `this.UseAtomUI(builder => builder.UseDesktopControls())` | 保留 `partial` 类、资源加载和主窗口创建，移除旧注册及其 `using AtomUI.Theme`。 |
+| `Program.cs` | `AppBuilder.Configure<App>().UsePlatformDetect().WithInterFont()` | 在桌面宿主入口注册控件、语言与主题，见下方片段。 |
+| `Shared/MainWindow.axaml` | `xmlns:atom="https://atomui.net"`，主按钮绑定 `OnVerifyClick` | 本例沿用同一文件。旧工程如使用 CLR 命名空间，按[包与注册](../appendices/packages-and-registration.md)逐项核对。 |
+
+`After/After.csproj` 中的两项 AtomUI 引用如下。取值包会引入当前桌面主包，旧的中央版本声明也要一并检查。
+
+```xml
+<PackageReference Include="AtomUI.Desktop.Controls.Themes.AntDesign" Version="6.4.0-preview.1" />
+<PackageReference Include="AtomUI.Generator" Version="6.4.0-preview.1" PrivateAssets="all" />
+```
+
+`After/Program.cs` 的 `BuildAvaloniaApp` 使用以下调用链。命名空间与完整入口见[安装指南](../get-started/installation.md)。
+
+```csharp
+AppBuilder.Configure<App>()
+    .UseAtomUIPlatformDetect()
+    .WithAtomUIDefaultOptions()
+    .WithInterFont()
+    .UseAtomUI(builder =>
+    {
+        builder.UseDesktopControls();
+        builder.UseAntDesign(static ant => ant.WithDefaultTheme(AntDesignThemes.DaybreakBlue));
+    })
+    .LogToTrace();
+```
+
+在同一目录执行以下命令。核对依赖清单中桌面主包已切换至目标版本，运行后点击一次「验证 AtomUI」。两端初始文字都应为「点击按钮确认控件可以使用。」，随后都变成「已收到 AtomUI 按钮的点击事件。」如果应用能启动却没有预期样式，先核对取值包与语言注册。用到 DataGrid 或 ColorPicker 时，按[3.4 启用可选包](../get-started/existing-application.md)分别恢复依赖和注册，重建对应页面后逐一操作。
+
+```sh
+dotnet restore After
+dotnet list After/After.csproj package --include-transitive
+dotnet run --project After -c Release
+```
+
+若旧应用还保存主题算法或业务数据，先用副本验证转换和回退。下面的 JSON 结构只属于另一个草稿示例。旧版资料见[5.1.4 桌面包](https://www.nuget.org/packages/AtomUI.Desktop.Controls/5.1.4)与[应用初始化源码](https://github.com/AtomUI/AtomUI/blob/v5.1.4/src/AtomUI.Core/ApplicationExtensions.cs)。
+
+### 确定 6.x 应用的升级起点
+
+回到手册根目录，进入 `samples/MigrationAndCompatibility`。下文的 `Before` 和 `After` 均相对于这个目录。
 
 先从项目的包引用和已发布应用的 `.deps.json` 确定实际起点。同一个解决方案可能有桌面控件、DataGrid、字体和生成器等多个包。查看直接引用与传递引用，核对正在运行的版本，再逐版阅读起点到目标之间的迁移说明。示例固定了以下组合。
 

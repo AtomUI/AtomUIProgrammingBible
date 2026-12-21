@@ -24,7 +24,7 @@ title: 控件树与宿主
 
 `HostView.axaml` 中的按钮在逻辑内容里是一个实例。主题展开模板后，边框、内容呈现器和其他视觉部件才在视觉树里出现。同一张图会涉及三种关系。逻辑父级解释内容归属和作用域。视觉父级解释绘制、布局和命中。模板父级解释模板内的绑定如何找到拥有该模板的控件。
 
-如果要观察模板应用后的视觉结构，可以在本例按钮的 `TemplateApplied` 事件里记录直接视觉子元素。将下面片段加到 `HostView` 构造函数的 `InitializeComponent()` 之后，代码使用 `Avalonia.VisualTree` 的扩展方法。窗口显示后查看调试输出，模板改变并重新应用时会再次触发。
+如果要观察模板应用后的视觉结构，可以在本例按钮的 `TemplateApplied` 事件里记录直接视觉子元素。在 `HostView.axaml.cs` 中导入 `Avalonia.VisualTree`。把表达式形式的 `public HostView() => InitializeComponent();` 改成带花括号的构造函数，保留 `InitializeComponent();` 并紧接着添加以下代码。用 Debug 配置启动调试，切到控件树示例页后查看调试输出。模板改变并重新应用时事件会再次触发。Release 配置默认省去这些输出。
 
 ```csharp
 LocalButton.TemplateApplied += (_, _) =>
@@ -83,3 +83,5 @@ protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e
 ```
 
 先做一轮横拖，切换到「属性与绑定」，再返回重复同样动作。页面恢复交互，每次只对应一轮识别。对外部事件源订阅，使用同一发布者和处理器配对解除；对模板自身的部件订阅，在重新应用模板前解除旧部件。需要通知仍在进行的业务操作时，依约定先取消该工作，再释放资源。 [手势挂接句柄源码](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Controls/Input/Gestures/GestureAttachment.cs)
+
+移除带浮层的区域后，检查原宿主上是否还留有装饰或悬浮按钮。`ScopeAwareOverlayLayerPanel` 标记作用域，`ScopeAwareOverlayLayer` 承载该区域的悬浮内容，`ScopeAwareAdornerLayer` 将装饰绘制到目标上方。重挂到另一个区域时重新查找宿主，避免把原来的层保存在长寿命对象中。

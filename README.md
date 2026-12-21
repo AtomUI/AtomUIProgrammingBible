@@ -167,6 +167,8 @@ Expand a section to browse its chapters. The AI chapters follow Getting Started 
 <details>
 <summary><strong>Desktop samples</strong> · Source and run instructions</summary>
 
+- [AtomUIQuickStart](samples/AtomUIQuickStart/README.md) — Run the shipping checklist from Chapter 2.
+- [MigrationFrom5](samples/MigrationFrom5/README.md) — Compare startup and registration in 5.1.4 and 6.x with the same window.
 - [ExistingApplication](samples/ExistingApplication/README.md) — Compare a shipping checklist before and after adopting AtomUI.
 - [FrameworkPrinciples](samples/FrameworkPrinciples/README.md) — Experiment with binding, focus, nested scrolling, and popup hosts.
 - [LayoutSidebar](samples/LayoutSidebar/README.md) — Compare inline and overlay layouts.

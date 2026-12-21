@@ -6,6 +6,11 @@ title: 手册修订
 
 ## 2026-12-21
 
+- [第一个应用](../get-started/first-application.md)增加可独立运行的核对单工程。[迁移与兼容性](../extensions-and-deployment/migration-and-compatibility.md)用同一窗口对照 5.1.4 和 6.x 的包引用、注册与点击结果。
+- [控件索引](../appendices/control-index.md)修正内容视口的跳转。新增[分隔导航项](../controls/navigation/nav-menu.md)、[紧凑输入候选](../controls/text-and-numeric-input/auto-complete.md)、[切换级联路线](../controls/selection/cascader.md)、[跨月盘点](../controls/date-and-time/calendar.md)、[图像水印](../controls/text-and-images/qr-and-watermark.md)、[卡片网格与页签](../controls/content-display/card-and-group-box.md)、[动态字段](../controls/content-display/descriptions.md)及[标签骨架](../controls/loading-and-feedback/loading-and-skeleton.md)练习。
+- [组合框与选择器](../controls/selection/combo-box-and-select.md)区分撤回候选与保留选中值。[局部主题](../theming-and-localization/tokens-and-scoped-theming.md)和[动效](../theming-and-localization/motion-and-transitions.md)补充连续练习所需的恢复步骤。[跨版本升级](./upgrade-path.md)标出 6.3.3 和预览版的搜索、表格和日期属性差异。
+- [AI 会话](../ai-support/conversation-ui.md)增加流式生成、中断与重试入口两幅图。[启动工作台](../order-workbench/async-operations-and-feedback.md)区分第一页与总记录数。
+
 本轮以 [6.4.0-preview.1](./releases/6-4-0-preview-1.md) 为教程基线。桌面和 Browser 示例分别使用 .NET 10 和 11。新增[自适应面板](../controls/layout-containers/breakpoints.md)的宽度对照，统一[订单查询](../order-workbench/order-query.md)、[编辑](../order-workbench/order-editing.md)和[提交](../order-workbench/async-operations-and-feedback.md)的范围、抽屉和确认流程。[附录 E](../appendices/terms-and-versions.md)列出源码、历史材料与示例的版本边界。
 
 ## 2026-12-12

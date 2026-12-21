@@ -1,11 +1,13 @@
 # AtomUI 控件参考插图与演示覆盖表
 
-本表覆盖第 8–23 章的 90 节及定稿列出的 154 个类型或接口标识。每节指定基础外观或使用结果、需要说明的状态和读者可用的演示方式。原全书 44 张截图计划中只有 26 张服务于控件参考，主要覆盖若干控件样例。逐节拆开后，控件参考安排 **108 张新截图**，其中 88 节有自己的图，2 节引用能说明该节的同场景图。本轮控件范围以 [BASE-03](tasks/BASE-03.md) 对框架快照的盘点为准。
+本表覆盖第 8–23 章的 90 节及定稿列出的 154 个类型或接口标识。每节指定基础外观或使用结果、需要说明的状态和读者可用的演示方式。原全书 44 张截图计划中只有 26 张服务于控件参考，主要覆盖若干控件样例。首轮逐节拆开后，控件参考安排 **108 张新截图**，其中 88 节有自己的图，2 节引用能说明该节的同场景图。本轮控件范围以 [BASE-03](tasks/BASE-03.md) 对框架快照的盘点为准。
 
 - 每个面向应用且具有独立外观的公开控件，在主讲节有一张图或清楚标注的对照分区。共享一张图时，读者应能认出每个控件及有意义的差异，并能在阅读器正文宽度下读清。
 - 状态回写、确认、取消、焦点、溢出、滚动或宿主差异会影响用法时，补关键状态的截图、对照或本地操作记录。图给可见结果，脚本检验实际行为。接口、数据源、事件和工具类用可观察效果、代码或输出说明。
 - 下表文件在主讲页的 `images/` 中各交付一次。跨页优先链接主讲页和其图。发现本轮框架快照还有适用控件未归属时，将它分配到主讲节和相应取图场景，再验该项覆盖。
 - 演示列标记拟嵌入的 Browser key、共用主入口及桌面场景。每个控件的基础动作、进阶安排和必须桌面运行的部分，在 [逐控件演示规划](control-demo-plan.md) 单独登记。
+
+2026-12-21 修订保留原计划图，新增 8.9 自适应布局、12.6 配送路线切换、13.4 跨月盘点、18.1 网格与页签、18.2 承运商字段、21.1 标签加载完成态。现行控件参考共 114 张 WebP。23.3 引用 23.1 的窗口。交付结果见[全书记录](deliverables.md)。
 
 ## 本轮快照补充判据
 
@@ -39,7 +41,7 @@
 | 8.6 分割面板<br>`Splitter` | `splitter-before.webp`、`splitter-after.webp` | 拖动把手前后保留两面板、尺寸和最小边界。 | 在线候选 `Splitter_Resize` |
 | 8.7 侧栏<br>`SplitView` | `split-view-open.webp` | 展示侧栏已打开时的覆盖或留位范围。正文用状态表区分显示模式。 | `SplitView_Toggle` |
 | 8.8 滚动区域<br>`ScrollViewer`、`ScrollBar` | `nested-scroll-boundary.webp`、`nested-scroll-chained.webp` | 保留内外视口、滚动条和偏移读数。先看内层边界，再看继续滚动后的位置。 | 在线候选 `ScrollViewer_NestedScroll` |
-| 8.9 响应式断点<br>`MediaBreakPointIndicator` | 引用 8.1 | 引用 8.1 的同一组图，把 MediaBreakPointIndicator 放入示例并显示断点名称，代码注明容器宽度来源。 | 在线候选 `Layout_Responsive` |
+| 8.9 响应式断点<br>`MediaBreakPointIndicator` | `adaptive-compact.webp` | 联读 8.1 的同一组图，把 MediaBreakPointIndicator 放入示例并显示断点名称，代码注明容器宽度来源。 | 在线候选 `Layout_Responsive` |
 
 ## 9 按钮与命令
 
@@ -91,7 +93,7 @@
 | 12.3 开关<br>`ToggleSwitch` | `toggle-switch-states.webp` | 展示关闭、开启与处理中或禁用时的差异。 | 在线候选 `ToggleSwitch_States` |
 | 12.4 分段选择<br>`Segmented` | `segmented-view-selection.webp` | 同框展示当前分段及已切换的内容。 | 在线候选 `Segmented_Switch` |
 | 12.5 组合框与选择器<br>`ComboBox`、`Select` | `combo-box-and-select-open.webp`、`select-filtered-result.webp` | 对照两种控件的显示文本和候选，下图保留过滤条件与已选择值。 | 在线候选 `Select_FilterAndCommit` |
-| 12.6 级联选择<br>`Cascader`、`CascaderView` | `cascader-path-and-inline.webp` | 保留 Cascader 的层级路径，并标明 CascaderView 的内嵌方式。 | 在线候选 `Cascader_SelectPath` |
+| 12.6 级联选择<br>`Cascader`、`CascaderView` | `cascader-path-and-inline.webp`、`cascader-updated-route.webp` | 保留 Cascader 的层级路径，并标明 CascaderView 的内嵌方式。 | 在线候选 `Cascader_SelectPath` |
 | 12.7 树选择<br>`TreeSelect` | `tree-select-filter.webp` | 留下命中过滤条件的节点、父级路径和已提交值。 | 在线候选 `TreeSelect_Filter` |
 | 12.8 穿梭选择<br>`ListTransfer`、`TreeTransfer` | `list-and-tree-transfer-before.webp`、`list-and-tree-transfer-after.webp` | 选同一批数据并显示移动前后两边的列表与树结构，验证目标项的稳定键。 | 在线候选 `Transfer_MoveItems` |
 
@@ -104,7 +106,7 @@
 | 13.1 日期选择器<br>`DatePicker`、`RangeDatePicker` | `range-date-pending.webp`、`range-date-confirmed.webp` | 同一确认模式和起止日期，分别显示未确认候选、确认值及单日选择器的入口。 | 在线候选 `RangeDatePicker_Confirm` |
 | 13.2 内嵌日期面板<br>`DateViewer`、`RangeDateViewer` | `embedded-date-viewers.webp` | 标出单日和范围面板及其初始选择，同页说明无需弹层的使用方式。 | 在线候选 `DateViewer_Inline` |
 | 13.3 时间选择器<br>`TimePicker`、`RangeTimePicker` | `time-picker-intervals.webp` | 并列展示单时刻与范围选择，保留步进设置与显示格式。 | 在线候选 `TimePicker_Intervals` |
-| 13.4 日历<br>`Calendar`、`LunarCalendar` | `calendar-and-lunar-cells.webp` | 在同一月份比较日期单元格与农历文字，两者都标出当前选中日。 | 在线候选 `Calendar_Month` |
+| 13.4 日历<br>`Calendar`、`LunarCalendar` | `calendar-and-lunar-cells.webp`、`calendar-march-stocktake.webp` | 在同一月份比较日期单元格与农历文字，两者都标出当前选中日。 | 在线候选 `Calendar_Month` |
 
 ## 14 颜色选择
 
@@ -155,8 +157,8 @@
 
 | 节与公开标识 | 新图或引用 | 读者要看清什么 | 演示方式 |
 | --- | --- | --- | --- |
-| 18.1 卡片与分组框<br>`Card`、`GroupBox` | `card-header-and-actions.webp`、`group-box-content.webp` | 保留 Card 标题与操作区，并单独给 GroupBox 的标签和内容边界。 | 在线候选 `CardAndGroup_Content` |
-| 18.2 描述列表<br>`Descriptions` | `descriptions-field-layout.webp` | 给出相同字段的排列和标签对齐，保留值较长时的边界。 | 在线候选 `Descriptions_FieldLayout` |
+| 18.1 卡片与分组框<br>`Card`、`GroupBox` | `card-header-and-actions.webp`、`card-grid-and-tabs.webp`、`group-box-content.webp` | 保留 Card 标题与操作区，并单独给 GroupBox 的标签和内容边界。 | 在线候选 `CardAndGroup_Content` |
+| 18.2 描述列表<br>`Descriptions` | `descriptions-field-layout.webp`、`descriptions-carrier.webp` | 给出相同字段的排列和标签对齐，保留值较长时的边界。 | 在线候选 `Descriptions_FieldLayout` |
 | 18.3 展开与折叠<br>`Expander`、`Collapse` | `expander-and-collapse.webp` | 在同一数据上显示单个区域展开与分组面板的展开位置。 | 在线候选 `ExpanderCollapse_Toggle` |
 | 18.4 标签<br>`Tag`、`CheckableTag`、`CheckableTagGroup` | `tag-selected-removable.webp` | 区别普通标签、可选标签组和可关闭标签的状态。 | 在线候选 `Tag_Selection` |
 | 18.5 徽标<br>`CountBadge`、`DotBadge`、`RibbonBadge` | `badge-count-dot-ribbon.webp` | 同屏标记计数、状态点和缎带的锚定目标。 | 在线候选 `Badge_Targets` |
@@ -197,7 +199,7 @@
 
 | 节与公开标识 | 新图或引用 | 读者要看清什么 | 演示方式 |
 | --- | --- | --- | --- |
-| 21.1 加载与占位<br>`Spin`、`Skeleton` | `loading-and-skeleton.webp` | 同屏呈现加载遮罩或指示和骨架占位的适用区域。 | 在线候选 `LoadingAndSkeleton_State` |
+| 21.1 加载与占位<br>`Spin`、`Skeleton` | `loading-and-skeleton.webp`、`loading-confirmed.webp` | 同屏呈现加载遮罩或指示和骨架占位的适用区域。 | 在线候选 `LoadingAndSkeleton_State` |
 | 21.2 进度<br>`ProgressBar`、`StepsProgressBar`、`CircleProgress`、`DashboardProgress` | `progress-variants.webp` | 用同一值标出线性、分段、环形和仪表盘的区别。 | 在线候选 `Progress_Variants` |
 | 21.3 空状态与结果<br>`Empty`、`Result` | `query-empty-state.webp`、`operation-result.webp` | 分别显示有恢复入口的空结果与操作反馈控件。 | 在线候选 `EmptyAndResult_States` |
 | 21.4 页内警告<br>`Alert` | `alert-action-and-dismiss.webp` | 显示页内警告的动作、说明及关闭入口。 | 在线候选 `Alert_Actions` |

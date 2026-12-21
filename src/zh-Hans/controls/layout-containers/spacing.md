@@ -6,6 +6,8 @@ title: 间距与紧凑组合
 
 用 `AtomUI.Desktop.Controls.Space` 给相邻操作留间距，用 `CompactSpace` 将同一字段组的输入框做成连续边缘。示例上半部分有三个独立操作，下半部分用前缀和两个输入框拼出订单引用。
 
+排查宽度时还要看外层布局。`AdaptiveSpacingDockPanel` 会为可见的停靠项预留间距。隐藏侧边项后，先看剩余宽度是否变大，再检查紧凑组内星号列的分配。
+
 ```xml
 <atom:Space Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
     <atom:Button Content="预览" />

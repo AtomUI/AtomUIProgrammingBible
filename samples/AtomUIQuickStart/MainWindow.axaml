@@ -1,0 +1,33 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:atom="https://atomui.net"
+        x:Class="AtomUIQuickStart.MainWindow"
+        Title="发货核对单"
+        Width="640"
+        Height="400">
+    <ScrollViewer>
+        <StackPanel Margin="28" Spacing="18">
+            <StackPanel Spacing="4">
+                <TextBlock FontSize="24" FontWeight="SemiBold" Text="发货核对单" />
+                <TextBlock Text="ORD-1001 · 办公耗材" />
+            </StackPanel>
+
+            <StackPanel Spacing="12">
+                <atom:CheckBox x:Name="ContactCheck" Content="核对收件信息" />
+                <atom:CheckBox x:Name="QuantityCheck" Content="清点货品数量" />
+                <atom:CheckBox x:Name="WaybillCheck" Content="确认运单与订单相符" />
+            </StackPanel>
+
+            <atom:ProgressBar x:Name="ChecklistProgress" IsProgressInfoVisible="False" />
+
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock x:Name="ChecklistStatus" VerticalAlignment="Center" />
+                <atom:Button Grid.Column="1"
+                             x:Name="ResetButton"
+                             Content="重新核对"
+                             IsEnabled="False"
+                             Click="OnResetClick" />
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

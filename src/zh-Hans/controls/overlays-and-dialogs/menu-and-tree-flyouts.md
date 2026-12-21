@@ -36,4 +36,6 @@ Browser 示例沿用 `TreeViewFlyout` 的默认呈现器。这里保留折叠的
 
 点击 **Choose action**，用方向键定位并执行 **Print packing slip**，观察动作结果。点击 **Choose route**，展开 **Operations**，选中 **East dock**，核对写回的 `east`，再点 **Close route tree**，检查命令和路线都保留。
 
+`MenuFlyoutPresenter` 负责菜单项，`TreeViewFlyoutPresenter` 则基于 `FloatableTreeView` 承载树节点。自 6.3.5 起，Browser 可直接使用默认树呈现器。展开父节点后点叶节点，核对选择结果与关闭后的焦点。
+
 <case-preview version="release/6.0" library="AtomUIManualExamples" key="Flyout_MenuAndTree" height="454" source="true" />

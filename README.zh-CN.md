@@ -167,6 +167,8 @@ dotnet run -c Release
 <details>
 <summary><strong>桌面示例</strong> · 源码与运行说明</summary>
 
+- [AtomUIQuickStart](samples/AtomUIQuickStart/README.md) — 运行第 2 章的发货核对单。
+- [MigrationFrom5](samples/MigrationFrom5/README.md) — 用同一窗口对照 5.1.4 和 6.x 的启动与注册。
 - [ExistingApplication](samples/ExistingApplication/README.md) — 对照发货核对单接入 AtomUI 前后的变化。
 - [FrameworkPrinciples](samples/FrameworkPrinciples/README.md) — 试验绑定、焦点、嵌套滚动和弹层宿主。
 - [LayoutSidebar](samples/LayoutSidebar/README.md) — 比较侧栏留位和覆盖两种布局。
