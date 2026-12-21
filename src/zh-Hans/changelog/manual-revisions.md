@@ -2,30 +2,44 @@
 title: 手册修订
 ---
 
-这里按日期记录读者能看到的手册和示例修订。查框架的发布日期和 API 变更请看[发布记录](./release-notes.md)。
+这里记录正文、示例和图片的修订日期。核对产品版本、依赖和 API 变化，请看[发布记录](./release-notes.md)。
 
 ## 2026-12-21
 
-- [第一个应用](../get-started/first-application.md)增加可独立运行的核对单工程。[迁移与兼容性](../extensions-and-deployment/migration-and-compatibility.md)用同一窗口对照 5.1.4 和 6.x 的包引用、注册与点击结果。
-- [控件索引](../appendices/control-index.md)修正内容视口的跳转。新增[分隔导航项](../controls/navigation/nav-menu.md)、[紧凑输入候选](../controls/text-and-numeric-input/auto-complete.md)、[切换级联路线](../controls/selection/cascader.md)、[跨月盘点](../controls/date-and-time/calendar.md)、[图像水印](../controls/text-and-images/qr-and-watermark.md)、[卡片网格与页签](../controls/content-display/card-and-group-box.md)、[动态字段](../controls/content-display/descriptions.md)及[标签骨架](../controls/loading-and-feedback/loading-and-skeleton.md)练习。
-- [组合框与选择器](../controls/selection/combo-box-and-select.md)区分撤回候选与保留选中值。[局部主题](../theming-and-localization/tokens-and-scoped-theming.md)和[动效](../theming-and-localization/motion-and-transitions.md)补充连续练习所需的恢复步骤。[跨版本升级](./upgrade-path.md)标出 6.3.3 和预览版的搜索、表格和日期属性差异。
-- [AI 会话](../ai-support/conversation-ui.md)增加流式生成、中断与重试入口两幅图。[启动工作台](../order-workbench/async-operations-and-feedback.md)区分第一页与总记录数。
+**教程基线**　桌面和 Browser 示例对齐 [6.4.0-preview.1](./releases/6-4-0-preview-1.md) 与 Avalonia 12.2.2。桌面使用 .NET 10，Browser 使用 .NET 11。[附录 E](../appendices/terms-and-versions.md)列出版本边界。
 
-本轮以 [6.4.0-preview.1](./releases/6-4-0-preview-1.md) 为教程基线。桌面和 Browser 示例分别使用 .NET 10 和 11。新增[自适应面板](../controls/layout-containers/breakpoints.md)的宽度对照，统一[订单查询](../order-workbench/order-query.md)、[编辑](../order-workbench/order-editing.md)和[提交](../order-workbench/async-operations-and-feedback.md)的范围、抽屉和确认流程。[附录 E](../appendices/terms-and-versions.md)列出源码、历史材料与示例的版本边界。
+### 变更日志与升级示例
+
+- [发布记录](./release-notes.md)恢复原有横幅，按版本补充新特性、故障表现和升级动作。可从[旧名称](./by-component.md)查到具体替换，或从[跨版本升级](./upgrade-path.md)查主题转换、上传事件和框架目标。
+- [第一个应用](../get-started/first-application.md)附完整的发货核对单。[迁移与兼容性](../extensions-and-deployment/migration-and-compatibility.md)增加 5.1.4 与 6.x 的同窗口对照，和后面的草稿迁移分开操作。
+
+### 新增可操作的对照
+
+| 练习 | 可以观察什么 |
+| --- | --- |
+| [自适应面板](../controls/layout-containers/breakpoints.md)、[导航菜单](../controls/navigation/nav-menu.md) | 宽度变化时的紧凑入口、分隔线两侧的页面选择 |
+| [自动完成](../controls/text-and-numeric-input/auto-complete.md)、[级联选择](../controls/selection/cascader.md) | 紧凑输入框的候选位置、替换分支后重新选择 |
+| [日历](../controls/date-and-time/calendar.md)、[水印](../controls/text-and-images/qr-and-watermark.md) | 盘点范围跨月、文字和图像水印分区绘制 |
+| [卡片](../controls/content-display/card-and-group-box.md)、[描述列表](../controls/content-display/descriptions.md)、[加载与占位](../controls/loading-and-feedback/loading-and-skeleton.md) | 网格和页签、动态增删字段、加载完成后恢复同一组控件 |
+| [AI 会话](../ai-support/conversation-ui.md) | 补充生成中与失败后的两幅图，区分停止、重试和完整结束 |
+
+### 勘误
+
+- [控件索引](../appendices/control-index.md)中的 ContentViewport 现在指向第 6.2 节。[组合框与选择器](../controls/selection/combo-box-and-select.md)明确编辑文字后按 Esc，旧选择不会自动恢复。
+- [局部主题](../theming-and-localization/tokens-and-scoped-theming.md)、[动效](../theming-and-localization/motion-and-transitions.md)与[本地化](../theming-and-localization/localization.md)补上连续练习的起始状态。
+- [订单查询](../order-workbench/order-query.md)、[编辑](../order-workbench/order-editing.md)和[提交](../order-workbench/async-operations-and-feedback.md)统一了日期范围和抽屉流程。三笔订单分两页，第一页两笔。
 
 ## 2026-12-12
 
-- [升级路线](./upgrade-path.md)收录 6.0.0–6.3.5 的正式桌面包，补入可由 NuGet 核实的 6.0.4。新增[包与注册](../appendices/packages-and-registration.md)、[控件索引](../appendices/control-index.md)、[平台与宿主](../appendices/platforms-and-hosts.md)、[故障诊断](../appendices/troubleshooting.md)和[术语与版本](../appendices/terms-and-versions.md)。
-- [侧栏](../controls/layout-containers/split-view.md)和[验证码输入](../controls/text-and-numeric-input/otp-line-edit.md)增加 Browser 练习。[树与浮层](../controls/lists-and-trees/floatable-tree-view.md)使用默认树呈现器。
-- [上传任务](../controls/file-upload/upload-tasks.md)区分取消和移除。[表单校验](../controls/forms/validation.md)和[行编辑](../controls/data-grid/row-editing.md)补充从真实鼠标聚焦开始的键盘验证，避免旧输入混入新提交。
-- [开发 AI 会话界面](../ai-support/conversation-ui.md)补充本地模拟流式回复，覆盖停止、失败后重试和会话切换。示例无需模型服务。
+- [升级路线](./upgrade-path.md)补入早期正式版本与 6.0.4。新增[包与注册](../appendices/packages-and-registration.md)、[控件索引](../appendices/control-index.md)、[平台与宿主](../appendices/platforms-and-hosts.md)、[故障诊断](../appendices/troubleshooting.md)和[术语与版本](../appendices/terms-and-versions.md)。
+- [侧栏](../controls/layout-containers/split-view.md)、[验证码](../controls/text-and-numeric-input/otp-line-edit.md)增加 Browser 练习，[树与浮层](../controls/lists-and-trees/floatable-tree-view.md)改用默认树呈现器。
+- [上传任务](../controls/file-upload/upload-tasks.md)区分取消和移除。[表单校验](../controls/forms/validation.md)及[行编辑](../controls/data-grid/row-editing.md)从鼠标聚焦开始验证全选和退格。
+- [开发 AI 会话界面](../ai-support/conversation-ui.md)增加本地流式回复，无需模型服务。
 
 ## 2026-12-10
 
-- [布局容器](../controls/layout-containers/index.md)等在线示例统一英文默认字体为 Alibaba Sans，更新对应截图和[字体注册说明](../theming-and-localization/fonts-and-icons.md)。
-- [表单](../controls/forms/index.md)补充必填、长度校验和提交快照的区别，串联[订单编辑](../order-workbench/order-editing.md)中的抽屉与草稿。
+[布局容器](../controls/layout-containers/index.md)等 Browser 示例使用 Alibaba Sans 显示英文，见[字体注册](../theming-and-localization/fonts-and-icons.md)。[表单](../controls/forms/index.md)补充必填、长度与提交快照的区别，衔接[订单编辑](../order-workbench/order-editing.md)。
 
 ## 2026-12-09
 
-- [迁移与兼容性](../extensions-and-deployment/migration-and-compatibility.md)补入 6.2.15 至 6.3.3 的草稿转换、重启读回和旧版回退步骤。
-- [发布与裁剪](../extensions-and-deployment/deployment-and-trimming.md)增加 macOS arm64 上的自包含、裁剪和 NativeAOT 发布物对照。
+[迁移与兼容性](../extensions-and-deployment/migration-and-compatibility.md)最初用 6.2.15 与 6.3.3 演示草稿转换、重启和回退。当前 After 工程已更新到预览版。[发布与裁剪](../extensions-and-deployment/deployment-and-trimming.md)补充 macOS arm64 自包含、裁剪和 NativeAOT 制品对照。
