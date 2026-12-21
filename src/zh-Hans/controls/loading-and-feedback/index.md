@@ -2,9 +2,9 @@
 title: 加载与反馈
 ---
 
-在派送订单的流程中，读者需要知道当前在等待、能否继续、操作是否成功。加载和进度控件呈现处理中的状态，空状态、结果和警告呈现下一步可做的事，即时消息、通知与操作引导则将反馈送到合适的位置。
+提交派送单时，知道工作量就显示进度，无法预测耗时就显示等待状态。请求结束后，先区分「没有数据」和「操作失败」。需要用户处理的结果留在页面或通知里，简单的成功确认可以自动消失。
 
-本章用 `ORD-1001` 的派送工作流贯穿六节。示例使用 AtomUI 6.3.5、Avalonia 12.2.1 和 Ant Design 桌面取值。AXAML 使用 `xmlns:atom="https://atomui.net"`。 [启动与注册](../../fundamentals/startup-and-registration.md)
+本章用 `ORD-1001` 的派送工作流贯穿六节。示例使用 AtomUI 6.4.0-preview.1、Avalonia 12.2.2 和 Ant Design 桌面取值。AXAML 使用 `xmlns:atom="https://atomui.net"`。 [启动与注册](../../fundamentals/startup-and-registration.md)
 
 | 读者任务 | 对应小节 |
 | --- | --- |

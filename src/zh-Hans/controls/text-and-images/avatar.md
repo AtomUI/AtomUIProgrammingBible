@@ -14,10 +14,10 @@ title: 头像
 <atom:Avatar Size="48" Icon="{antdicons:AntDesignIconProvider UserOutlined}" />
 ```
 
-把 `MyApp` 换成应用实际的程序集名。用 `Size` 指定直径或边长，用 `Shape` 选择圆形或方形。组内尺寸和形状由 `AvatarGroup` 统一控制。
+把 `MyApp` 换成应用实际的程序集名。`Size` 直接指定直径或边长，设置它不会改写 `SizeType`，用 `Shape` 选择圆形或方形。组内尺寸和形状由 `AvatarGroup` 统一控制。`MaxVisibleCount` 限制可见数量，`OverflowBackground` 和 `OverflowForeground` 只影响溢出入口。点开浮层再核对隐藏成员。
 
 ```xml
-<atom:AvatarGroup Size="40" MaxDisplayCount="2" FoldAvatarFlyoutTriggerType="Click">
+<atom:AvatarGroup Size="40" MaxVisibleCount="2" OverflowTrigger="Click">
     <atom:Avatar Text="LC" />
     <atom:Avatar Text="MS" />
     <atom:Avatar Text="AJ" />
@@ -25,7 +25,7 @@ title: 头像
 </atom:AvatarGroup>
 ```
 
-两位成员直接显示，另外两位收在 `+2` 入口中。省略 `MaxDisplayCount` 时会显示所有成员。
+两位成员直接显示，另外两位收在 `+2` 入口中。省略 `MaxVisibleCount` 时会显示所有成员。
 
 ![图像、首字母、图标和缺图回退并列显示，头像组展开两位折叠成员](./images/avatar-types-and-group.webp)
 

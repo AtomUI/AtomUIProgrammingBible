@@ -1,6 +1,6 @@
 # 第 38 章 · 开发 AI 会话界面
 
-在本目录用 .NET SDK `10.0.403` 或同一功能区间的更高修补版本运行。示例使用 `net10.0`、Avalonia `12.2.1` 和 AtomUI `6.3.5`。回复由本地数据生成，构建所需的包来自 NuGet.org。
+在本目录用 .NET SDK `10.0.403` 或同一功能区间的更高修补版本运行。示例使用 `net10.0`、Avalonia `12.2.2` 和 AtomUI `6.4.0-preview.1`。回复由本地数据生成，构建所需的包来自 NuGet.org。
 
 ```sh
 dotnet build -c Release

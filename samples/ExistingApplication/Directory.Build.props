@@ -7,8 +7,8 @@
         <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     </PropertyGroup>
     <ItemGroup>
-        <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
-        <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+        <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
         <Compile Include="../Shared/*.cs" Link="Shared/%(Filename)%(Extension)" />
         <AvaloniaResource Include="../Shared/App.axaml" Link="App.axaml" />
     </ItemGroup>

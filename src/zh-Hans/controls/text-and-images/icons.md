@@ -4,7 +4,7 @@ title: 图标
 
 ## 17.3 图标
 
-`AtomUI.Icons.AntDesign` 提供 Ant Design 图标类型。示例用搜索图标 `SearchOutlined` 对照三种用法，尺寸和颜色取自同一组设置，便于核对不同入口的呈现。
+把同一个搜索符号放到工具栏和输入框时，可以共用一份 `IconTemplate`。每个位置创建自己的图标实例，避免把一个控件同时挂到两个父元素上。下面使用 `AtomUI.Icons.AntDesign` 的 `SearchOutlined`，将三种入口的颜色和尺寸设为相同值。
 
 | 入口 | 用法 |
 | --- | --- |

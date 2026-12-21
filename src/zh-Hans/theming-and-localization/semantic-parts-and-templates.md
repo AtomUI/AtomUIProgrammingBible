@@ -2,7 +2,7 @@
 title: 语义部件与模板
 ---
 
-订单工作台有两个 **Review order** 按钮。一个需要加粗并改成紫色，另一个继续作为参照。对照沿用 [9.1 按钮](../controls/buttons-and-commands/button.md) 的内容部件示例，再切换 Ant Design、Shadcn 和应用自定义模板，观察同一条部件样式在哪里生效。示例使用 AtomUI 6.3.5、Avalonia 12.2.1 和 Alibaba Sans 6.3.2。
+订单工作台有两个 **Review order** 按钮。一个需要加粗并改成紫色，另一个继续作为参照。对照沿用 [9.1 按钮](../controls/buttons-and-commands/button.md) 的内容部件示例，再切换 Ant Design、Shadcn 和应用自定义模板，观察同一条部件样式在哪里生效。示例使用 AtomUI 6.4.0-preview.1、Avalonia 12.2.2 和 Alibaba Sans 6.3.2。
 
 ## 26.1 定制方式
 
@@ -16,6 +16,8 @@ title: 语义部件与模板
 先确定改动落在哪一层。例如要改变所有主按钮的品牌色，应从主题取值入手；只想突出一个按钮的文字，则给这个实例加业务 class，再应用部件 Style。 [令牌与局部主题](./tokens-and-scoped-theming.md)
 
 ## 26.2 部件契约
+
+虚线按钮和普通按钮都使用 `AtomUI.Button.Template`，虚线效果用 `Variant="Dashed"`。自定义图标状态颜色时设置 `IconBrush`。切换变体后应再检查图标、文字和等待状态。
 
 `Button` 公开 `content` 和 `icon` 两个部件。内容部件的契约类型为 `ContentPresenter`，在默认 Ant Design 模板和 Shadcn 专用模板中都由 `semantic-content` 标记。两个模板可以有不同的外框和布局，同一条 `ButtonContentStyle` 仍命中当前实例实际使用的内容部件。
 

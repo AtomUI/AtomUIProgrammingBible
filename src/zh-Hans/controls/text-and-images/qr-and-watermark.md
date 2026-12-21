@@ -8,13 +8,13 @@ title: 二维码与水印
 
 ### 编码订单编号
 
-将 `QRCode.Value` 绑定到订单号。示例用白色背景留出空白边缘，并设置 `CornerRadius="0"` 保留定位图案的直角。改变输入后，二维码会按新值重绘。用 `Size` 调整图案尺寸，用 `EccLevel` 选择纠错级别。增加纠错冗余会使同一内容可能需要更多码元，最终展示应以实际扫码结果为准。
+将 `QRCode.Value` 绑定到订单号。示例用白色背景留出空白边缘，并设置 `CornerRadius="0"` 保留定位图案的直角。改变输入后，二维码会按新值重绘。用 `CodeBrush` 设码元画刷，`Size` 调整图案尺寸，用 `EccLevel` 选择纠错级别。嵌入标志时用 `IconBackground` 设置底色，清除 `IconSize` 可恢复自动尺寸，从 `EffectiveIconSize` 读取实际结果。增加纠错冗余会使同一内容可能需要更多码元，最终展示应以实际扫码结果为准。
 
 ```xml
 <atom:LineEdit x:Name="OrderNumber" Text="ORD-1001" />
 <Border Background="White" Padding="24" HorizontalAlignment="Left">
     <atom:QRCode Value="{Binding #OrderNumber.Text}" Size="126"
-                 Color="Black" CornerRadius="0" IsBordered="False" />
+                 CodeBrush="Black" CornerRadius="0" IsBordered="False" />
 </Border>
 ```
 

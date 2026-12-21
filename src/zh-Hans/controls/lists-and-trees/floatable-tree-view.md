@@ -10,7 +10,7 @@ title: 树与浮层
 
 从按钮处理程序调用 `flyout.ShowAt(Anchor)`，由 `Placement` 指定期望位置。浮动的树通过 `TreeViewFlyout` 关联浮层，`IsOpen` 随浮层开闭变化，也可监听 `Opened` 与 `Closed`。
 
-AtomUI 6.3.5 起，Browser 覆盖层可以使用默认的 `TreeViewFlyoutPresenter`。它继承 `FloatableTreeView`。示例将路线节点交给浮层的 `ItemsSource`，在 `RouteFlyout` 中调用基类创建呈现器，再设置选择和展开方式。重建呈现器前先解除旧树的订阅。 [默认呈现器源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/Flyouts/TreeViewFlyout.cs)
+AtomUI 6.3.5 起，Browser 覆盖层可以使用默认的 `TreeViewFlyoutPresenter`。它继承 `FloatableTreeView`。示例将路线节点交给浮层的 `ItemsSource`，在 `RouteFlyout` 中调用基类创建呈现器，再设置选择和展开方式。重建呈现器前先解除旧树的订阅。把上一次选中的站点键保存在页面模型里。再次打开时按键找新节点，不要持有已经关闭的行容器。 [默认呈现器源码](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Desktop.Controls/Flyouts/TreeViewFlyout.cs)
 
 ```csharp
 protected override Control CreatePresenter()

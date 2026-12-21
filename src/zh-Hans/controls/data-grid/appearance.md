@@ -4,7 +4,7 @@ title: 表格外观
 
 ## 20.8 表格外观
 
-在同一张表格上分别处理内容与外观。状态徽记由 `DataGridTemplateColumn.CellTemplate` 生成，表头背景和单元格文字由公开语义部件的样式指定。将样式限制在本例表格的类上，可让相邻表格继续取各自的主题值。
+同一张派送表里，状态标签要随订单内容更新，表头和单元格的外观要随主题更新。将标签放在 `DataGridTemplateColumn.CellTemplate` 中，将配色和字重交给表格的语义部件样式。把样式限制在指定类名下，切换样式时检查行键和状态值保持不变。
 
 ```xml
 <Style Selector="atom|DataGrid.accented">

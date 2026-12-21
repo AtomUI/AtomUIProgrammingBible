@@ -8,8 +8,8 @@ title: 基础弹层
 
 | 控件 | 用法 |
 | --- | --- |
-| `Popup` | 设置 `PlacementTarget`、`RequestedPlacement` 与 `IsOpen`，由应用安排何时打开、怎样聚焦。 |
-| `FlyoutHost` | 把宿主内容和它的 `Flyout` 组合起来。设置 `Trigger` 指定打开方式。 |
+| `Popup` | 设置 `PlacementTarget`、`Placement` 与 `IsOpen`，由应用安排何时打开、怎样聚焦。 |
+| `FlyoutHost` | 把宿主内容和它的 `Flyout` 组合起来。设置 `TriggerType` 指定打开方式。 |
 | `Flyout` | 通过 `Content` 提供浮层内容，也可用 `ShowAt(anchor)` 和 `Hide()` 显式控制。 |
 
 ### 给原始 Popup 指定焦点
@@ -19,7 +19,7 @@ title: 基础弹层
 ```xml
 <atom:Button x:Name="RawAnchor" Content="Open popup" Click="OpenPopup" />
 <atom:Popup x:Name="RawPopup" PlacementTarget="{Binding #RawAnchor}"
-            RequestedPlacement="BottomEdgeAlignedLeft"
+            Placement="BottomEdgeAlignedLeft"
             ShouldUseOverlayLayer="True" IsLightDismissEnabled="True">
     <atom:LineEdit x:Name="Note" Width="248" Text="Check seal" />
 </atom:Popup>
@@ -27,9 +27,9 @@ title: 基础弹层
 
 ### 将触发与内容组合
 
-当浮层内容随按钮打开时，使用 `FlyoutHost Trigger="Click"` 承载按钮，并把内容放在 `FlyoutHost.Flyout`。要展示箭头可设置 `IsArrowVisible`。内置呈现器负责组织常见浮层结构；自行绘制带箭头的容器时，可按需求使用 `ArrowDecoratedBox` 和 `ArrowIndicator`。
+当浮层内容随按钮打开时，使用 `FlyoutHost TriggerType="Click"` 承载按钮，并把内容放在 `FlyoutHost.Flyout`。要展示箭头可设置 `IsArrowVisible`。内置呈现器负责组织常见浮层结构；自行绘制带箭头的容器时，可按需求使用 `ArrowDecoratedBox` 和 `ArrowIndicator`。
 
-覆盖层由当前顶层的弹出层承载，定位需遵守宿主边界。原生 Popup 的屏幕边缘、裁剪和焦点由 macOS 原生场景另验。
+菜单、选择器或 `FlyoutHost` 用 `PopupHostMode` 选宿主，默认 `Overlay`。`Native` 请求独立弹窗，平台不支持时仍可回到覆盖层。原始 `Popup` 的 `PlacementStrategy` 单独控制定位算法，`Enhanced` 支持箭头偏移和翻转通知，`Native` 委托 Avalonia 定位。切换锚点时先等待 `Closed`，再开下一次浮层。原生 Popup 的屏幕边缘、裁剪和焦点由 macOS 原生场景另验。
 
 ![Popup 锚定在打开按钮下方，弹层中的备注输入框处于焦点状态](./images/popup-host-and-focus.webp)
 

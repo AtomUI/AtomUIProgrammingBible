@@ -16,7 +16,7 @@ title: 设计语言
 
 ## 24.2 启用设计语言
 
-本章 Browser 示例统一使用 AtomUI 6.3.5 的控件、生成工具和三种桌面取值包，配合 Avalonia 12.2.1 与 Alibaba Sans 6.3.2。选择三种语言共同发布的版本可使生成工具保持一致，并通过锁文件固定依赖。
+本章 Browser 示例统一使用 AtomUI 6.4.0-preview.1 的控件、生成工具和三种桌面取值包，配合 Avalonia 12.2.2 与 Alibaba Sans 6.3.2。选择三种语言共同发布的版本可使生成工具保持一致，并通过锁文件固定依赖。
 
 将以下入口接到 [已有的应用注册](../fundamentals/startup-and-registration.md)。调用 `UseDesktopControls()` 启用控件包，再登记可选的设计语言及每种语言的桌面取值。`WithInitialTheme(...)` 决定首次打开工作台时采用的选择。示例先显式选择 Ant Design 的语言默认主题、固定亮色和默认密度，方便逐项做对照。
 
@@ -88,6 +88,8 @@ if (result.Status is ThemeTransitionStatus.Committed or ThemeTransitionStatus.No
 
 在示例中选 **Daybreak Blue** 和 **Dark**，点击 **Save preference**。切换到另一个主题后点击 **Restore preference**，观察原主题、明暗和密度被恢复。浏览器允许该示例使用本地存储时，重新加载也会恢复上一次保存的偏好。存储受限时，可在当前页面保存和恢复。计数属于本次打开页面中的草稿。
 
+如果 `ThemeSelection` 携带种子回调，调用 `IThemeManager.ResolveSelection(selection)` 解析。静态解析适用于纯值配置。解析用于取得结果，真正切换界面仍需等待 `ApplyAsync`。自定义主题管理器也要实现此方法。
+
 应用可保存 `CurrentSelection` 中用户选择的语言标识、具名主题标识、风格、明暗策略和密度。恢复时使用稳定标识校验选项，避免用本地化显示名做键。启动时将有效偏好传给 `WithInitialTheme(...)`；应用已在运行时，可用相同选择调用 `ApplyAsync(...)`。遇到旧版本留下的不可用值时，回到应用有把握启用的默认选择。
 
 ## 24.4 明暗与密度
@@ -101,4 +103,4 @@ if (result.Status is ThemeTransitionStatus.Committed or ThemeTransitionStatus.No
 
 界面生成风格与密度选项时，从 `IThemeManager.Languages` 中读取所选语言的 `Styles` 和 `Densities`。具名主题也可以固定部分轴值，最终生效的明暗、风格和密度从 `CurrentTheme.Variant` 读取。需要在同一页面的特定区域覆盖主题或令牌时，可以在原主题之上应用控件范围内的设置。
 
-在 AtomUI 6.3.5，启动选择启用 `FollowSystemAppearance()` 时，框架会挂接平台明暗通知。从固定明暗启动、随后在运行中切换到跟随系统的示例，在视图加载时订阅 `PlatformSettings.ColorValuesChanged`，只在当前选择的 `FollowSystem` 为 `true` 时重新提交该选择，卸载时解除订阅。这样保存和恢复的始终是跟随系统的策略。
+先选 **Light**，再选 **System**，然后改变系统明暗。6.4.0-preview.1 的主题管理器会在运行时切换到跟随模式后接收平台变化。示例只订阅 `ThemeChanged` 来刷新读数，卸载时解除订阅。保存偏好时记录 `FollowSystem`，否则下次启动会固定到上次看到的颜色。

@@ -29,6 +29,15 @@
                     "path": "manual-revisions.md"
                 },
                 {
+                    "text": "6.4 预览版",
+                    "items": [
+                        {
+                            "text": "6.4.0-preview.1",
+                            "path": "releases/6-4-0-preview-1.md"
+                        }
+                    ]
+                },
+                {
                     "text": "6.3 系列",
                     "items": [
                         {

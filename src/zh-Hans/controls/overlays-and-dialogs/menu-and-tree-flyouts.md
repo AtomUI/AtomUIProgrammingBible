@@ -14,7 +14,7 @@ title: 菜单与树浮层
 _menu = new AtomUI.Desktop.Controls.MenuFlyout
 {
     Placement = PlacementMode.BottomEdgeAlignedLeft,
-    ShouldUseOverlayPopup = true
+    PopupHostMode = PopupHostMode.Overlay
 };
 _menu.Items.Add(CreateAction("Review manifest"));
 _menu.Items.Add(CreateAction("Print packing slip"));
@@ -29,6 +29,8 @@ _menu.Items.Add(CreateAction("Print packing slip"));
 Browser 示例沿用 `TreeViewFlyout` 的默认呈现器。这里保留折叠的 Operations，让用户先展开分支，再选择装货口。页面下方分别显示上次执行的命令和当前路线。 [树与浮层](../lists-and-trees/floatable-tree-view.md)
 
 ![打印装箱单命令已执行，路线树锚定在 Choose route 下方，选中的 East dock 对应 east](./images/menu-and-tree-flyout.webp)
+
+切换锚点后重新打开菜单，确认点击只执行一次。树浮层保存节点标识，菜单浮层保存命令参数，关闭之后都应解除对旧锚点的依赖。移除列表行时，先关闭这行打开的浮层。
 
 ### 在线操作
 

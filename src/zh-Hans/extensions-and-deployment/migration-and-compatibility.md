@@ -2,9 +2,9 @@
 title: 迁移与兼容性
 ---
 
-本章把订单草稿应用从 AtomUI `6.2.15` 升到 `6.3.3`。同一笔 `ORD-1001` 在旧版保存后，先把主题偏好转换到新文件，再用新版打开、保存和重启。最后用旧版发布物打开升级前的备份，确认回退后仍能工作。
+本章把订单草稿应用从 AtomUI `6.2.15` 升到 `6.4.0-preview.1`。同一笔 `ORD-1001` 在旧版保存后，先把主题偏好转换到新文件，再用新版打开、保存和重启。最后用旧版发布物打开升级前的备份，确认回退后仍能工作。
 
-示例位于手册根目录的 `samples/MigrationAndCompatibility/`。两个工程共用窗口、保存流程和样本数据，分别引用各自版本的框架。下文命令从该示例目录执行。[完整示例](https://github.com/AtomUI/AtomUIProgrammingBible/tree/9b475af813c3d07a3c995f2f1b8c47b0e93d9fca/samples/DraftSaveWorkbench/MigrationAndCompatibility)
+示例位于手册根目录的 `samples/MigrationAndCompatibility/`。两个工程共用窗口、保存流程和样本数据，分别引用各自版本的框架。下文命令从该示例目录执行。[完整示例](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/MigrationAndCompatibility)
 
 逐版的项目改动和验证顺序见[跨版本升级](../changelog/upgrade-path.md)，需要按旧 API 查找时可用[变更索引](../changelog/by-component.md)。
 
@@ -14,34 +14,37 @@ title: 迁移与兼容性
 
 | 检查项 | `Before` | `After` |
 | --- | --- | --- |
-| AtomUI | `6.2.15`，引用 `AtomUI.Desktop.Controls` | `6.3.3`，引用 `AtomUI.Desktop.Controls.Themes.AntDesign`，由它带入桌面控件和语言包 |
-| Avalonia Desktop | `12.1.6` | `12.2.1` |
-| AtomUI.Generator | `6.2.15` | `6.3.3` |
+| AtomUI | `6.2.15`，引用 `AtomUI.Desktop.Controls` | `6.4.0-preview.1`，引用 `AtomUI.Desktop.Controls.Themes.AntDesign`，由它带入桌面控件和语言包 |
+| Avalonia Desktop | `12.1.6` | `12.2.2` |
+| AtomUI.Generator | `6.2.15` | `6.4.0-preview.1` |
 | 应用主题偏好 | 草稿 JSON 中的 `algorithms` | 草稿 JSON 中的 `theme.appearance` 和 `theme.density` |
 
-两份工程都以 `net10.0` 为目标，在 macOS arm64 上使用 SDK `10.0.403` 和运行时 `10.0.14` 构建。应用自己保存订单号、名称与主题偏好。两种 JSON 格式是本例的业务文件约定。实际应用若把 AtomUI 主题 XML 单独存盘，需要另外核对该主题文件的版本与转换步骤。[旧版项目文件](https://github.com/AtomUI/AtomUIProgrammingBible/blob/9b475af813c3d07a3c995f2f1b8c47b0e93d9fca/samples/DraftSaveWorkbench/MigrationAndCompatibility/Before/Workbench.Migration.Before.csproj) · [新版项目文件](https://github.com/AtomUI/AtomUIProgrammingBible/blob/9b475af813c3d07a3c995f2f1b8c47b0e93d9fca/samples/DraftSaveWorkbench/MigrationAndCompatibility/After/Workbench.Migration.After.csproj) · [草稿样本](https://github.com/AtomUI/AtomUIProgrammingBible/blob/9b475af813c3d07a3c995f2f1b8c47b0e93d9fca/samples/DraftSaveWorkbench/MigrationAndCompatibility/Fixtures/draft-v1.json)
+两份工程都以 `net10.0` 为目标，在 macOS arm64 上使用 SDK `10.0.403` 和运行时 `10.0.14` 构建。应用自己保存订单号、名称与主题偏好。两种 JSON 格式是本例的业务文件约定。实际应用若把 AtomUI 主题 XML 单独存盘，需要另外核对该主题文件的版本与转换步骤。[旧版项目文件](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/MigrationAndCompatibility/Before/Workbench.Migration.Before.csproj) · [新版项目文件](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/MigrationAndCompatibility/After/Workbench.Migration.After.csproj) · [草稿样本](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/MigrationAndCompatibility/Fixtures/draft-v1.json)
 
 把旧版制品、当前依赖和原始数据放在可单独取回的位置。回验计划至少覆盖一条已经在旧版可用的业务路径。本例核对进入订单、显示实际主题、编辑并保存草稿和重新打开，并用同一套动作对照两个发布物。使用 DataGrid 或自定义主题的应用，还应从对应发行指南挑选会影响该业务路径的操作。
 
 ## 36.2 6.x 系列升级
 
-按版本顺序看影响，再把适用的修改合并到一次升级中。本例从 `6.2.15` 直接构建到 `6.3.3`，每个中间版本用于核对契约。
+按版本顺序看影响，再把适用的修改合并到一次升级中。本例从 `6.2.15` 直接构建到 `6.4.0-preview.1`，每个中间版本用于核对契约。
 
 | 跨过的版本 | 检查内容 | 本例行动 |
 | --- | --- | --- |
 | `6.3.0` | 控件包启用与设计语言取值分开。主题算法改为语言、明暗和密度等独立选择。 | 安装 Ant Design 桌面取值包，显式启用语言，并将旧偏好转换为明暗和密度。 [迁移指南](https://github.com/AtomUI/AtomUI/blob/v6.3.0/docs/releases/6.3.0-api-changes.zh-CN.md) |
-| `6.3.1` | Avalonia 升到 `12.2.0`。检查强类型 `FlexDirection`、AXAML 附加属性和其他受影响 API。 | 在目标工程直接对齐 `12.2.1`。使用 Flex 的应用同时核对 `Avalonia.Controls.FlexDirection` 与 `Flex.Grow`。 [迁移指南](https://github.com/AtomUI/AtomUI/blob/v6.3.1/docs/releases/6.3.1-api-changes.zh-CN.md) |
+| `6.3.1` | Avalonia 升到 `12.2.0`。检查强类型 `FlexDirection`、AXAML 附加属性和其他受影响 API。 | 在目标工程直接对齐 `12.2.2`。使用 Flex 的应用同时核对 `Avalonia.Controls.FlexDirection` 与 `Flex.Grow`。 [迁移指南](https://github.com/AtomUI/AtomUI/blob/v6.3.1/docs/releases/6.3.1-api-changes.zh-CN.md) |
 | `6.3.2` | 生成启动清单升级，语言专用隐式主题改为类型键。使用 Alibaba 字族的应用核对独立字体包与注册方法。 | 同步更新 Generator 和消费项目，重新生成启动登记。已有隐式主题、字体或翻译的项目按实际引用核对。 [迁移指南](https://github.com/AtomUI/AtomUI/blob/v6.3.2/docs/releases/6.3.2-api-changes.zh-CN.md) |
-| `6.3.3` | Avalonia `12.2.1`，生成登记类型标识随包版本变化。 | 同步还原、重建并发布。依赖旧生成登记的应用及自定义包要按目标版本重建。 [迁移指南](https://github.com/AtomUI/AtomUI/blob/v6.3.3/docs/releases/6.3.3-api-changes.zh-CN.md) |
+| `6.3.3` | Avalonia `12.2.1`，生成登记类型标识随包版本变化。 | 按目标包版本重新生成。 |
+| `6.3.4` | 原导航菜单分拆为侧栏与顶栏。 | 有旧菜单的页面按[导航菜单](../controls/navigation/nav-menu.md)选择宿主。 |
+| `6.3.5` | 上传队列、树加载与列表分页调整。 | 先查[稳定版变更](../changelog/releases/6-3-5.md)，再核对预览版动作。 |
+| `6.4.0-preview.1` | Avalonia `12.2.2`，主题键、输入、选择和弹层 API 变化。 | 用[迁移表](../changelog/releases/6-4-0-preview-1.md)检索旧名称。按最终版本重编扩展、应用和 AXAML。 |
 
-旧版从草稿读出已校验的 `algorithms`，创建主题配置，并在启用桌面控件时传入它。[旧版完整启动代码](https://github.com/AtomUI/AtomUIProgrammingBible/blob/9b475af813c3d07a3c995f2f1b8c47b0e93d9fca/samples/DraftSaveWorkbench/MigrationAndCompatibility/Before/Program.cs)
+旧版从草稿读出已校验的 `algorithms`，创建主题配置，并在启用桌面控件时传入它。[旧版完整启动代码](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/MigrationAndCompatibility/Before/Program.cs)
 
 ```csharp
 var algorithms = draft.Algorithms.Select(Enum.Parse<ThemeAlgorithm>).ToArray();
 var theme = new ThemeConfigBuilder().WithAlgorithms(algorithms).Build();
 ```
 
-新版先校验 JSON，再将明暗和密度映射到 `ThemeAppearance` 与 `DesignDensity` 的公共值。`DesignDensity` 是值类型，示例直接选择它的 `Default` 或 `Compact`。启动时用 `ThemeSelection` 应用这两个设置，并调用 `UseDesktopControls()` 和 `UseAntDesign(language => language.AddDesktopControls())`。[新版完整启动代码](https://github.com/AtomUI/AtomUIProgrammingBible/blob/9b475af813c3d07a3c995f2f1b8c47b0e93d9fca/samples/DraftSaveWorkbench/MigrationAndCompatibility/After/Program.cs)
+新版先校验 JSON，再将明暗和密度映射到 `ThemeAppearance` 与 `DesignDensity` 的公共值。`DesignDensity` 是值类型，示例直接选择它的 `Default` 或 `Compact`。启动时用 `ThemeSelection` 应用这两个设置，并调用 `UseDesktopControls()` 和 `UseAntDesign(language => language.AddDesktopControls())`。[新版完整启动代码](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/MigrationAndCompatibility/After/Program.cs)
 
 ```csharp
 var appearance = draft.Theme.Appearance == "Dark" ? ThemeAppearance.Dark : ThemeAppearance.Light;
@@ -51,7 +54,7 @@ var theme = ThemeSelection.Of<AntDesignLanguage>()
     .WithDensity(density);
 ```
 
-转换程序保留订单号和已保存名称，从旧算法列表提取明暗与密度，写出 `schemaVersion: 2` 的独立文件。`overwrite: false` 让转换对已存在的输出路径报错，便于识别那里的既有数据。[完整数据校验和转换代码](https://github.com/AtomUI/AtomUIProgrammingBible/blob/9b475af813c3d07a3c995f2f1b8c47b0e93d9fca/samples/DraftSaveWorkbench/MigrationAndCompatibility/Shared/DraftStore.cs)
+转换程序保留订单号和已保存名称，从旧算法列表提取明暗与密度，写出 `schemaVersion: 2` 的独立文件。`overwrite: false` 让转换对已存在的输出路径报错，便于识别那里的既有数据。[完整数据校验和转换代码](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/MigrationAndCompatibility/Shared/DraftStore.cs)
 
 ```csharp
 var original = ReadLegacy(oldFile);
@@ -65,9 +68,9 @@ Write(newFile, JsonSerializer.Serialize(converted, DraftJsonContext.Default.Draf
 > [!NOTE]
 > AtomUI 的主题 XML 有自己的 v1、v2 格式。应用如果携带旧 XML，先按 6.3.0 指南将它转换到独立的输出目录，再用新版启动验证实际主题。样例的 `--migrate` 处理订单草稿 JSON。
 
-### 6.3.5 的 Browser 升级
+### 6.4.0-preview.1 的 Browser 升级
 
-AtomUI 6.3.5 为 Browser 开放 `SplitView`、`OtpLineEdit` 和 `TreeViewFlyout` 的默认呈现器 `TreeViewFlyoutPresenter`。以非多线程的 `browser-wasm` 项目为例，保持 `Avalonia.Browser` 12.2.1，统一应用所用的 AtomUI 控件、取值包和生成器版本，再重新构建和发布。手册的在线示例已统一锁定 AtomUI 6.3.5。字体包使用独立版本，例如 Alibaba Sans 6.3.2。本章的迁移对照工程仍固定在 6.2.15 和 6.3.3，以便复现旧版草稿转换。 [6.3.5 发布记录](https://github.com/AtomUI/AtomUI/releases/tag/v6.3.5) · [Browser 宿主说明](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/gallery/platforms/browser-gallery-porting-notes.md)
+从 6.3.5 起，Browser 可使用 `SplitView`、`OtpLineEdit` 和 `TreeViewFlyout` 的默认呈现器 `TreeViewFlyoutPresenter`。以非多线程的 `browser-wasm` 项目为例，保持 `Avalonia.Browser` 12.2.2，统一应用所用的 AtomUI 控件、取值包和生成器版本，再重新构建和发布。手册的在线示例已统一锁定 AtomUI 6.4.0-preview.1。字体包使用独立版本，例如 Alibaba Sans 6.3.2。本章的迁移对照工程仍固定在 6.2.15 和 6.4.0-preview.1，以便复现旧版草稿转换。 [6.4.0-preview.1 发布记录](https://github.com/AtomUI/AtomUI/releases/tag/v6.4.0-preview.1) · [Browser 宿主说明](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/docs/gallery/platforms/browser-gallery-porting-notes.md)
 
 | 检查项 | 升级后如何验证 |
 | --- | --- |
@@ -75,18 +78,18 @@ AtomUI 6.3.5 为 Browser 开放 `SplitView`、`OtpLineEdit` 和 `TreeViewFlyout`
 | 普通文本与验证码 | 用目标浏览器的输入法提交合成文本，检查普通输入框和字符模式验证码只接收一次提交。数字模式再核对分格、过滤与 `Completed`。网页剪贴板行为受实际浏览器和页面权限约束。 [验证码输入](../controls/text-and-numeric-input/otp-line-edit.md) |
 | 树浮层 | 保留 Browser 覆盖层，使用默认 `TreeViewFlyoutPresenter`，打开后实际点击展开器并选择叶节点。为 6.3.4 自建的呈现器如承载额外布局，按应用需要迁移。 [树与浮层](../controls/lists-and-trees/floatable-tree-view.md) |
 
-`AtomUI.Native` 的构建资产会为这组 Browser 条件登记 `AtomUI.Native.lib.module.js`。如果应用原先手工安装了同类输入初始化器，升级时移除重复登记。部署同一次发布生成的整套静态资源，再确认入口、脚本和 WASM 都来自该构建。原生 `Window`、`WindowTitleBar`、系统窗口装饰、独立启动窗和独立窗口式弹层继续按对应桌面宿主验证。 [6.3.5 迁移指南](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/releases/6.3.5-api-changes.zh-CN.md) · [控件树与宿主](../fundamentals/control-tree-and-hosts.md)
+`AtomUI.Native` 的构建资产会为这组 Browser 条件登记 `AtomUI.Native.lib.module.js`。如果应用原先手工安装了同类输入初始化器，升级时移除重复登记。部署同一次发布生成的整套静态资源，再确认入口、脚本和 WASM 都来自该构建。原生 `Window`、`WindowTitleBar`、系统窗口装饰、独立启动窗和独立窗口式弹层继续按对应桌面宿主验证。 [6.4.0-preview.1 迁移指南](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/docs/releases/6.4.0-preview.1-api-changes.zh-CN.md) · [控件树与宿主](../fundamentals/control-tree-and-hosts.md)
 
-若应用同时使用下列功能，先核对 6.3.5 的接口和行为，再重建编译型 AXAML、生成登记和运行制品。
+若应用同时使用下列功能，先核对 6.4.0-preview.1 的接口和行为，再重建编译型 AXAML、生成登记和运行制品。
 
 | 功能 | 升级时需核对 |
 | --- | --- |
-| Upload | 文件集合改为只读。录入文件用 `AddFilesAsync`，准入用 `AdmissionPolicy`，传输改为 `IUploadTransport`，相应更新状态和事件。 |
+| Upload | 文件集合改为只读。录入文件用 `AddFilesAsync`，等待准入结果并检查 `AcceptedFiles` 和 `RejectedItems`，传输改为 `IUploadTransport`，上传后单独检查 `UploadAttemptResult.Status`。 |
 | TreeView、Select、TreeSelect | 加载完成以 `Node` 识别数据，`Target` 容器可为空。使用 `OptionsLoader` 时，等待新一轮加载和浮层打开，再访问候选项。 |
 | ListView、ListBox | `ListView.PageIndex` 为零基、只读，无当前页时为 `-1`。通过分页器或视图方法换页。按新契约配置共享视图、过滤、分组和行回收。 |
 | Transfer、Form、文本输入 | 通过 `SourceSelectedKeys` 和 `TargetSelectedKeys` 读取两侧最终勾选键。显式引用属性所有者时，检查 `AbstractForm`、`AbstractFormItem` 和 `AbstractTextInput`。整体赋值也会执行 `MaxLength`，可用 `EffectiveMaxLength` 核对有效上限。 |
 
-完整 API 对照和重建要求以对应的发行指南为准。 [6.3.5 更新日志](https://github.com/AtomUI/AtomUI/blob/v6.3.5/CHANGELOG.zh-CN.md#635) · [6.3.5 API 迁移表](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/releases/6.3.5-api-changes.zh-CN.md)
+完整 API 对照和重建要求以对应的发行指南为准。 [6.4.0-preview.1 更新日志](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/CHANGELOG.zh-CN.md#640-preview1) · [6.4.0-preview.1 API 迁移表](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/docs/releases/6.4.0-preview.1-api-changes.zh-CN.md)
 
 ## 36.3 验证与回退
 
@@ -99,7 +102,7 @@ dotnet publish After -c Release -r osx-arm64 --self-contained true \
   -p:RuntimeFrameworkVersion=10.0.14 -o ../artifacts/migration/osx-arm64/After
 ```
 
-从发布目录启动旧版，使用样本的工作副本。把订单名称改为「办公耗材（基线）」，将焦点移到「保存」并按空格。看到 `已保存：办公耗材（基线）` 与 `实际主题：Dark / Compact` 后关闭窗口。[完整共用窗口](https://github.com/AtomUI/AtomUIProgrammingBible/blob/9b475af813c3d07a3c995f2f1b8c47b0e93d9fca/samples/DraftSaveWorkbench/MigrationAndCompatibility/Shared/DraftWindow.cs)
+从发布目录启动旧版，使用样本的工作副本。把订单名称改为「办公耗材（基线）」，将焦点移到「保存」并按空格。看到 `已保存：办公耗材（基线）` 与 `实际主题：Dark / Compact` 后关闭窗口。[完整共用窗口](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/MigrationAndCompatibility/Shared/DraftWindow.cs)
 
 ```sh
 publish_root=$(cd ../artifacts/migration/osx-arm64 && pwd)

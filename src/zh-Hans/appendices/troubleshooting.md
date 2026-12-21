@@ -8,6 +8,7 @@ title: 附录 D　故障诊断
 
 | 症状 | 先查什么 | 修改与回验 |
 | --- | --- | --- |
+| 升级后出现 `AVLN2000`，提示无法解析属性 | 先看报错元素的完整类型。`Select` 使用 `IsSearchEnabled`，可编辑 `ComboBox` 仍使用 `IsFilterEnabled`。 | 按[迁移表](../changelog/releases/6-4-0-preview-1.md)检查旧成员及其所属类型。同步修正样式、绑定和代码隐藏，重新编译引用该视图的应用。 |
 | AXAML 不能解析类型 | 查看第一条编译错误，检查根元素、命名空间和类型所在的程序集。 | 按[附录 B](./control-index.md)查当前类型名，核对 `xmlns:atom="https://atomui.net"`。编译含该控件的最小视图，再恢复原模板。 |
 | 按钮正常，表格没有预期外观 | 确认引用了对应语言的 DataGrid 取值包。 | 同时调用 `UseDesktopDataGrid()` 与 `AddDesktopDataGrid()`。用同一数据源切换主题，核对表头与单元格。见 [20.1 基础表格](../controls/data-grid/basic.md)。 |
 | 启动报告未启用设计语言 | 从 `Program.cs` 跟到实际执行的 `UseAtomUI` 回调。 | 在控件注册后启用一种设计语言，使用 [24.2 启用设计语言](../theming-and-localization/design-languages.md) 的配对入口。冷启动时无需先切换主题即可显示主窗口。 |
@@ -24,7 +25,7 @@ title: 附录 D　故障诊断
 
 先用鼠标点到名称文字，按 Command+A（Windows 使用 Ctrl+A），再按 Backspace。分别记录画布里的文字、`LineEdit.Text`、本轮校验结果和 `Submitted` 提供的值。浏览器隐藏输入元素清空并不能证明托管控件完成了删除。
 
-在 6.3.5 的相关模板中，焦点可能落到 `PART_AddOnDecoratedBox`。此时事件来源是装饰框，编辑器会跳过按键。核对 `FocusManager.GetFocusedElement()` 和 `KeyDown` 的 `Source`。让装饰框不可聚焦，保留编辑器和可交互附件各自的按键处理。参照 [16.1 字段与布局](../controls/forms/fields-and-layout.md) 的示例样式。在 [20.5 行编辑](../controls/data-grid/row-editing.md) 中，名称单元格也使用同一类输入框。重新执行原操作，首次空名称提交应触发校验失败，修改后再保存才能更新结果。
+预览版的 `LineEdit` 模板已把装饰容器设为不可聚焦。若自定义模板仍把焦点留在 `PART_AddOnDecoratedBox`，检查 `FocusManager.GetFocusedElement()` 和 `KeyDown` 的 `Source`，再对照原模板中装饰框和可交互附件的 `Focusable`。分别在[表单](../controls/forms/fields-and-layout.md)和[表格编辑器](../controls/data-grid/row-editing.md)中提交空名称并修正。
 
 ## 开发版正常，裁剪后启动或操作失败
 

@@ -40,7 +40,7 @@
       </g>
     </g>
     <g text-anchor="middle" font-size="19">
-      <text x="228" y="133" fill="#50458f">AtomUI 6.3.3 · Avalonia 12.2.1</text>
+      <text x="228" y="133" fill="#50458f" font-size="16">AtomUI 6.4.0-preview.1 · Avalonia 12.2.2</text>
       <text x="692" y="280" fill="#226a5a">核对 0 / 3 → 3 / 3，再重置到 0 / 3</text>
       <g font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="18">
         <text x="228" y="280" fill="#50458f">IsProgressInfoVisible</text>

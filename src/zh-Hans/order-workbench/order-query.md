@@ -83,21 +83,21 @@ public static class OrderSamples
 
 ## 30.2 筛选与分页
 
-在线例复用 30.1 的三笔订单和下方的查询服务，使用 AtomUI 6.3.5、Avalonia 12.2.1 与 Ant Design。界面英文用 Alibaba Sans，订单名称中的汉字用阿里巴巴普惠体回退。
+在线例复用 30.1 的三笔订单和下方的查询服务，使用 AtomUI 6.4.0-preview.1、Avalonia 12.2.2 与 Ant Design。界面英文用 Alibaba Sans，订单名称中的汉字用阿里巴巴普惠体回退。
 
 在 **Start date** 和 **End date** 分别选择并确认 2026 年 12 月 1 日和 8 日。搜索 `ORD`，再翻到第 2 页，表格显示 `ORD-1003`「设备标签」。可继续用 **Reload submitted filters** 恢复上一次提交的筛选条件与页码，或用 **Simulate query failure** 和 **Retry** 练习失败恢复。
 
 <case-preview version="release/6.0" library="AtomUIManualExamples" key="OrderWorkbench_Query" height="510" source="true" />
 
-沿用[第一个应用](../get-started/first-application.md)的 `AtomUIQuickStart` 项目和 Ant Design 主题。本例用 `net10.0`、Avalonia `12.2.1` 和正式发行的 AtomUI `6.3.5` 复现。在 `AtomUIQuickStart.csproj` 所在目录运行以下命令，安装 DataGrid 的 Ant Design 取值包。
+沿用[第一个应用](../get-started/first-application.md)的 `AtomUIQuickStart` 项目和 Ant Design 主题。本例用 `net10.0`、Avalonia `12.2.2` 和 AtomUI 预览包 `6.4.0-preview.1` 复现。在 `AtomUIQuickStart.csproj` 所在目录运行以下命令，安装 DataGrid 的 Ant Design 取值包。
 
 ```sh
-dotnet add package AtomUI.Desktop.Controls.DataGrid.Themes.AntDesign --version 6.3.5
+dotnet add package AtomUI.Desktop.Controls.DataGrid.Themes.AntDesign --version 6.4.0-preview.1
 ```
 
 在 `Program.cs` 的 `UseAtomUI` 回调中，保留 `builder.UseDesktopControls()` 与 `builder.UseAntDesign(...)`，并加入 `builder.UseDesktopDataGrid()`。将 30.1 的两个文件放到项目的 `Models/` 目录，保留各自的命名空间。
 
-窗口用搜索框（`SearchEdit`）提交查询，用日期范围选择器（`RangeDatePicker`）限定订单日期，用分页器（`Pagination`）选页。`DataGrid` 每次接收查询返回的一页，分页器接收筛选后的订单总数。每页两笔，未筛选时第一页有两笔，第二页有一笔。依次选择并确认起止日期，再点击搜索框的「查询」或按 Enter 提交。起止日期都计入范围，空白端点表示该侧不限。
+窗口用搜索框（`SearchEdit`）提交查询，用日期范围选择器（`RangeDatePicker`）限定订单日期，用分页器（`Pagination`）选页。`DataGrid` 每次接收查询返回的一页，分页器接收筛选后的订单总数。每页两笔，未筛选时第一页有两笔，第二页有一笔。依次选择并确认起止日期，再点击搜索框的「查询」或按 Enter 提交。起止日期都计入范围，空白端点表示该侧不限。只提交 12 月 3 日这个开始日时，表格应显示 `ORD-1002` 和 `ORD-1003`。这里接受单端，与[完整区间练习](../controls/date-and-time/date-picker.md)的提交策略不同。
 
 替换项目根目录的 `MainWindow.axaml`。表格的 `x:DataType` 指向行模型，三列直接绑定其属性。
 
@@ -119,7 +119,7 @@ dotnet add package AtomUI.Desktop.Controls.DataGrid.Themes.AntDesign --version 6
         <Grid Grid.Row="1" ColumnDefinitions="*,310,Auto" ColumnSpacing="12">
             <atom:SearchEdit x:Name="OrderSearch"
                              PlaceholderText="订单号或订单名称"
-                             SearchButtonText="查询"
+                             SearchButtonContent="查询"
                              SearchButtonStyle="Primary"
                              SearchRequested="OnSearchRequested" />
             <atom:RangeDatePicker x:Name="OrderDates" Grid.Column="1"
@@ -136,7 +136,7 @@ dotnet add package AtomUI.Desktop.Controls.DataGrid.Themes.AntDesign --version 6
         </StackPanel>
 
         <atom:DataGrid x:Name="OrdersGrid" Grid.Row="3" x:DataType="models:Order"
-                       IsReadOnly="True" AutoGenerateColumns="False">
+                       IsReadOnly="True" IsColumnAutoGenerationEnabled="False">
             <atom:DataGrid.Columns>
                 <atom:DataGridTextColumn Header="订单号" Width="180"
                                          FieldId="{x:Static local:MainWindow.NumberField}"
@@ -230,7 +230,7 @@ public sealed class OrderQueries
 
 新的查询会向上一条请求发出取消信号。每条请求持有独立的 `CancellationTokenSource`，并且只有仍被窗口选为当前请求的结果可以更新表格、分页器和状态文字。这个判断也保护了服务无法及时取消的情况。窗口关闭时取消当前请求，替换表格数据时释放旧数据源。
 
-替换项目根目录的 `MainWindow.axaml.cs`。`DataGridLocalSource` 将当前页的订单适配为表格数据源。字段描述符和列共用字段 ID，用 `OrderNumber` 生成行键。更新分页器总数和页码会引发 `CurrentPageChanged`，因此回填时用 `_updatingPager` 避免再次请求。
+替换项目根目录的 `MainWindow.axaml.cs`。`DataGridLocalSource` 将当前页的订单适配为表格数据源。字段描述符和列共用字段 ID，用 `OrderNumber` 生成行键。首次加载由窗口的 `Opened` 主动发起。更新分页器总数或页码可能引发 `CurrentPageChanged`，因此回填时用 `_updatingPager` 避免再次请求。
 
 ```csharp
 using System;
@@ -272,10 +272,10 @@ public partial class MainWindow : Window
 
     private async void OnSearchRequested(object? sender, SearchRequestedEventArgs e)
     {
-        DateOnly? start = OrderDates.RangeStartSelectedDate is DateTime startDate
+        DateOnly? start = OrderDates.SelectedRange?.Start is DateTime startDate
             ? DateOnly.FromDateTime(startDate)
             : null;
-        DateOnly? end = OrderDates.RangeEndSelectedDate is DateTime endDate
+        DateOnly? end = OrderDates.SelectedRange?.End is DateTime endDate
             ? DateOnly.FromDateTime(endDate)
             : null;
         await LoadAsync(new OrderQuery(e.Query.Trim(), start, end, 1));
@@ -305,8 +305,10 @@ public partial class MainWindow : Window
     {
         OrderSearch.Text = _submitted.Keyword;
         OrderDates.Clear();
-        OrderDates.RangeStartSelectedDate = _submitted.Start?.ToDateTime(TimeOnly.MinValue);
-        OrderDates.RangeEndSelectedDate = _submitted.End?.ToDateTime(TimeOnly.MinValue);
+        OrderDates.SelectedRange = _submitted.Start is null && _submitted.End is null
+            ? null
+            : new DateTimeRange(_submitted.Start?.ToDateTime(TimeOnly.MinValue),
+                                _submitted.End?.ToDateTime(TimeOnly.MinValue));
         return LoadAsync(_submitted, simulateFailure);
     }
 

@@ -4,7 +4,9 @@ title: 设计语言与资源包
 
 沿用[第 33 章的草稿保存栏](./custom-control-package.md)和 `ORD-1001`，为同一个 `DraftSaveBar` 增加派生语言 Harbor、具名主题 Cedar 和双语文案。用独立应用安装这些包，在同一窗口切换外观与界面语言，再点击一次「保存」。看到间距、文字和保存次数各自按预期更新，就可以确认配置进入了实际控件。
 
-示例使用 AtomUI `6.3.5`、Avalonia `12.2.1` 和 `net10.0`。源码在手册仓库的 `samples/DesignLanguageAndResources/`。控件包、Ant Design 取值包与 `DraftViewModel.cs` 由同级的第 33 章示例提供。各示例共用 `samples/NuGet.Config`。本章继续使用版本 `1.0.1` 的本地示例包。正文的代码为关键片段，完整文件见各处源码链接。[获取完整示例](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/DesignLanguageAndResources)
+先完成第 33 章的打包步骤。两个章节的本地包都使用 `1.0.2-preview.1`，以免 NuGet 复用依赖旧框架的 `1.0.1` 缓存。核对 `Workbench.LanguageConsumer` 的传递依赖时，所有 `Workbench.Extensions.*` 应指向本次打包版本。
+
+示例使用 AtomUI `6.4.0-preview.1`、Avalonia `12.2.2` 和 `net10.0`。源码在手册仓库的 `samples/DesignLanguageAndResources/`。控件包、Ant Design 取值包与 `DraftViewModel.cs` 由同级的第 33 章示例提供。各示例共用 `samples/NuGet.Config`。本章继续使用版本 `1.0.2-preview.1` 的本地示例包。正文的代码为关键片段，完整文件见各处源码链接。[获取完整示例](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/DesignLanguageAndResources)
 
 | 包或项目 | 负责的内容 | 消费入口 |
 | --- | --- | --- |

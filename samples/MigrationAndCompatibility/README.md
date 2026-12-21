@@ -1,6 +1,6 @@
 # 第 36 章 · 迁移与兼容性
 
-`Before` 使用 AtomUI 6.2.15 与 Avalonia 12.1.6；`After` 使用 AtomUI 6.3.3 与 Avalonia 12.2.1。两个工程共用 `Shared/` 的订单窗口。旧草稿保存 `algorithms`，新版草稿分别保存明暗和密度。
+`Before` 使用 AtomUI 6.2.15 与 Avalonia 12.1.6；`After` 使用 AtomUI 6.4.0-preview.1 与 Avalonia 12.2.2。两个工程共用 `Shared/` 的订单窗口。旧草稿保存 `algorithms`，新版草稿分别保存明暗和密度。
 
 在本目录生成 macOS arm64 自包含产物，并复制一份订单数据开始验证。
 

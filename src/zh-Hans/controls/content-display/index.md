@@ -2,9 +2,9 @@
 title: 内容展示
 ---
 
-订单详情页会同时呈现字段、状态和操作。用卡片和分组框组织内容，用描述列表展示字段，用标签、徽标和统计值突出信息。当内容需要展开、逐页查看或沿时间排列时，再加入对应的展示控件。
+一张派送单可以有三种读法。查当前字段用描述列表，核对先后顺序用时间线，判断还有多少单未完成用统计值和徽标。先让业务数据在没有动效时也读得懂，再给详情加折叠、轮播或边框反馈。
 
-本章用订单 `ORD-1001` 和仓库操作作为样本。示例使用 AtomUI 6.3.5、Avalonia 12.2.1 和 Ant Design 桌面取值。AXAML 使用 `xmlns:atom="https://atomui.net"`。 [启动与注册](../../fundamentals/startup-and-registration.md)
+本章用订单 `ORD-1001` 和仓库操作作为样本。示例使用 AtomUI 6.4.0-preview.1、Avalonia 12.2.2 和 Ant Design 桌面取值。AXAML 使用 `xmlns:atom="https://atomui.net"`。 [启动与注册](../../fundamentals/startup-and-registration.md)
 
 | 读者任务 | 对应小节 |
 | --- | --- |

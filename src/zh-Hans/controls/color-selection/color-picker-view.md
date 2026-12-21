@@ -4,7 +4,7 @@ title: 内嵌面板与色板
 
 ## 14.2 内嵌面板与色板
 
-属性区常驻的颜色编辑器可以直接使用 `ColorPickerView` 和 `GradientColorPickerView`。纯色 View 的 `Value` 是 `Color`，渐变 View 的 `Value` 是 `LinearGradientBrush?`。两者使用与弹层版本同一套可选包和 Ant Design 注册。 [接入可选包](./index.md)
+属性区常驻的颜色编辑器可以直接使用 `ColorPickerView` 和 `GradientColorPickerView`。纯色 View 的 `Value` 是 `Color`，渐变 View 的 `Value` 是 `LinearGradientBrush?`。两者使用与弹层版本同一套可选包和 Ant Design 注册。只读展示渐变时显式指定 `Mode=OneWay`，以免面板编辑写回源对象。`SpectrumAxes` 选择色谱坐标轴，`IsClearButtonEnabled` 控制清除按钮。 [接入可选包](./index.md)
 
 ```xml
 <atom:ColorPickerView x:Name="SolidEditor" Format="Hex"
@@ -31,6 +31,6 @@ GradientEditor.PaletteGroup = [new ColorPickerPalette("Brand colors", true, bran
 
 ![属性面板同时显示纯色、渐变编辑器和品牌色板，下方显示已应用的两条预览](./images/embedded-color-editors.webp)
 
-[ColorPickerView 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls.ColorPicker/ColorView/ColorPickerView.cs) · [GradientColorPickerView 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls.ColorPicker/ColorView/GradientColorPickerView.cs)
+[ColorPickerView 源码](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Desktop.Controls.ColorPicker/ColorView/ColorPickerView.cs) · [GradientColorPickerView 源码](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Desktop.Controls.ColorPicker/ColorView/GradientColorPickerView.cs)
 
 <case-preview version="release/6.0" library="AtomUIManualExamples" key="ColorPicker_Inline" height="594" source="true" />

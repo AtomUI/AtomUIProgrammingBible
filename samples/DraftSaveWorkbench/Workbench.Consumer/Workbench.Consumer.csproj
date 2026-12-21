@@ -8,8 +8,8 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
-        <PackageReference Include="AtomUI.Generator" Version="6.3.5" PrivateAssets="all" />
-        <PackageReference Include="Workbench.Extensions.Controls.Themes.AntDesign" Version="1.0.1" />
+        <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+        <PackageReference Include="AtomUI.Generator" Version="6.4.0-preview.1" PrivateAssets="all" />
+        <PackageReference Include="Workbench.Extensions.Controls.Themes.AntDesign" Version="1.0.2-preview.1" />
     </ItemGroup>
 </Project>

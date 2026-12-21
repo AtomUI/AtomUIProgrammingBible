@@ -6,7 +6,7 @@ title: 订单编辑
 
 ## 31.1 创建编辑草稿
 
-本章沿用第 30 章的工程、依赖和三笔示例订单。首次验证时保留空筛选条件，确保第 1 页显示 `ORD-1001`「办公耗材」。
+本章沿用第 30 章的工程、依赖和三笔示例订单。用 `OrderDates.SelectedRange` 保留查询区间，`OrderForm.InitialValues` 则只跟随正在编辑的订单。首次验证时保留空筛选条件，确保第 1 页显示 `ORD-1001`「办公耗材」。
 
 > [!IMPORTANT]
 > 用 AtomUI 的 `Window` 承载抽屉。在 `MainWindow.axaml` 中把根标签改为 `<atom:Window>`、结束标签改为 `</atom:Window>`，并在 `MainWindow.axaml.cs` 中把窗口类型别名改为 `using Window = AtomUI.Desktop.Controls.Window;`。
@@ -51,12 +51,12 @@ title: 订单编辑
 </Grid>
 
 <atom:Drawer x:Name="OrderDrawer" Title="编辑订单" Placement="Right"
-             OpenOn="{Binding #DrawerScope}" DialogSize="360" IsShowMask="False"
+             OpenOn="{Binding #DrawerScope}" DialogSize="360" IsMaskVisible="False"
              Opened="OnOrderDrawerOpened" Closed="OnOrderDrawerClosed">
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <StackPanel Spacing="16">
             <TextBlock x:Name="EditOrderInfo" />
-            <atom:Form x:Name="OrderForm" FormLayout="Vertical" IsShowColon="False"
+            <atom:Form x:Name="OrderForm" FormLayout="Vertical" IsColonVisible="False"
                        ValidateTrigger="OnSubmit" Submitted="OnOrderSubmitted"
                        SubmitFailed="OnOrderSubmitFailed">
                 <atom:FormItem x:Name="OrderNameItem" FieldName="name"
@@ -93,6 +93,8 @@ title: 订单编辑
 
 「订单名称」绑定到表单字段 `name`。`FormStringNotEmptyValidator` 要求名称包含非空白字符，`FormStringLengthValidator` 将长度限制为 24 个字符。`ValidateTrigger="OnSubmit"` 使校验在提交时发生，适合读者先完成一轮输入再处理错误。两条规则的行为与错误提示见[字段校验](../controls/forms/validation.md)。
 
+桌面示例的按钮与下方 Browser 示例使用同一套字段规则。下图是 Browser 的空值反馈，提示语为英文。
+
 点击或通过键盘激活「保存」会调用 `OrderForm.Submit()`。空名称会在字段下显示「请输入订单名称。」；长度超过上限时会显示对应长度错误。`SubmitFailed` 把焦点放回可访问名称为「订单名称」的输入框，便于从错误处直接修正。
 
 ![订单编辑抽屉显示空名称的校验错误，左侧 ORD-1001 仍为办公耗材](../controls/forms/images/form-validation-error.webp)
@@ -101,7 +103,7 @@ title: 订单编辑
 
 ## 31.3 保存与取消
 
-在线例沿用第 30 章的查询区、订单模型和三笔样本。它使用 AtomUI 6.3.5、Avalonia 12.2.1 与 Ant Design，界面英文使用 Alibaba Sans，样本汉字回退到阿里巴巴普惠体。
+在线例沿用第 30 章的查询区、订单模型和三笔样本。它使用 AtomUI 6.4.0-preview.1、Avalonia 12.2.2 与 Ant Design，界面英文使用 Alibaba Sans，样本汉字回退到阿里巴巴普惠体。
 
 打开 `ORD-1001` 行的 **Edit**，清空 **Order name** 后选 **Save**，查看错误提示及返回到名称字段的焦点。输入任一临时名称后选 **Cancel**，核对列表仍为「办公耗材」。再次打开同一行，改成「办公耗材（补单）」后保存。用右侧的 **Reset sample orders** 可恢复初始订单。
 
@@ -216,7 +218,7 @@ public partial class MainWindow
 
 ```xml
 <atom:FormItem FieldName="note" LabelText="核对备注">
-    <atom:TextArea Lines="12" />
+    <atom:TextArea PreferredLines="12" />
 </atom:FormItem>
 ```
 

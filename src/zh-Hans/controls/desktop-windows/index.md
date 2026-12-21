@@ -2,7 +2,9 @@
 title: 桌面窗口
 ---
 
-从启动订单工作台到关闭它，有三段生命周期需要分别处理。窗口负责承载页面、标题栏和系统操作，启动屏负责在工作台就绪前反馈进度，ReactiveUI 窗口负责随视图加载和卸载管理视图模型订阅。本章使用 AtomUI 6.3.5、Avalonia 12.2.1 和 Ant Design 桌面取值，示例英文使用 Alibaba Sans。 [启动与注册](../../fundamentals/startup-and-registration.md)
+启动时让准备任务报告进度，交接后把系统命令留给标题栏，关闭时释放窗口持有的订阅。浏览器可以演示内嵌启动屏。窗口所有者、原生装饰和系统命令需要在目标桌面上检查。
+
+本章使用 AtomUI 6.4.0-preview.1、Avalonia 12.2.2 和 Ant Design 桌面取值，示例英文使用 Alibaba Sans。 [启动与注册](../../fundamentals/startup-and-registration.md)
 
 | 要实现的行为 | 入口 | 验证宿主 |
 | --- | --- | --- |

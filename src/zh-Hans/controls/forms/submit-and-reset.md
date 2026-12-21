@@ -4,6 +4,8 @@ title: 提交与重置
 
 ## 16.3 提交与重置
 
+在编辑器里修改名称，先点一次重置，再用相同名称提交。重置会恢复编辑基准，提交成功才会产生新的业务值。两条路径不要共用一次写入操作。
+
 表单内的提交按钮 `SubmitButton` 触发 `Form.Submit()`，重置按钮 `ResetButton` 触发 `Form.Reset()`。将两个按钮放在 `FormActionsItem` 中，参见[字段与布局](./fields-and-layout.md)。如果操作在表单外，例如抽屉底栏，用普通按钮的命令或事件处理程序调用相应的方法。 [订单编辑](../../order-workbench/order-editing.md)
 
 ### 读取本次提交值
@@ -56,4 +58,4 @@ private void OnResetCompleted(object? sender, EventArgs e)
 
 ![重置后，输入区恢复订单初值，下方仍显示上一次成功提交的名称和备注](./images/form-submit-and-reset.webp)
 
-在纯提交时校验的表单中，保留 `SubmitButton.IsWatchValidateResult` 的默认值 `False`，用户可以点击提交按钮触发第一次校验。若改为 `True`，按钮只在表单有效时启用，应用需通过字段触发或显式调用先产生校验结果。 [提交按钮源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/Form/SubmitButton.cs)
+在纯提交时校验的表单中，保留 `SubmitButton.IsWatchValidateResult` 的默认值 `False`，用户可以点击提交按钮触发第一次校验。若改为 `True`，按钮只在表单有效时启用，应用需通过字段触发或显式调用先产生校验结果。 [提交按钮源码](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Desktop.Controls/Form/SubmitButton.cs)

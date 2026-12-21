@@ -2,9 +2,9 @@
 title: 文本与数值输入
 ---
 
-在订单页面上，录入、搜索、候选确认、验证码完成和数值约束有各自的提交时机。选控件前先想清楚，应用要读的是正在编辑的文本，还是用户确认后的值。
+输入一半的订单号、候选列表中高亮的仓库和用户最终提交的值，可能同时存在。开发编辑页时先决定哪一个值能发起查询、哪一个值允许保存，再选择输入控件和监听点。
 
-本章用 AtomUI 6.3.5、Avalonia 12.2.1 和 Ant Design 桌面取值。桌面项目或 Browser 单视图启用 `UseDesktopControls()` 与相应取值包，在 AXAML 声明 `xmlns:atom="https://atomui.net"`。验证码从 6.3.5 起也可在 Browser 使用，系统剪贴板的桌面练习见 11.5。 [6.3.5 Browser 升级](../../extensions-and-deployment/migration-and-compatibility.md) [启动与注册](../../fundamentals/startup-and-registration.md)
+本章用 AtomUI 6.4.0-preview.1、Avalonia 12.2.2 和 Ant Design 桌面取值。桌面项目或 Browser 单视图启用 `UseDesktopControls()` 与相应取值包，在 AXAML 声明 `xmlns:atom="https://atomui.net"`。验证码从 6.3.5 起也可在 Browser 使用，系统剪贴板的桌面练习见 11.5。 [6.4.0-preview.1 Browser 升级](../../extensions-and-deployment/migration-and-compatibility.md) [启动与注册](../../fundamentals/startup-and-registration.md)
 
 | 读者任务 | 对应小节 |
 | --- | --- |

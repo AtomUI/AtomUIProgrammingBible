@@ -4,6 +4,10 @@ title: 变更索引
 
 用页面查找输入旧类型或属性名。一个名称对应多个版本时，只读高于当前版本、且不高于目标版本的条目。查今天应使用的控件，见[附录 B](../appendices/control-index.md)。
 
+## 从 6.3.5 迁到预览版
+
+在 [6.4.0-preview.1](./releases/6-4-0-preview-1.md) 的迁移表中按 `IsAllowClear`、`BatchCompleted`、`RangeStartSelectedDate`、`AutoGenerateColumns`、`ShouldUseOverlayPopup` 或 `SharedTokenKind` 查替代写法。下方索引保留各稳定版引入的变化。
+
 ## 常见迁移
 
 | 查找项 | 迁移动作 |

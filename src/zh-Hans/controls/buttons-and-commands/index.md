@@ -2,9 +2,9 @@
 title: 按钮与命令
 ---
 
-给订单页面加入操作时，先确定用户要直接执行命令、决定一个持续状态，还是选择下一步。按钮的视觉优先级、激活方式与命令是否可执行，可以分别设计。
+从「保存草稿」开始。普通按钮只发出一次命令，星标按钮还要保留开关状态。把「另存副本」放到分裂按钮的次级菜单后，分别试一次主操作和菜单操作，核对同一次点击只增加一次计数。
 
-本章示例以 AtomUI 6.3.5、Avalonia 12.2.1 为准。桌面或 Browser 项目启用 `UseDesktopControls()` 和所选设计语言的桌面取值，并在 AXAML 中声明 `xmlns:atom="https://atomui.net"`。9.1 另注册 Shadcn 桌面取值，供同一命令的亮色对照。 [启动与注册](../../fundamentals/startup-and-registration.md)
+本章示例以 AtomUI 6.4.0-preview.1、Avalonia 12.2.2 为准。桌面或 Browser 项目启用 `UseDesktopControls()` 和所选设计语言的桌面取值，并在 AXAML 中声明 `xmlns:atom="https://atomui.net"`。9.1 另注册 Shadcn 桌面取值，供同一命令的亮色对照。 [启动与注册](../../fundamentals/startup-and-registration.md)
 
 | 用户的任务 | 对应小节 |
 | --- | --- |

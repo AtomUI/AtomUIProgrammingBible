@@ -4,7 +4,9 @@ title: 展开与折叠
 
 ## 18.3 展开与折叠
 
-用 `Expander` 控制一块详情的展开状态。需要在同一区域管理多块面板时，用 `Collapse` 承载多个 `CollapseItem`。外部需要读取或设置状态时，分别绑定 `Expander.IsExpanded` 与 `CollapseItem.IsSelected`。
+只展开一段封签说明时，绑定 `Expander.IsExpanded`。需要把验封、打印和装车放入同一组时，用 `Collapse` 管理各个 `CollapseItem.IsSelected`。切换外观与切换选中状态是两件独立的事。
+
+`StyleVariant` 可选 `FrameStyleVariant.Borderless` 或 `Ghost`，`IsExpandIconVisible` 决定是否显示展开图标。面板内边距留空时由主题决定，显式设为零会消去间距。数据驱动的项目从 `AtomUI.Controls` 引入 `ICollapseItemData`。
 
 下面用一个展开区承载封签检查，再用折叠组承载标签和装货指令。启用 `IsAccordion` 后，打开当前面板会折叠另一面板。
 

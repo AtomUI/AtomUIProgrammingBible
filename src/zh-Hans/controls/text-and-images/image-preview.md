@@ -13,7 +13,7 @@ title: 图片预览
                           IsWheelZoomEnabled="True" />
 ```
 
-在代码隐藏中为每个 `ImagePreviewItem` 提供图源和标题。图源支持 `AsyncImage` 所用的 `ImageSource`。如果缩略图和原图由不同地址提供，在条目上设置 `ThumbnailSource`。
+在代码隐藏中用 `using AtomUI.Controls;` 引入 `ImagePreviewItem` 和 `ImageSwitchMode`。为每个 `ImagePreviewItem` 提供图源和标题。图源支持 `AsyncImage` 所用的 `ImageSource`。如果缩略图和原图由不同地址提供，在条目上设置 `ThumbnailSource`。
 
 ```csharp
 var front = new ImagePreviewItem(new AssetImageSource(frontUri)) { Title = "Parcel front" };
@@ -22,7 +22,7 @@ Single.ItemsSource = new[] { front };
 Group.ItemsSource = new[] { front, side };
 ```
 
-`CurrentIndex` 从 0 开始，表示当前预览项。应用也可以先指定索引，再调用 `OpenDialog()`。在支持原生窗口的宿主中预览使用独立窗口，可设置 `IsDialogModal` 和 `IsDialogTopmost`。Browser 使用覆盖层，示例沿用 Browser Gallery 的 `VisualLayerManager` 弹出层设置。在 macOS 的模态预览里核对窗口所有者和置顶状态。程序控制关闭时，将预览控件的 `IsOpen` 设为 `false`，等关闭完成再检查焦点。具体步骤见[平台与宿主](../../appendices/platforms-and-hosts.md)。
+`CurrentIndex` 从 0 开始，表示当前预览项。用 `IsCurrentLoading`、`IsCurrentLoaded`、`IsCurrentFailed` 区分当前大图的状态。缩略图可见时大图仍可能在加载。`IsCoverMaskEnabled` 只决定封面遮罩。应用也可以先指定索引，再调用 `OpenDialog()`。在支持原生窗口的宿主中预览使用独立窗口，可设置 `IsDialogModal` 和 `IsDialogTopmost`。Browser 使用覆盖层，示例沿用 Browser Gallery 的 `VisualLayerManager` 弹出层设置。在 macOS 的模态预览里核对窗口所有者和置顶状态。程序控制关闭时，将预览控件的 `IsOpen` 设为 `false`，等关闭完成再检查焦点。具体步骤见[平台与宿主](../../appendices/platforms-and-hosts.md)。
 
 ### 在线操作
 

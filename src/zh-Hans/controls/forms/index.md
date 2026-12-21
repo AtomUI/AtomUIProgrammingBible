@@ -2,9 +2,9 @@
 title: 表单
 ---
 
-编辑订单时，用表单 `Form` 集中管理字段的初始值、校验和提交。每个表单项 `FormItem` 将输入控件与字段名、标签和规则关联，应用通过提交事件取得通过校验的值。
+打开 `ORD-1001`，清空订单名称，提交一次，再点重置。这个流程需要三份信息分别保留。`InitialValues` 提供重置起点，`FormItem.FieldName` 标识正在编辑的字段，`Form` 校验通过后才把提交值交给应用。
 
-本章使用 AtomUI 6.3.5、Avalonia 12.2.1 和 Ant Design 桌面取值。表单随 `AtomUI.Desktop.Controls` 注册，AXAML 使用 `xmlns:atom="https://atomui.net"`。 [启动与注册](../../fundamentals/startup-and-registration.md)
+本章使用 AtomUI 6.4.0-preview.1、Avalonia 12.2.2 和 Ant Design 桌面取值。表单随 `AtomUI.Desktop.Controls` 注册，AXAML 使用 `xmlns:atom="https://atomui.net"`。 [启动与注册](../../fundamentals/startup-and-registration.md)
 
 | 读者任务 | 对应小节 |
 | --- | --- |

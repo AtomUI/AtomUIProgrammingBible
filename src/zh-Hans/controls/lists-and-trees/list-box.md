@@ -6,7 +6,7 @@ title: 选择列表
 
 复核人员需要从一组同级队列中选出当前工作目标。用 `ListBox` 显示队列名称和稳定键，让用户既能点击，也能从键盘移动选择。暂停接单的队列仍显示在原位置，便于读者理解当前可用范围。
 
-使用唯一的稳定键恢复选择。若自定义了行回收，6.3.5 应在 `PrepareListBoxItem` 与 `ClearContainerForItemOverride` 中准备和清理行状态。 [6.3.5 迁移指南](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/releases/6.3.5-api-changes.zh-CN.md#行回收)
+使用唯一的稳定键恢复选择。若自定义了行回收，6.4.0-preview.1 应在 `PrepareContainerForItemOverride` 与 `ClearContainerForItemOverride` 中准备和清理行状态。重写时保留基类调用。 [6.4.0-preview.1 迁移指南](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/docs/releases/6.4.0-preview.1-api-changes.zh-CN.md#lists)
 
 ### 设置项模板和禁用项
 

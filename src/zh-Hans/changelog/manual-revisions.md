@@ -4,6 +4,10 @@ title: 手册修订
 
 这里按日期记录读者能看到的手册和示例修订。查框架的发布日期和 API 变更请看[发布记录](./release-notes.md)。
 
+## 2026-12-21
+
+本轮以 [6.4.0-preview.1](./releases/6-4-0-preview-1.md) 为教程基线。桌面和 Browser 示例分别使用 .NET 10 和 11。新增[自适应面板](../controls/layout-containers/breakpoints.md)的宽度对照，统一[订单查询](../order-workbench/order-query.md)、[编辑](../order-workbench/order-editing.md)和[提交](../order-workbench/async-operations-and-feedback.md)的范围、抽屉和确认流程。[附录 E](../appendices/terms-and-versions.md)列出源码、历史材料与示例的版本边界。
+
 ## 2026-12-12
 
 - [升级路线](./upgrade-path.md)收录 6.0.0–6.3.5 的正式桌面包，补入可由 NuGet 核实的 6.0.4。新增[包与注册](../appendices/packages-and-registration.md)、[控件索引](../appendices/control-index.md)、[平台与宿主](../appendices/platforms-and-hosts.md)、[故障诊断](../appendices/troubleshooting.md)和[术语与版本](../appendices/terms-and-versions.md)。

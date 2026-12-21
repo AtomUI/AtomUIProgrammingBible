@@ -8,10 +8,10 @@ title: 基础表格
 
 ### 注册可选包
 
-本章使用 AtomUI 与 DataGrid 6.3.5、Avalonia 12.2.1 和 Ant Design。已有 AtomUI 项目可加装 DataGrid 的取值包。 [启动与注册](../../fundamentals/startup-and-registration.md)
+本章使用 AtomUI 与 DataGrid 6.4.0-preview.1、Avalonia 12.2.2 和 Ant Design。已有 AtomUI 项目可加装 DataGrid 的取值包。 [启动与注册](../../fundamentals/startup-and-registration.md)
 
 ```sh
-dotnet add package AtomUI.Desktop.Controls.DataGrid.Themes.AntDesign --version 6.3.5
+dotnet add package AtomUI.Desktop.Controls.DataGrid.Themes.AntDesign --version 6.4.0-preview.1
 ```
 
 在 `Program.cs` 的 `UseAtomUI` 回调中登记桌面控件、DataGrid 和两组 Ant Design 取值。
@@ -42,7 +42,7 @@ private static readonly DataGridLocalSourceDescriptor<OrderRow> Descriptor =
 
 ```xml
 <atom:DataGrid x:Name="Orders" x:DataType="local:OrderRow" Height="278"
-               IsReadOnly="True" AutoGenerateColumns="False">
+               IsReadOnly="True" IsColumnAutoGenerationEnabled="False">
     <atom:DataGrid.Columns>
         <atom:DataGridTextColumn Header="Order" Width="135"
                                  FieldId="{x:Static local:OrderRow.NumberField}"

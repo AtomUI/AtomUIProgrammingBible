@@ -4,7 +4,7 @@ title: 页内警告
 
 ## 21.4 页内警告
 
-当 `ORD-1001` 在派送前需要确认封签时，把 `Alert` 放在订单附近。用 `Message` 写出需要注意的事项，用 `Description` 说明下一步。若用户可以立刻查看流程，把入口放在 `ExtraAction`。
+派送前必须先核对封签。把 `Alert` 放在 `ORD-1001` 附近，`Message` 概括风险，`Description` 给出下一步，`ExtraAction` 区域放可立即执行的操作。启用关闭后，`CloseIcon` 为空时模板也能提供图标，样式中的 `:has-close-icon` 只表示显式提供了图标。
 
 ```xml
 <atom:Alert x:Name="Warning" Type="Warning" IsShowIcon="True" IsClosable="True"

@@ -4,7 +4,7 @@ title: 轮播
 
 ## 18.7 轮播
 
-将需要逐页展示的作业说明写入 `CarouselPage`。`Carousel` 按项目顺序切换页面，`SelectedIndex` 从 0 开始。可以开启导航按钮和分页指示，让用户知道当前位置并手动切页。
+把打单和交接说明分别放进 `CarouselPage`。`Carousel.SelectedIndex` 从 0 开始，读取业务对象时优先看 `SelectedItem`。自定义过渡可用 `PageTransitionOverride`。替换模板时保留 `PART_ItemsPresenter`，按 `IsPreviousButtonVisible` 和 `IsNextButtonVisible` 控制两端按钮。
 
 ```xml
 <atom:Carousel x:Name="Slides" Height="200" IsShowNavButtons="True"

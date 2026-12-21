@@ -13,24 +13,25 @@ dotnet --list-sdks
 dotnet --version
 ```
 
-本文用到的版本如下。Avalonia 模板负责生成项目文件，项目实际引用的 Avalonia 版本在创建项目时单独指定。
+本次安装固定到 6.4.0-preview.1。预览包需要显式指定版本，省略版本可能取得另一个稳定版。Avalonia 模板负责生成项目文件，项目实际引用的 Avalonia 版本在创建项目时单独指定。
 
 | 用途 | 包与版本 |
 | --- | --- |
 | 生成 Avalonia 桌面工程 | `Avalonia.Templates` `12.0.2` |
-| 运行桌面窗口 | `Avalonia` 和 `Avalonia.Desktop` `12.2.1` |
-| 使用 AtomUI 桌面控件及 Ant Design 取值 | `AtomUI.Desktop.Controls.Themes.AntDesign` `6.3.5` |
+| 运行桌面窗口 | `Avalonia` 和 `Avalonia.Desktop` `12.2.2` |
+| 安装桌面控件及 Ant Design 取值 | `AtomUI.Desktop.Controls.Themes.AntDesign` `6.4.0-preview.1` |
+| 编译期生成注册代码 | `AtomUI.Generator` `6.4.0-preview.1`，仅供当前项目构建 |
 
 ## 2. 安装 Avalonia 模板并运行窗口
 
-在准备存放项目的目录中运行以下命令。`-f` 选择目标框架，`-av` 将新项目的 Avalonia 包引用设为 `12.2.1`。创建项目时会还原工程依赖。[Avalonia 模板安装说明](https://docs.avaloniaui.net/docs/get-started/install-avalonia)
+在准备存放项目的目录中运行以下命令。`-f` 选择目标框架，`-av` 将新项目的 Avalonia 包引用设为 `12.2.2`。创建项目时会还原工程依赖。[Avalonia 模板安装说明](https://docs.avaloniaui.net/docs/get-started/install-avalonia)
 
 > [!TIP]
 > 已装过 Avalonia 模板时，先运行 `dotnet new avalonia.app --help`。若模板支持 `-f` 和 `-av`，可直接从创建项目的命令开始。
 
 ```sh
 dotnet new install Avalonia.Templates@12.0.2
-dotnet new avalonia.app -n AtomUIQuickStart -o AtomUIQuickStart -f net10.0 -av 12.2.1
+dotnet new avalonia.app -n AtomUIQuickStart -o AtomUIQuickStart -f net10.0 -av 12.2.2
 cd AtomUIQuickStart
 dotnet run
 ```
@@ -39,11 +40,18 @@ dotnet run
 
 ## 3. 安装并启用 AtomUI
 
-安装桌面控件的 Ant Design 取值包。它会引入桌面控件及所需的设计语言包。还原后可列出直接与传递依赖，检查 `Avalonia` 解析到 `12.2.1`，`AtomUI.Desktop.Controls` 与取值包解析到 `6.3.5`。[AtomUI 6.3.5 NuGet 包](https://www.nuget.org/packages/AtomUI.Desktop.Controls.Themes.AntDesign/6.3.5)
+安装桌面控件的 Ant Design 取值包。它会引入桌面控件及所需的设计语言包。还原后可列出直接与传递依赖，检查 `Avalonia` 解析到 `12.2.2`，`AtomUI.Desktop.Controls` 与取值包解析到 `6.4.0-preview.1`。[AtomUI 6.4.0-preview.1 NuGet 包](https://www.nuget.org/packages/AtomUI.Desktop.Controls.Themes.AntDesign/6.4.0-preview.1)
 
 ```sh
-dotnet add package AtomUI.Desktop.Controls.Themes.AntDesign --version 6.3.5
+dotnet add package AtomUI.Desktop.Controls.Themes.AntDesign --version 6.4.0-preview.1
+dotnet add package AtomUI.Generator --version 6.4.0-preview.1
 dotnet list package --include-transitive
+```
+
+在 `AtomUIQuickStart.csproj` 中给生成器引用加上 `PrivateAssets="all"`。应用用它在编译时生成登记代码，打包时无需将生成器作为依赖传给使用方。
+
+```xml
+<PackageReference Include="AtomUI.Generator" Version="6.4.0-preview.1" PrivateAssets="all" />
 ```
 
 将 `Program.cs` 替换为下方内容。`UseAtomUIPlatformDetect()` 配置桌面宿主。`UseDesktopControls()` 注册桌面控件，`UseAntDesign()` 启用 Ant Design 并选用 DaybreakBlue 主题。
@@ -79,7 +87,7 @@ internal class Program
 }
 ```
 
-保留 `App.axaml` 中的 `FluentTheme`，它继续为模板使用的 Avalonia 控件提供样式。[AtomUI 应用入口配置](https://github.com/AtomUI/AtomUI/blob/v6.3.5/README.zh-CN.md#配置程序入口文件)
+保留 `App.axaml` 中的 `FluentTheme`，它继续为模板使用的 Avalonia 控件提供样式。[AtomUI 应用入口配置](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/README.zh-CN.md#配置程序入口文件)
 
 ## 4. 验证控件和点击事件
 

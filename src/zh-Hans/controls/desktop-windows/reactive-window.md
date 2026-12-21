@@ -4,7 +4,7 @@ title: ReactiveUI 窗口
 
 ## 23.3 ReactiveUI 窗口
 
-订单工作台有时会在多个队列之间切换。窗口加载后只订阅当前队列，切换时释放旧队列的订阅，窗口关闭时再释放当前订阅。继承 `AtomUI.Desktop.Controls.ReactiveWindow<TViewModel>` 可以把这段生命周期交给窗口的加载和卸载。标题栏、窗口装饰和显示方式继续沿用 [23.1 窗口与标题栏](./window-and-title-bar.md)。
+让一个窗口先显示 Dock B，再切到另一个队列。切换后向旧队列发一次更新，窗口不应再响应。关闭窗口时，当前队列的订阅也应释放。继承 `AtomUI.Desktop.Controls.ReactiveWindow<TViewModel>` 可以把这段生命周期交给窗口的加载和卸载。标题栏、窗口装饰和显示方式继续沿用 [23.1 窗口与标题栏](./window-and-title-bar.md)。
 
 ### 配对窗口与视图模型
 

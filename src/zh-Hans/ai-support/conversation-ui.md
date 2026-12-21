@@ -8,7 +8,7 @@ title: 开发 AI 会话界面
 
 会话 UI 负责呈现消息、采集输入和处理滚动。应用为每个会话保存消息、草稿与已完成的上下文，决定停止和重试如何更新它们。回复源按请求产生文本片段，观察取消令牌并报告完成或失败。本章用 `DemoReplySource` 验证这三层的交接。
 
-截至 2026-12-10，可核对的 `AtomUI.AI.Controls` 本地预览包为 `0.1.0-alpha.1`，面向 `net8.0` 和 `net10.0`，绑定 `AtomUI.Desktop.Controls 6.2.13`。其公开入口 `UseAIControls()` 用来注册扩展包，当前可核对的是注册基础。`Sender`、`BubbleList` 等会话控件仍处于设计阶段，NuGet.org 暂无该包。本章示例使用 AtomUI `6.3.5` 的桌面控件与 Avalonia `12.2.1`，目标框架为 `net10.0`。[本例项目文件](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/ConversationUI/ConversationUI.csproj)
+本章用已发布的通用控件实现消息、输入和附件区域，不依赖单独的 AI 控件包。2026-12-10 核对的 `AtomUI.AI.Controls` 本地预览包为 `0.1.0-alpha.1`，面向 `net8.0` 和 `net10.0`，绑定 `AtomUI.Desktop.Controls 6.2.13`。其公开入口 `UseAIControls()` 用来注册扩展包，当前可核对的是注册基础。该次核对中，`Sender`、`BubbleList` 等会话控件仍处于设计阶段。不要将该旧包混入本例。本章示例使用 AtomUI `6.4.0-preview.1` 的桌面控件与 Avalonia `12.2.2`，目标框架为 `net10.0`。[本例项目文件](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/ConversationUI/ConversationUI.csproj)
 
 > [!IMPORTANT]
 > `Program.cs` 同时注册桌面控件和 Ant Design 的桌面取值。窗口 AXAML 以 `<atom:Window>` 为根，代码隐藏继承 `AtomUI.Desktop.Controls.Window`。

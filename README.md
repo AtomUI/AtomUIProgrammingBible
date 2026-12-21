@@ -173,7 +173,7 @@ Expand a section to browse its chapters. The AI chapters follow Getting Started 
 - [OtpEntryWorkbench](samples/OtpEntryWorkbench/README.md) — Paste a code and inspect digit filtering and completion events.
 - [DraftSaveWorkbench](samples/DraftSaveWorkbench/README.md) — Build a control package and test it in a consumer app.
 - [DesignLanguageAndResources](samples/DesignLanguageAndResources/README.md) — Switch themes and load packaged resources after publishing.
-- [MigrationAndCompatibility](samples/MigrationAndCompatibility/README.md) — Migrate a draft from 6.2.15 to 6.3.3 and roll back.
+- [MigrationAndCompatibility](samples/MigrationAndCompatibility/README.md) — Migrate a draft from 6.2.15 to 6.4.0-preview.1 and roll back.
 - [AiAssistedDevelopment](samples/AiAssistedDevelopment/README.md) — Verify a ProgressBar property against matching AgentDocs.
 - [ConversationUI](samples/ConversationUI/README.md) — Test streaming and retries with local replies and no API key.
 
@@ -181,7 +181,7 @@ Expand a section to browse its chapters. The AI chapters follow Getting Started 
 
 ## Versions and upgrades
 
-The `release/6.0` branch covers **AtomUI 6.x**. Most examples use AtomUI **6.3.5**, Avalonia **12.2.1**, and .NET **10**. The migration and AgentDocs exercises pin specific versions so you can reproduce the comparisons.
+The `release/6.0` branch covers **AtomUI 6.x**. The tutorials target the [AtomUI 6.4.0-preview.1 preview](src/zh-Hans/changelog/releases/6-4-0-preview-1.md) and Avalonia **12.2.2**. Desktop samples use .NET 10 and browser examples use .NET 11. The migration exercise starts at 6.2.15. The AgentDocs exercise uses a 6.3.3 bundle to demonstrate version checks.
 
 Upgrading an application? Start with the [upgrade path](src/zh-Hans/changelog/upgrade-path.md). If a property no longer compiles, look up its old name in the [change index](src/zh-Hans/changelog/by-component.md).
 

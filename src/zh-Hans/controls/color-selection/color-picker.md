@@ -42,6 +42,8 @@ Gradient.Value = new LinearGradientBrush
 
 ![渐变的三个停靠点按其位置组成预览，确认后下方列出实际偏移和颜色](./images/gradient-color-picker.webp)
 
-两种选择器都可用 `IsNeedConfirm` 控制是否必须确认。开启时，取消或离开弹层丢弃未确认的候选，`ValueChanged` 或 `GradientValueChanged` 只随已提交值改变而触发。透明色仍是有效的颜色，`null` 表示空值。 [确认与取消契约](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/controls/desktop/data-entry/color-picker/confirmation-design.md)
+纯色和渐变选择器的 `TextFormatter` 都是实例属性。前者接收 `Color` 和 `ColorFormat`，后者接收 `LinearGradientBrush` 和 `ColorFormat`。格式切换后先核对显示文字，再看实际色值。
+
+两种选择器都可用 `IsNeedConfirm` 控制是否必须确认。开启时，取消或离开弹层丢弃未确认的候选，`ValueChanged` 或 `GradientValueChanged` 只随已提交值改变而触发。透明色仍是有效的颜色，`null` 表示空值。 [确认与取消契约](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/docs/controls/desktop/data-entry/color-picker/confirmation-design.md)
 
 <case-preview version="release/6.0" library="AtomUIManualExamples" key="ColorPicker_Gradient" height="616" source="true" />

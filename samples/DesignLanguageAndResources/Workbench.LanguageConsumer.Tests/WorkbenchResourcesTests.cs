@@ -42,7 +42,7 @@ public sealed class WorkbenchResourcesTests
             double Gap() => Assert.IsType<StackPanel>(Action().GetVisualParent()).Spacing;
             Color Primary()
             {
-                Assert.True(bar.TryFindResource(SharedTokenKind.ColorPrimary, bar.ActualThemeVariant, out var value));
+                Assert.True(bar.TryFindResource(SharedTokenKey.ColorPrimary, bar.ActualThemeVariant, out var value));
                 return Assert.IsAssignableFrom<ISolidColorBrush>(value).Color;
             }
 

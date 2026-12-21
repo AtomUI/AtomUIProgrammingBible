@@ -2,7 +2,7 @@
 title: 附录 A　包与注册
 ---
 
-从[已能启动的桌面工程](../get-started/installation.md)出发，先决定宿主、设计语言和实际用到的可选控件，再看注册代码。下表按 AtomUI 6.3.5、Avalonia 12.2.1、Ant Design 和 `net10.0` 编写。配套的 Browser 示例使用 `net11.0-browser` 和 `Avalonia.Browser`，构建时需要 .NET 11 SDK 和 `wasm-tools` 工作负载。
+从[已能启动的桌面工程](../get-started/installation.md)出发，先决定宿主、设计语言和实际用到的可选控件，再看注册代码。下表按 AtomUI 6.4.0-preview.1、Avalonia 12.2.2、Ant Design 和 `net10.0` 编写。配套的 Browser 示例使用 `net11.0-browser` 和 `Avalonia.Browser`，构建时需要 .NET 11 SDK 和 `wasm-tools` 工作负载。
 
 ## 按控件查包
 
@@ -21,12 +21,15 @@ title: 附录 A　包与注册
 
 ## 在一个应用中注册多个包
 
+若已有入门项目，保留生成器的 `PrivateAssets="all"`，只添加尚未安装的包。编译时检查应用和自定义包都解析到同一版生成器。
+
 在应用项目目录添加实际需要的包。使用中央包管理时，版本号写入 `Directory.Packages.props`，项目文件保留包名。
 
 ```sh
-dotnet add package AtomUI.Desktop.Controls.Themes.AntDesign --version 6.3.5
-dotnet add package AtomUI.Desktop.Controls.DataGrid.Themes.AntDesign --version 6.3.5
-dotnet add package AtomUI.Desktop.Controls.ColorPicker.Themes.AntDesign --version 6.3.5
+dotnet add package AtomUI.Generator --version 6.4.0-preview.1
+dotnet add package AtomUI.Desktop.Controls.Themes.AntDesign --version 6.4.0-preview.1
+dotnet add package AtomUI.Desktop.Controls.DataGrid.Themes.AntDesign --version 6.4.0-preview.1
+dotnet add package AtomUI.Desktop.Controls.ColorPicker.Themes.AntDesign --version 6.4.0-preview.1
 dotnet add package AtomUI.Fonts.AlibabaSans --version 6.3.2
 dotnet list package --include-transitive
 ```

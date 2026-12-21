@@ -20,7 +20,7 @@ title: 滚动区域
 </atom:ScrollViewer>
 ```
 
-给 `Rows` 放入 20 个高度为 34 DIP 的项目。内层内容高度 680 DIP，视口 180 DIP，纵向最大偏移为 500 DIP。两层都设为 Visible 可以观察滚动条位置。`IsLiteMode` 为真时，内容可延伸到滚动条下方，滚动条的可见交互区域随主题状态变化。正文示例关闭轻量模式，使两条滚动条容易区分。 [ScrollViewer 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/ScrollViewer/ScrollViewer.cs) · [视口与偏移](../../fundamentals/layout-and-input.md)
+给 `Rows` 放入 20 个高度为 34 DIP 的项目。内层内容高度 680 DIP，视口 180 DIP，纵向最大偏移为 500 DIP。两层都设为 `Visible` 可以观察滚动条位置。`AllowAutoHide` 控制自动隐藏。定制轨道和滑块时，分别在局部 `ScrollBar` 和 `Thumb` 主题中检查 `PART_Track`、`PART_Thumb`。`IsLiteMode` 为真时，内容可延伸到滚动条下方，滚动条的可见交互区域随主题状态变化。正文示例关闭轻量模式，使两条滚动条容易区分。 [ScrollViewer 源码](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Desktop.Controls/ScrollViewer/ScrollViewer.cs) · [视口与偏移](../../fundamentals/layout-and-input.md)
 
 1. 在内层列表滚到底，读取 Inner 500、Outer 0。
 2. 将指针留在内层可见行，继续向下滚一格，读出 Outer 增大。

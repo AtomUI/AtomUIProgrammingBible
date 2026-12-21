@@ -4,7 +4,7 @@ title: 导航菜单
 
 ## 10.2 导航菜单
 
-AtomUI 6.3.5 中，原地展开的侧栏用 `AtomUI.Desktop.Controls.SideNav`，横向顶部的级联导航用 `TopNav`。两者用 `NavNode` 表达有稳定键的节点，用 `NavGroup` 给一组节点添加标题。节点的 `Entries` 可以继续包含子节点。
+AtomUI 6.4.0-preview.1 中，原地展开的侧栏用 `AtomUI.Desktop.Controls.SideNav`，横向顶部的级联导航用 `TopNav`。两者用 `NavNode` 表达有稳定键的节点，用 `NavGroup` 给一组节点添加标题。添加和重排子节点时修改 `Entries`。持久化选择用 `AtomUI.Controls.EntityKey`，未选择用 `EntityKey?` 的 `null` 表示。空字符串本身是合法键。实现节点接口时，`SetParentNode` 还要处理节点离树后传入的 `null`。
 
 ### 侧栏展开与页面选择
 
@@ -28,7 +28,7 @@ AtomUI 6.3.5 中，原地展开的侧栏用 `AtomUI.Desktop.Controls.SideNav`，
 | 侧栏折叠 | `IsCollapsed` 控制图标栏形态。右侧内容区给侧栏留多少宽度由外层布局控制。 |
 | 顶部导航 | `TopNav` 中带子项的节点打开菜单，叶子节点负责选择目的页。 |
 
-选择叶子项不会自动展开祖先。应用需要同时公开目标位置时，先展开路径，再设置选中项。修改导航结构时保留同一目的页的键，避免用文案或当前索引作为持久标识。每个导航树用自己的节点实例，两个控件可以读同一份描述数据并分别构造节点。 [SideNav 文档](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/controls/desktop/navigation/side-nav/overview.md) · [TopNav 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/TopNav/TopNav.cs)
+选择叶子项不会自动展开祖先。应用需要同时公开目标位置时，先展开路径，再设置选中项。修改导航结构时保留同一目的页的键，避免用文案或当前索引作为持久标识。每个导航树用自己的节点实例，两个控件可以读同一份描述数据并分别构造节点。 [SideNav 文档](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/docs/controls/desktop/navigation/side-nav/overview.md) · [TopNav 源码](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Desktop.Controls/TopNav/TopNav.cs)
 
 在示例里打开、收起 Outbound orders，再点 Catalog 或 Packing，核对 Sidebar 的当前值。顶部 Reports 下另有 Daily dispatch 和 Inventory summary，操作顶部后可单独读取 Top 的状态。
 

@@ -4,7 +4,7 @@ title: 自动完成
 
 ## 11.3 自动完成
 
-桌面包的 `AtomUI.Desktop.Controls.AutoComplete` 在用户输入时列出候选。应用从 `Value` 读编辑文本，从 `SelectedOption` 读当前所选的候选对象。列表中的高亮表示下一次确认目标，业务代码应在确认后再使用实际选中项。示例关闭 `IsCompletionEnabled`，让正在输入的前缀、键盘高亮和确认写入容易区分。
+桌面包的 `AtomUI.Desktop.Controls.AutoComplete` 在用户输入时列出候选。应用从 `Value` 读编辑文本，从 `SelectedOption` 读当前所选的候选对象。候选列表的 `ActiveIndex` 和 `ActiveItem` 表示下一次确认目标，业务代码应在确认后再使用实际选中项。示例关闭 `IsCompletionEnabled`，让正在输入的前缀、键盘高亮和确认写入容易区分。
 
 | 控件 | 用法 |
 | --- | --- |
@@ -16,13 +16,13 @@ title: 自动完成
 
 ```xml
 <atom:AutoComplete x:Name="Queued" HorizontalAlignment="Stretch"
-                   IsCompletionEnabled="False" AsyncLoadDebounce="0:0:0"
-                   MinimumPrefixLength="1" />
+                   IsCompletionEnabled="False" QueryDelay="0:0:0"
+                   MinQueryLength="1" />
 ```
 
 ### 用乱序响应验证候选
 
-设定 `OptionsSource` 可读取应用已有的选项。需要后端搜索时，为 `OptionsAsyncLoader` 提供 `ICompleteOptionsAsyncLoader`。控件将当前前缀传给 `LoadAsync`，可用 `AsyncLoadDebounce` 合并快速输入。发起新请求时，控件会取消上一项。把取消令牌传给网络请求，并在返回数据前检查令牌。6.3.5 的异步加载协调器会跳过已被替代的请求。加载器仍应响应取消，及时停止无用的网络和解析工作。
+设定 `OptionsSource` 可读取应用已有的选项。需要后端搜索时，为 `OptionsAsyncLoader` 提供 `ICompleteOptionsAsyncLoader`。控件将当前前缀传给 `LoadAsync`，`MinQueryLength` 默认 1。`QueryDelay` 用于合并快速输入，`QueryTimeout` 限制本次查询等待时间。实现共用加载逻辑时用 `AsyncLoadOutcome<TResult>` 的 `Successful`、`Fault`、`Cancel`、`Timeout` 或 `Skip` 工厂表达结果。只有成功且仍属于本次请求的结果才能覆盖界面。发起新请求时，控件会取消上一项。把取消令牌传给网络请求，并在返回数据前检查令牌。6.4.0-preview.1 的异步加载协调器会跳过已被替代的请求。加载器仍应响应取消，及时停止无用的网络和解析工作。
 
 下方例子用固定的后台响应复现乱序。Returned 记录后台送达顺序，加载器随后检查取消令牌，只把仍有效的结果交给控件。
 
@@ -34,6 +34,6 @@ title: 自动完成
 
 ![按 Enter 确认后，输入文本与已提交项同步更新](./images/auto-complete-committed.webp)
 
-在右侧搜索形态输入 `pa`，选择候选后再发起搜索，读出 Search。多行形态的候选是已排好两行的整段便签，确认后检查实际换行。此节关注异步结果和确认时机，已有数据的本地过滤见 [12.5 组合框与选择器](../selection/combo-box-and-select.md)，展开发起并复用的节点请求见 19.3。 [异步加载指南](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/guides/control-infrastructure/async-loading.md) · [AutoComplete 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/AutoComplete/AbstractAutoComplete.cs)
+在右侧搜索形态输入 `pa`，选择候选后再发起搜索，读出 Search。多行形态的候选是已排好两行的整段便签，确认后检查实际换行。此节关注异步结果和确认时机，已有数据的本地过滤见 [12.5 组合框与选择器](../selection/combo-box-and-select.md)，展开发起并复用的节点请求见 19.3。 [异步加载指南](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/docs/guides/control-infrastructure/async-loading.md) · [AutoComplete 源码](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Desktop.Controls/AutoComplete/AbstractAutoComplete.cs)
 
 <case-preview version="release/6.0" library="AtomUIManualExamples" key="AutoComplete_Commit" height="470" source="true" />

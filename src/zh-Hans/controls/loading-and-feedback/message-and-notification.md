@@ -15,13 +15,13 @@ _messages = new WindowMessageManager(host)
 {
     Position = NotificationPosition.TopCenter,
     MaxItems = 2,
-    IsPauseOnHover = false
+    HoverPauseMode = FeedbackHoverPauseMode.None
 };
 _notices = new WindowNotificationManager(host)
 {
     Position = NotificationPosition.BottomRight,
     MaxItems = 1,
-    IsPauseOnHover = false
+    HoverPauseMode = FeedbackHoverPauseMode.None
 };
 ```
 
@@ -30,14 +30,20 @@ _notices = new WindowNotificationManager(host)
 用 `Show(IMessage)` 或 `Show(INotification)` 发布内容。管理器用 `MessageCard` 或 `NotificationCard` 呈现数据。示例将短消息和定时通知的 `Expiration` 均设为 4 秒，把带审核按钮的通知设为 `TimeSpan.Zero`，由读者明确关闭或处理。
 
 ```csharp
-_messages.Show(new Message("ORD-1001 saved", type: MessageType.Success,
-    expiration: TimeSpan.FromSeconds(4)));
+_messages.Show(new Message("ORD-1001 saved")
+{
+    Type = MessageType.Success,
+    Expiration = TimeSpan.FromSeconds(4)
+});
 
-_notices.Show(new Notification("Dispatch review", "Confirm the seal for ORD-1001.",
-    expiration: TimeSpan.Zero, actions: reviewButton));
+_notices.Show(new Notification("Dispatch review", "Confirm the seal for ORD-1001.")
+{
+    Expiration = TimeSpan.Zero,
+    Actions = reviewButton
+});
 ```
 
-可以用 `OnClose` 记录已经关闭的项，用 `IsPauseOnHover` 控制悬停时是否暂停计时。需要关闭同一管理器中的全部项时调用 `DestroyAll()`。页面卸载时释放随该视图创建的管理器。
+可以用 `OnClose` 记录已经关闭的项，悬停时，`None` 保持倒计时，`HoveredCard` 只暂停当前卡片，`AllCards` 暂停整组。`Auto` 按堆叠设置决定范围。定时通知设置 `IsProgressBarEnabled = true` 可展示剩余进度。持有卡片实例时可调用卡片的 `Close()`。持有消息或通知对象时，把它传给相应管理器的 `Close(item)`。需要关闭同一管理器中的全部项时调用 `DestroyAll()`。页面卸载时释放随该视图创建的管理器。
 
 ![顶部中央显示保存提示，右下角显示有说明、审核按钮和关闭入口的通知](./images/message-and-notification-hosts.webp)
 

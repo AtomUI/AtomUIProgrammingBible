@@ -2,9 +2,9 @@
 title: 数据表格
 ---
 
-订单工作台需要显示成组记录、查询结果和当前处理位置。DataGrid 把列、查询、选择和编辑建立在稳定行键上。本地集合与远端服务都通过同一个范围数据源接口接入。
+先用三笔订单把列和行键接通，再把数据源换成按范围读取的 180 条记录。排序、筛选和翻页都可能改变行的位置。提交、取消和失败重试始终按行键找到原订单。
 
-本章使用 AtomUI 和 DataGrid 6.3.5、Avalonia 12.2.1 及 Ant Design。DataGrid 随桌面可选包发布，AXAML 使用 `xmlns:atom="https://atomui.net"`。基础和编辑示例沿用订单工作台的首批订单号及日期。 [接入已有项目](../../get-started/existing-application.md) · [订单样本](../../order-workbench/order-query.md)
+本章使用 AtomUI 和 DataGrid 6.4.0-preview.1、Avalonia 12.2.2 及 Ant Design。DataGrid 随桌面可选包发布，AXAML 使用 `xmlns:atom="https://atomui.net"`。基础和编辑示例沿用订单工作台的首批订单号及日期。 [接入已有项目](../../get-started/existing-application.md) · [订单样本](../../order-workbench/order-query.md)
 
 | 读者任务 | 对应小节 |
 | --- | --- |

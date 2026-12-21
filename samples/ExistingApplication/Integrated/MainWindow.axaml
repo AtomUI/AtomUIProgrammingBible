@@ -14,7 +14,7 @@
 
         <TextBlock Grid.Row="1" FontWeight="SemiBold" Text="核对明细" />
         <atom:DataGrid x:Name="ChecklistGrid" Grid.Row="2"
-                       IsReadOnly="True" AutoGenerateColumns="False">
+                       IsReadOnly="True" IsColumnAutoGenerationEnabled="False">
             <atom:DataGrid.Columns>
                 <atom:DataGridTextColumn Header="检查项" Width="150" x:DataType="local:ChecklistItem"
                                          FieldId="{x:Static local:MainWindow.ItemField}"

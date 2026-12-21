@@ -4,7 +4,9 @@ title: 窗口与标题栏
 
 ## 23.1 窗口与标题栏
 
-用 `AtomUI.Desktop.Controls.Window` 承载订单工作台时，将工作台名称交给 `Title`，将刷新队列等常用操作放进 `LeftAddOn` 或 `RightAddOn`，把窗口移动和最小化等操作留给标题栏与系统。默认窗口主题创建并连接 `WindowTitleBar`，常见的标题栏改动直接在窗口上配置即可。
+给 `AtomUI.Desktop.Controls.Window` 设置 `Title`，把「刷新队列」放进 `LeftAddOn` 或 `RightAddOn`。窗口的默认主题会连接 `WindowTitleBar`。先用鼠标拖动空白处，再点击刷新，检查拖动区没有遮住按钮。
+
+需要绘制窗口、标题栏或内容上层时，分别使用 `WindowFrameLayerTemplate`、`TitleBarFrameLayerTemplate`、`ContentFrameLayerTemplate`。三个属性都接收 `IDataTemplate`，数据分别放在对应的层属性上。模板完成布局后再核对输入边界。
 
 ![macOS 上的 Dispatch Workbench 样例窗口。左侧是原生红黄绿系统按钮，中间是窗口标题，右侧是刷新队列按钮。](./images/window-title-bar.webp)
 

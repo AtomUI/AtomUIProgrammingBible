@@ -4,7 +4,7 @@ title: 接入已有项目
 
 已有 Avalonia 应用时，可以从一张正常工作的页面开始接入。沿用第 2 章的 `ORD-1001`「办公耗材」，本章比较同一张「发货核对单」的接入前后。保留 Fluent 主题和保存备注的视图模型，在接入版使用 AtomUI 窗口、按钮和 DataGrid。
 
-完整示例位于 `samples/ExistingApplication/`，使用 `net10.0`、Avalonia `12.2.1` 与 AtomUI `6.3.5`。`Before` 是原应用，`Integrated` 是本章完成态。两版分别启动后都能使用相同的备注流程。[完整示例工程](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/ExistingApplication)
+完整示例位于 `samples/ExistingApplication/`，使用 `net10.0`、Avalonia `12.2.2` 与 AtomUI `6.4.0-preview.1`。`Before` 是原应用，`Integrated` 是本章完成态。两版分别启动后都能使用相同的备注流程。对照两个工程时，先在原应用改一条备注，再在接入版重做一次。若备注只在其中一个窗口变化，先检查两边是否仍使用同一份视图模型实现。[完整示例工程](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/ExistingApplication)
 
 ## 3.1 项目配置
 
@@ -18,8 +18,8 @@ dotnet run --project Before -c Release
 应用先引入与其 Avalonia 版本配套的 AtomUI 桌面 Ant Design 取值包。该取值包会传递带入桌面控件和设计语言。本例显式引用同版 `AtomUI.Generator`，由它为 `partial App` 生成启动挂接。`PrivateAssets="all"` 把生成器限制在当前工程的构建中。完整示例还包含 3.4 用到的 DataGrid 取值包。[接入版项目文件](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/ExistingApplication/Integrated/ShippingChecklist.Integrated.csproj)
 
 ```xml
-<PackageReference Include="AtomUI.Desktop.Controls.Themes.AntDesign" Version="6.3.5" />
-<PackageReference Include="AtomUI.Generator" Version="6.3.5" PrivateAssets="all" />
+<PackageReference Include="AtomUI.Desktop.Controls.Themes.AntDesign" Version="6.4.0-preview.1" />
+<PackageReference Include="AtomUI.Generator" Version="6.4.0-preview.1" PrivateAssets="all" />
 ```
 
 在原 `AppBuilder` 链上接入 AtomUI。配置同时启用控件包与设计语言，示例固定亮色，便于和原 Fluent 窗口对照。`App.Initialize()` 继续加载同一份 `App.axaml`，由原桌面生命周期代码创建主窗口。[接入版程序入口](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/ExistingApplication/Integrated/Program.cs) · [共用 App 类](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/ExistingApplication/Shared/App.cs) · [原有主题与应用资源](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/ExistingApplication/Shared/App.axaml)
@@ -36,7 +36,7 @@ dotnet run --project Before -c Release
 ```
 
 > [!IMPORTANT]
-> 保留现有 `App.axaml` 的 `FluentTheme` 和应用资源，让它们继续服务原有 Avalonia 控件。AtomUI 的启动配置为新控件提供设计语言及取值。若项目自定义过基础类型的主题，接入后要用实际窗口检查同名资源键的优先级。 [主题集成指南](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/guides/theming/framework-theme-integration.md)
+> 保留现有 `App.axaml` 的 `FluentTheme` 和应用资源，让它们继续服务原有 Avalonia 控件。AtomUI 的启动配置为新控件提供设计语言及取值。若项目自定义过基础类型的主题，接入后要用实际窗口检查同名资源键的优先级。 [主题集成指南](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/docs/guides/theming/framework-theme-integration.md)
 
 ## 3.2 控件混用
 

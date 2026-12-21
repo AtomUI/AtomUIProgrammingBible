@@ -4,7 +4,7 @@ title: 标签
 
 ## 18.4 标签
 
-用 `Tag` 显示状态或短通知，用 `CheckableTag` 表示可以开关的条件。多个筛选条件可以交给 `CheckableTagGroup`，由组选项保持界面和筛选值的对应关系。
+「待审核」可能是一条可以移除的通知，也可能是一个可以反复打开的筛选条件。前者用 `Tag` 并在关闭时更新集合，后者用 `CheckableTag`，多个条件交给 `CheckableTagGroup` 管理。切换多选和单选时，比较 `OldCheckedItems` 和 `NewCheckedItems`，并用 `IsSelectionModeChanged` 区分模式切换与用户点击。
 
 ### 移除一个通知
 

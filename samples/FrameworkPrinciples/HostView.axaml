@@ -16,7 +16,7 @@
             <TextBlock Text="详情区" HorizontalAlignment="Center" VerticalAlignment="Center" />
         </Border>
         <atom:Drawer x:Name="Details" Grid.Column="1" Title="办公耗材" DialogSize="350" Placement="Right"
-                     IsShowMask="False">
+                     IsMaskVisible="False">
             <TextBlock Margin="16" Text="ORD-1001 · 对照局部与窗口右缘" />
         </atom:Drawer>
     </Grid>

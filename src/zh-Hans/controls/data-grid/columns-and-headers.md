@@ -14,7 +14,7 @@ title: 列与表头
 | `DataGridTemplateColumn` | 用 `CellTemplate` 显示由应用定义的内容，例如状态标签。 |
 | `DataGridOperationColumn` | 放置行编辑操作。 [行编辑](./row-editing.md) |
 
-`Width` 可使用固定 DIP、`Auto`、`SizeToHeader`、`SizeToCells` 或星号比例。固定宽度便于量大时保持列位置，比例宽度用于分配剩余空间。启用 `CanUserResizeColumns` 后，可拖动允许改宽的表头边界。
+`Width` 可使用固定 DIP、`Auto`、`SizeToHeader`、`SizeToCells` 或星号比例。固定宽度便于量大时保持列位置，比例宽度用于分配剩余空间。启用 `IsUserColumnResizingEnabled` 后，可拖动允许改宽的表头边界。
 
 ### 分组并冻结首列
 
@@ -35,6 +35,8 @@ title: 列与表头
     </atom:DataGrid.ColumnGroups>
 </atom:DataGrid>
 ```
+
+在表格上设置 `LeftFrozenColumnCount` 或 `RightFrozenColumnCount`，从各列的 `FrozenPosition` 读取实际冻结位置。`IsUserColumnSortingEnabled` 控制整张表是否允许用户排序，`IsUserSortingEnabled` 控制单列。拖动列宽和调整顺序分别看 `IsUserColumnResizingEnabled` 与 `IsUserColumnReorderingEnabled`。
 
 单元格内容和查询字段分别由 `Binding`、`CellTemplate` 与 `FieldId` 决定。对齐类型与字段后，数字列仍按数值排序，即使页面用固定的两位小数显示。数据为 `null` 时，示例保留空白单元格。
 

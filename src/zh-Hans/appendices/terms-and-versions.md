@@ -8,9 +8,9 @@ title: 附录 E　术语与版本
 
 | 场景 | AtomUI | Avalonia | 说明 |
 | --- | --- | --- | --- |
-| 当前桌面与在线控件示例 | 6.3.5 | 12.2.1 | 桌面示例使用 `net10.0`，在线示例使用 `net11.0-browser`。Alibaba Sans 与按需引入的普惠体为独立包 6.3.2。 |
-| 旧导航迁移 | 6.3.4 | 12.2.1 | `SideNav` 与 `TopNav` 取代旧导航模式。 |
-| 第 36 章转换后工程、AI 资料查询 | 6.3.3 | 12.2.1 | 保留与实际升级目标及 AgentDocs 版本一致的工程。 |
+| 当前教程、桌面与 Browser 工程 | 6.4.0-preview.1 | 12.2.2 | 桌面示例使用 `net10.0`，在线示例使用 `net11.0-browser`。Alibaba Sans 与按需引入的普惠体为独立包 6.3.2。 |
+| 上一个稳定版、旧导航迁移 | 6.3.5、6.3.4 | 12.2.1 | `SideNav` 与 `TopNav` 取代旧导航模式。 |
+| 第 37 章的历史知识包 | 6.3.3 | 12.2.1 | 仅用于演练 CLI 和 MCP 的版本检查，示例应用仍用预览版。 |
 | 字体注册与 Flex 迁移 | 6.3.1–6.3.2 | 12.2.0 | 跨版本时同时核对附加属性与字体包。 |
 | 迁移起点与引入设计语言的版本 | 6.2.15、6.3.0 | 12.1.6 | 旧草稿先另存，再转换明暗和密度。 |
 
@@ -33,6 +33,6 @@ title: 附录 E　术语与版本
 
 ## 对照源码与旧手册
 
-- [6.3.5 发行源码](https://github.com/AtomUI/AtomUI/tree/3d1a78e4d2fe5c42464c1c2799c50146ed158cce)对应正式包。此次核对使用的框架维护线提交为 `4f4c7fb5bb4a206b16c63fdb0bcbb1c391180c0b`。该提交包含发行后的列表类型推断修正，正式包没有这项修正。
-- [手册维护线](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0)保存 6.x 的滚动修订。本轮修改前的手册提交为 `2a2f5e5696ec42ea90fb5bf3c183531525d5365d`。阅读本地候选时按随附的文件摘要定位具体内容。
+- [预览版发行源码](https://github.com/AtomUI/AtomUI/tree/30eb16d1bfcbda37ad285b98356d87fb1c86ced3)与本轮维护线快照相同，对应 `v6.4.0-preview.1`。文中的旧版截图用于辨认操作和数据，外观以当前主题和宿主为准。旧平台实测在[附录 C](./platforms-and-hosts.md)注明版本。
+- [手册维护线](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0)保存 6.x 的滚动修订。本轮修改前的手册提交为 `88ec09463c7ac28bea33ffe870bf4bfcb915261a`。示例库同用 `release/6.0`，嵌入标记中的 `version` 指它的源码分支。
 - [5.x 手册](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/5.0/src/zh_CN/index.md)与[5.1.4 框架记录](https://github.com/AtomUI/AtomUI/blob/v5.1.4/CHANGELOG.md)用于查旧写法。核对变化时，从[6.0.0 的接入说明](../changelog/releases/6-0-0.md)开始。

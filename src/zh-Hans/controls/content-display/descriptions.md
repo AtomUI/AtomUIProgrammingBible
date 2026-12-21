@@ -4,7 +4,9 @@ title: 描述列表
 
 ## 18.2 描述列表
 
-订单概要适合用 `Descriptions` 显示。每个 `DescriptionItem` 有 `Label` 和 `Content`，`ColumnInfo` 指定一行容纳的描述项数量。`Layout="Vertical"` 把标签放在值上方；水平布局让标签与值并排。使用 `IsBordered` 可以显示单元格边界。
+用 `Descriptions` 将派送单排成两列。`ColumnInfo="2"` 给每行两个位置，订单号和状态各占一个，较长的目的地单独跨两列。每个 `DescriptionItem` 的 `Label` 放字段名，`Content` 放值。
+
+字段来自动态列表时，把集合交给 `ItemsSource`，分别用 `LabelBinding`、`ContentBinding` 取标题和值。增删字段时修改源集合，清除 `ItemsSource` 后才会恢复本地项。
 
 ```xml
 <atom:Descriptions Header="Shipment details" ColumnInfo="2"

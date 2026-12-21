@@ -2,9 +2,9 @@
 title: 日期与时间
 ---
 
-给订单加日期过滤、选上门时间或浏览整月安排时，先确定字段需要公历日期、一天中的时间、区间，还是随月份呈现的日历。这个选择会决定提交时机和应用保存的数据类型。
+日期筛选允许只填开始日，提货时段却要求开始和结束都已确认。前者用可含部分端点的 `DateTimeRange`，后者用完整的 `TimeRange`。若只想浏览排期，可以把日期面板直接放进页面，不必为它增加输入框。
 
-本章使用 AtomUI 6.3.5、Avalonia 12.2.1 和 Ant Design 桌面取值，AXAML 使用 `xmlns:atom="https://atomui.net"`。日期与时间示例使用固定数据，方便比较操作前后的值。 [启动与注册](../../fundamentals/startup-and-registration.md)
+本章使用 AtomUI 6.4.0-preview.1、Avalonia 12.2.2 和 Ant Design 桌面取值，AXAML 使用 `xmlns:atom="https://atomui.net"`。日期与时间示例使用固定数据，方便比较操作前后的值。 [启动与注册](../../fundamentals/startup-and-registration.md)
 
 | 读者任务 | 对应小节 |
 | --- | --- |

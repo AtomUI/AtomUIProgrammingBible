@@ -2,14 +2,14 @@
 title: 抽屉
 ---
 
-订单详情需要留在列表旁边时，可以把 Drawer 限定在右侧详情区。下面的局部宿主示例取自[订单编辑](../../order-workbench/order-editing.md)，使用 AtomUI 6.3.5 的桌面控件。打开抽屉后，左侧列表和右侧编辑区应同屏可见。
+订单详情需要留在列表旁边时，可以把 Drawer 限定在右侧详情区。下面的局部宿主示例取自[订单编辑](../../order-workbench/order-editing.md)，使用 AtomUI 6.4.0-preview.1 的桌面控件。打开抽屉后，左侧列表和右侧编辑区应同屏可见。
 
 ## 22.5 抽屉
 
 > [!IMPORTANT]
 > 此桌面示例以 `<atom:Window>` 为根元素，并在代码隐藏中继承 `AtomUI.Desktop.Controls.Window`。先配对 AXAML 和 C# 的窗口类型，再接入 Drawer。
 
-在窗口内容区安排左侧订单列表和右侧 `DrawerScope`。将查询区的上下留白设置在左列内，右侧宿主贴齐窗口工作区的上下边缘。Drawer 的 `OpenOn` 指向 `DrawerScope`，从宿主右侧打开。示例中宿主宽 380 DIP，抽屉宽 360 DIP，左侧的 20 DIP 留给阴影。`IsShowMask="False"` 隐藏遮罩，详情编辑期间仍可使用左侧列表。
+在窗口内容区安排左侧订单列表和右侧 `DrawerScope`。将查询区的上下留白设置在左列内，右侧宿主贴齐窗口工作区的上下边缘。Drawer 的 `OpenOn` 指向 `DrawerScope`，从宿主右侧打开。示例中宿主宽 380 DIP，抽屉宽 360 DIP，左侧的 20 DIP 留给阴影。`IsMaskVisible="False"` 隐藏遮罩，详情编辑期间仍可使用左侧列表。
 
 下面是完整示例中的局部宿主与 Drawer 设置摘录。两个元素是工作台根布局中的同级元素，`DrawerScope` 位于第 2 列。Drawer 的表单、页脚和事件处理见订单编辑章。
 
@@ -17,7 +17,7 @@ title: 抽屉
 <Grid x:Name="DrawerScope" Grid.Column="1" />
 
 <atom:Drawer x:Name="OrderDrawer" Title="编辑订单" Placement="Right"
-             OpenOn="{Binding #DrawerScope}" DialogSize="360" IsShowMask="False"
+             OpenOn="{Binding #DrawerScope}" DialogSize="360" IsMaskVisible="False"
              Opened="OnOrderDrawerOpened" Closed="OnOrderDrawerClosed">
     <!-- 放置订单编辑表单和固定的底部操作区。 -->
 </atom:Drawer>
@@ -31,12 +31,12 @@ title: 抽屉
 
 ### 绑定开关与嵌套推移
 
-Browser 示例继续使用 `ORD-1001`，使用 AtomUI 6.3.5 和局部详情宿主。用双向绑定把 `IsOpen` 接到用户可见的开关。将子 Drawer 放入父 Drawer 的内容，子项可继承父项的 `OpenOn`，父项用 `PushOffsetPercent` 指定子项打开时的推移幅度。关闭子项后，先检查父项回到原位置，再关闭父项并核对开关写回。
+Browser 示例继续使用 `ORD-1001`，使用 AtomUI 6.4.0-preview.1 和局部详情宿主。用双向绑定把 `IsOpen` 接到用户可见的开关。将子 Drawer 放入父 Drawer 的内容，子项可继承父项的 `OpenOn`，父项用 `PushDistance` 指定子项打开时的推移幅度。关闭子项后，先检查父项回到原位置，再关闭父项并核对开关写回。
 
 ```xml
 <atom:Drawer IsOpen="{Binding #EditorToggle.IsChecked, Mode=TwoWay}"
              OpenOn="{Binding #Details}" Placement="Right" DialogSize="290"
-             PushOffsetPercent="0.18" Title="Order details" IsShowMask="False">
+             PushDistance="18%" Title="Order details" IsMaskVisible="False">
     <Panel>
         <atom:Button Content="Open nested drawer" Click="ShowNested" />
         <atom:Drawer x:Name="Nested" Title="Route check" Placement="Right" DialogSize="185" />

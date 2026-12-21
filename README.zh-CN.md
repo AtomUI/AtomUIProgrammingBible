@@ -173,7 +173,7 @@ dotnet run -c Release
 - [OtpEntryWorkbench](samples/OtpEntryWorkbench/README.md) — 粘贴验证码，检查数字过滤与完成事件。
 - [DraftSaveWorkbench](samples/DraftSaveWorkbench/README.md) — 构建控件包并在消费应用中测试。
 - [DesignLanguageAndResources](samples/DesignLanguageAndResources/README.md) — 发布后切换主题，验证打包资源。
-- [MigrationAndCompatibility](samples/MigrationAndCompatibility/README.md) — 将草稿从 6.2.15 迁至 6.3.3，再验证回退。
+- [MigrationAndCompatibility](samples/MigrationAndCompatibility/README.md) — 将草稿从 6.2.15 迁至 6.4.0-preview.1，再验证回退。
 - [AiAssistedDevelopment](samples/AiAssistedDevelopment/README.md) — 在同版 AgentDocs 中查证进度条属性。
 - [ConversationUI](samples/ConversationUI/README.md) — 用本地回复测试流式生成与重试，无需 API 密钥。
 
@@ -181,7 +181,7 @@ dotnet run -c Release
 
 ## 版本与升级
 
-`release/6.0` 分支维护 **AtomUI 6.x** 手册。当前主要示例使用 AtomUI **6.3.5**、Avalonia **12.2.1** 和 .NET **10**。迁移与 AgentDocs 练习保留各自指定的版本，便于复现对照结果。
+`release/6.0` 分支维护 **AtomUI 6.x** 手册。当前教程按 [AtomUI 6.4.0-preview.1 预览版](src/zh-Hans/changelog/releases/6-4-0-preview-1.md) 与 Avalonia **12.2.2** 编写。桌面示例使用 .NET 10，Browser 使用 .NET 11。迁移练习保留 6.2.15 起点，AgentDocs 用 6.3.3 历史知识包演示版本校验。
 
 跨多个版本升级时，先看[升级路线](src/zh-Hans/changelog/upgrade-path.md)。如果旧属性无法编译，可以用原名称查[变更索引](src/zh-Hans/changelog/by-component.md)。
 

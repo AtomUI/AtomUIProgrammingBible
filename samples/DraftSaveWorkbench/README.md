@@ -18,4 +18,4 @@ dotnet run --project Workbench.Consumer -c Release
 
 第 34 章沿用本目录的控件包、Ant Design 取值包和保存命令。派生语言、资源包和消费验证工程位于同级的 [DesignLanguageAndResources](../DesignLanguageAndResources/README.md)。
 
-第 36 章在同级的 [MigrationAndCompatibility](../MigrationAndCompatibility/README.md) 保留 6.2.15 与 6.3.3 的迁移对照工程、草稿样本和回退步骤。
+第 36 章在同级的 [MigrationAndCompatibility](../MigrationAndCompatibility/README.md) 保留 6.2.15 与 6.4.0-preview.1 的迁移对照工程、草稿样本和回退步骤。

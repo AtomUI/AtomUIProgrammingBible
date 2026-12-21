@@ -35,7 +35,13 @@ title: 字段校验
 | `FormStringLengthValidator` | 按 UTF-16 代码单元检查长度，上下限均包含边界。下限为默认值 0 时，空白值可以通过。 |
 | `FormNotNullValidator` | 值必须存在，空字符串仍可通过。 |
 | `FormUrlValidator` | 要求采用 `http`、`https` 或 `ftp` 的绝对 URL，主机名需为带点的域名。 |
-| `FormAssertValidator` | 直接返回 `AssertResult`，可用 `Delay` 在演示中复现延迟校验。 |
+| `FormAssertValidator` | 直接返回 `Result`，可用 `Delay` 在演示中复现延迟校验。 |
+
+### 条件字段隐藏后要不要校验
+
+订单选择「自提」会隐藏配送地址。`Form.ValidateScope` 默认为 `VisibleOnly`，隐藏地址通常不再阻止提交。若隐藏的订单号仍须检查，在那个 `FormItem` 上显式设置 `IsValidatedWhenHidden="True"`。反过来，选择 `ValidateScope="All"` 后，可以用 `IsValidatedWhenHidden="False"` 让隐藏地址退出校验。未设置单项值时才跟随表单范围。
+
+纯说明行把 `IsValueItem` 设为 `False`。切换自提和配送各提交一次，分别检查错误列表与提交字段。若应用还要删除失效的旧地址，应在组装请求时按配送方式处理。
 
 ### 选择校验时机
 
@@ -45,7 +51,7 @@ title: 字段校验
 | `OnBlur` | 键盘焦点离开该表单项时检查。 |
 | `OnSubmit` | 字段等待提交或显式校验，适合填完一轮后处理错误。 |
 
-提交会执行表单校验。应用也可调用 `ValidateAsync()` 单独检查字段状态，并用 `FormValidateOptions.FieldNames` 限定检查范围。设置规则的 `WarningOnly="True"` 后，检查失败会显示警告，提交仍可通过。
+提交会执行表单校验。应用也可调用 `ValidateAsync()` 单独检查字段状态，并用 `FormValidateOptions.FieldNames` 限定检查范围。设置规则的 `IsWarningOnly="True"` 后，检查失败会显示警告，提交仍可通过。
 
 ### 显示错误并返回输入位置
 
@@ -66,6 +72,6 @@ title: 字段校验
 | 把名称修正为「办公耗材（补单）」再提交 | 校验通过，提交值包含修正后的名称。 |
 | 出现错误后点「重置」 | 恢复打开抽屉时的名称，清除本轮错误。 |
 
-![名称为空的订单表单显示必填错误，输入框处于焦点状态](./images/form-validation-error.webp)
+![Browser 订单抽屉用英文提示名称必填，左侧第一行的原名称仍然存在](./images/form-validation-error.webp)
 
-验证成功、失败及重置的事件处理见[提交与重置](./submit-and-reset.md)。 [校验报告源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Controls/Form/FormValidateReport.cs)
+验证成功、失败及重置的事件处理见[提交与重置](./submit-and-reset.md)。 [校验报告源码](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Controls/Form/FormValidateReport.cs)

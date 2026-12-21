@@ -4,7 +4,7 @@ title: 开关
 
 ## 12.3 开关
 
-用 `ToggleSwitch` 表示用户操作后立即切换的布尔设置，例如是否启用配送通知。应用读取 `IsChecked`，并通过 `OnContent`、`OffContent` 提供状态标签。
+用户打开配送通知后，`ToggleSwitch.IsChecked` 立即反映新选择。服务端确认之前用 `IsLoading` 阻止再次切换。分别用 `OnContent`、`OffContent` 给出两种状态的文字，`OnContentOffset` 和 `OffContentOffset` 是布局计算出的只读结果。
 
 ```xml
 <atom:ToggleSwitch IsChecked="{Binding AlertsEnabled, Mode=TwoWay}"
@@ -14,7 +14,7 @@ title: 开关
 <atom:ToggleSwitch IsEnabled="False" OnContent="On" OffContent="Off" />
 ```
 
-远端写入由应用发起。等待响应时设置 `IsLoading`，控件显示处理状态并阻止再次切换。请求结束后解除处理状态，失败时由应用恢复保留的旧值或提供重试。权限或策略决定该值不可编辑时用 `IsEnabled="False"`。 [ToggleSwitch 实现](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Controls/Switch/AbstractToggleSwitch.cs)
+远端写入由应用发起。等待响应时设置 `IsLoading`，控件显示处理状态并阻止再次切换。请求结束后解除处理状态，失败时由应用恢复保留的旧值或提供重试。权限或策略决定该值不可编辑时用 `IsEnabled="False"`。 [ToggleSwitch 实现](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Controls/Switch/AbstractToggleSwitch.cs)
 
 点 Email alerts 观察从 Off 切到 On 以及读数，再尝试操作另外两个开关，比较处理中和禁用两种状态。
 

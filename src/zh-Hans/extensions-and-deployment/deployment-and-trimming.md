@@ -4,9 +4,9 @@ title: 发布与裁剪
 
 从[第 33 章的草稿保存栏](./custom-control-package.md)和[第 34 章的消费应用](./design-language-and-resource-packs.md)继续，把 `Workbench.LanguageConsumer` 发布成三种桌面产物。在输出目录直接启动，对照同一笔 `ORD-1001` 验证裁剪后还能切换 Cedar、读到中文译文并保存草稿。
 
-本文以 .NET SDK `10.0.403`、运行时及 ILCompiler `10.0.14`、AtomUI `6.3.5`、Avalonia `12.2.1` 为例，目标为 `osx-arm64`。原始示例的运行环境是 macOS 27.2.1 arm64，NativeAOT 构建使用 Xcode 26.6。先按第 33、34 章命令准备六个本地 NuGet 包，再进入 `samples/DesignLanguageAndResources/`。[完整消费应用源码](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/DesignLanguageAndResources/Workbench.LanguageConsumer)
+本文以 .NET SDK `10.0.403`、运行时及 ILCompiler `10.0.14`、AtomUI `6.4.0-preview.1`、Avalonia `12.2.2` 为例，目标为 `osx-arm64`。原始示例的运行环境是 macOS 27.2.1 arm64，NativeAOT 构建使用 Xcode 26.6。先按第 33、34 章命令准备六个本地 NuGet 包，再进入 `samples/DesignLanguageAndResources/`。[完整消费应用源码](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/DesignLanguageAndResources/Workbench.LanguageConsumer)
 
-使用 AtomUI 6.3.5 的非多线程 Browser 应用要随 WASM 一并部署同次构建的静态资源，以装载 `AtomUI.Native` 提供的输入兼容初始化器。 [6.3.5 Browser 升级](./migration-and-compatibility.md)
+使用 AtomUI 6.4.0-preview.1 的非多线程 Browser 应用要随 WASM 一并部署同次构建的静态资源，以装载 `AtomUI.Native` 提供的输入兼容初始化器。 [6.4.0-preview.1 Browser 升级](./migration-and-compatibility.md)
 
 ## 35.1 桌面发布
 
@@ -57,7 +57,7 @@ dotnet publish Workbench.LanguageConsumer -c Release -r osx-arm64 \
   -p:PublishProfile=NativeAot -o ../artifacts/publish/osx-arm64/NativeAot
 ```
 
-使用 AtomUI 6.3.5 正式包时，`AtomUI.Controls.Shared` 可能报告 `IL2104`。在同一发布命令中设置 `-p:TrimmerSingleWarn=false` 可展开明细。若出现 `IL2075` 且指向 `ListCollectionView.ItemType`，说明裁剪器无法确认运行时取到的集合类型保留了 `GetInterfaces()` 所需的接口信息。用实际裁剪产物核对排序和空集合首次新增，再按所用框架版本核对修复。保留这条诊断，避免用关闭分析代替验证。
+遇到 `IL2104` 时，在同一发布命令中加 `-p:TrimmerSingleWarn=false` 展开明细。旧版 6.3.5 的 `ListCollectionView.ItemType` 诊断需要结合当时的调用点分析。当前制品要单独检查警告，并验证空集合首次新增、排序和语言切换。
 
 > [!IMPORTANT]
 > 保留三次 `dotnet publish` 的日志。发布退出码和诊断检查用于确认生成阶段，资源和交互由发布物运行结果确认。如果启动报告缺少取值，优先检查真实入口调用、语言与取值包的对应关系，以及实际发布所安装的包版本。
@@ -99,6 +99,6 @@ publish_mode=NativeAot
 
 ![NativeAOT 应用显示订单草稿、文档图标、订单号、Cedar 主题的保存按钮和计数 1](./images/published-app-smoke.webp)
 
-*图中为原始 AtomUI 6.3.3 示例在 macOS 27.2.1 arm64 上直接运行的 `osx-arm64` NativeAOT 发布物。选用 Cedar 紧凑主题与简体中文，按一次空格完成保存后的实际画面。*
+*图中为原始 AtomUI 6.3.5 示例在 macOS 27.2.1 arm64 上直接运行的 `osx-arm64` NativeAOT 发布物。选用 Cedar 紧凑主题与简体中文，按一次空格完成保存后的实际画面。*
 
-本轮三种 macOS arm64 产物均通过启动、切换、聚焦、空格保存与关闭验证。若应用面向其他系统或架构，使用对应产物复验同一条操作路径，再核对各平台的窗口装饰、系统依赖和分发配置。
+6.3.5 示例在三种发布模式下完成过上述桌面操作。6.4.0-preview.1 已在 macOS arm64 构建三种发布物。升级后仍需在发布物中逐项检查切换、焦点、保存和关闭。若应用面向其他系统或架构，使用对应产物复验同一条操作路径，再核对各平台的窗口装饰、系统依赖和分发配置。

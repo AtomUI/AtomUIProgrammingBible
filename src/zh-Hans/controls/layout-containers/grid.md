@@ -28,11 +28,11 @@ title: 行列栅格
 | `Row.IsWrapped` | 默认为 `true`。当前行容纳不下时安排到下一行。 |
 | `Col.Offset`、`Order` | 分别给列预留前置栅格和调整布局顺序。核对键盘遍历顺序时，仍应实际走一遍焦点。 |
 
-行会读取最近的 `IMediaBreakAwareControl`。在无限可用宽度下测量时，行无法按一个确定的总宽度分配跨度。遇到列未换行，优先检查父容器给出的宽度和当前断点，再检查跨度。 [Row 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Controls/Grid/Row.cs) · [Col 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Controls/Grid/Col.cs)
+行会读取最近的 `IMediaBreakAwareControl`。在无限可用宽度下测量时，行无法按一个确定的总宽度分配跨度。遇到列未换行，优先检查父容器给出的宽度和当前断点，再检查跨度。 [Row 源码](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Controls/Grid/Row.cs) · [Col 源码](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Controls/Grid/Col.cs)
 
 ### 宽窄对照
 
-在「响应式断点」示例中点击 Wide 和 Narrow。宽时两列在一行，窄时两列各占一行，顺序一致。 [响应式断点与在线示例](./breakpoints.md)
+在「响应式断点」示例中依次点击 Wide、Compact、Narrow。Compact 时 504 DIP 已低于本例的 576 DIP 断点，所以栅格会先于 Flex 换行。宽时两列在一行，窄时两列各占一行，顺序一致。 [响应式断点与在线示例](./breakpoints.md)
 
 ![宽容器中的 24 列布局，订单摘要和操作同处一行](./images/responsive-grid-wide.webp)
 

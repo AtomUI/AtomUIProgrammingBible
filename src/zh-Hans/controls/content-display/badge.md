@@ -23,7 +23,7 @@ title: 徽标
 | 控件 | 配置与显示 |
 | --- | --- |
 | `CountBadge` | `Count` 超过 `OverflowCount` 后显示上限加号。零值默认隐去，需要显示时设 `IsZeroVisible="True"`。 |
-| `DotBadge` | 用 `Status` 选择预设状态色，用 `BadgeIsVisible` 开关圆点。 |
+| `DotBadge` | 用 `Status` 选择预设状态色，`IsBadgeVisible` 控制是否请求显示，`IsEffectiveBadgeVisible` 反映实际可见性。圆点默认有描边，可用 `IsBordered="False"` 去掉。 |
 | `RibbonBadge` | 将简短文字写入 `Text`，缎带贴在目标角落。内容宽度变化后检查缎带是否遮挡标题。 |
 
 计数和圆点有锚定目标时，可以用 `Offset` 调整相对位置。若徽标伸出目标边缘，为它留出可见空间。重要状态同时用可读文字表示，方便用户区分仅凭颜色难以判断的情况。

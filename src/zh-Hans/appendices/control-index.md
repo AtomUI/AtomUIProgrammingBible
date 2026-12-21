@@ -2,7 +2,7 @@
 title: 附录 B　控件索引
 ---
 
-先按中文任务定位小节，或在页面里查找完整的 .NET 类型名。Gallery 列给出可对照的示例家族，部分用法直接参照正文。类型按 6.3.5 的程序集分组，列中省略包名前缀。需要注册代码时请查[附录 A](./packages-and-registration.md)。
+先按中文任务定位小节，或在页面里查找完整的 .NET 类型名。Gallery 列给出可对照的示例家族，部分用法直接参照正文。类型按 6.4.0-preview.1 的程序集分组，列中省略包名前缀。需要注册代码时请查[附录 A](./packages-and-registration.md)。
 
 ## 按业务选择
 
@@ -27,6 +27,8 @@ title: 附录 B　控件索引
 | `LoadingIndicator`、`InfoFlyout` | [21.1 加载与占位](../controls/loading-and-feedback/loading-and-skeleton.md) 的 `Spin` 和 `SpinIndicator`，[22.2 基础弹层](../controls/overlays-and-dialogs/popups-and-flyouts.md) 的 `FlyoutHost` |
 | `Palette` | [25.2 品牌色](../theming-and-localization/tokens-and-scoped-theming.md) 的品牌色和令牌 |
 
+从 6.3.5 升级时，先用[预览版迁移表](../changelog/releases/6-4-0-preview-1.md)查旧类型和属性。下表列出当前类型所在的程序集。`DateTimeRange` 在 Shared 程序集，C# 命名空间仍为 `AtomUI.Desktop.Controls`。`EntityKey` 和 `ImagePreviewItem` 也在 Shared，使用 `AtomUI.Controls`。
+
 ## 程序集缩写
 
 - `Core` 对应 `AtomUI.Core`。
@@ -50,7 +52,7 @@ title: 附录 B　控件索引
 | [8.6 分割面板](../controls/layout-containers/splitter.md) | Splitter | Desktop · `Splitter`<br>Controls · `Thumb` |
 | [8.7 侧栏](../controls/layout-containers/split-view.md) | 见正文 | Desktop · `SplitView` |
 | [8.8 滚动区域](../controls/layout-containers/scrolling.md) | 见正文 | Desktop · `ScrollViewer`、`ScrollBar`、`ScrollBarThumb` |
-| [8.9 响应式断点](../controls/layout-containers/breakpoints.md) | Grid | Controls · `MediaBreakPointIndicator` |
+| [8.9 响应式断点](../controls/layout-containers/breakpoints.md) | Grid · AdaptiveLayout | Controls · `MediaBreakPointIndicator`、`AdaptiveLayout`、`AdaptivePane`、`AdaptivePaneState`、`PaneGrowthRange` |
 
 ## 按钮与命令
 
@@ -67,7 +69,7 @@ title: 附录 B　控件索引
 | 主讲节 | Gallery | 类型与程序集 |
 | --- | --- | --- |
 | [10.1 菜单](../controls/navigation/menu.md) | Menu | Desktop · `Menu`、`ContextMenu`、`MenuItem`、`MenuItemGroup`、`MenuSeparator` |
-| [10.2 导航菜单](../controls/navigation/nav-menu.md) | Nav | Desktop · `SideNav`、`TopNav`、`NavNode`、`NavGroup`、`NavDivider`、`NavFlyoutPresenter`、`INavNode`、`INavEntry`、`NavNodeKey`、`NavNodeSelectedEventArgs`、`NavItemClickEventArgs` |
+| [10.2 导航菜单](../controls/navigation/nav-menu.md) | Nav | Desktop · `SideNav`、`TopNav`、`NavNode`、`NavGroup`、`NavDivider`、`NavFlyoutPresenter`、`INavNode`、`INavEntry`、`NavNodeSelectedEventArgs`、`NavItemClickEventArgs`<br>Shared · `EntityKey` |
 | [10.3 面包屑](../controls/navigation/breadcrumb.md) | Breadcrumb | Desktop · `Breadcrumb`、`BreadcrumbItem` |
 | [10.4 步骤条](../controls/navigation/steps.md) | Steps | Desktop · `Steps`、`StepsItem` |
 | [10.5 标签页与标签栏](../controls/navigation/tabs.md) | TabControl · TabStrip | Desktop · `TabControl`、`CardTabControl`、`TabStrip`、`CardTabStrip`、`TabItem`、`TabStripItem`、`BaseTabControl` |
@@ -83,7 +85,7 @@ title: 附录 B　控件索引
 | [11.4 提及输入](../controls/text-and-numeric-input/mentions.md) | Mentions | Desktop · `Mentions` |
 | [11.5 验证码输入](../controls/text-and-numeric-input/otp-line-edit.md) | LineEdit | Desktop · `OtpLineEdit` |
 | [11.6 数值输入与步进](../controls/text-and-numeric-input/numeric-input.md) | NumberUpDown · ButtonSpinner | Desktop · `NumericUpDown`、`ButtonSpinner` |
-| [11.7 滑块与评分](../controls/text-and-numeric-input/slider-and-rating.md) | Slider · Rate | Desktop · `Slider`、`Rate`、`SliderThumb`、`SliderTrack` |
+| [11.7 滑块与评分](../controls/text-and-numeric-input/slider-and-rating.md) | Slider · Rate | Desktop · `Slider`、`Rate`、`SliderThumb`、`SliderTrack`、`DragValueUpdateMode` |
 
 ## 选择控件
 
@@ -102,9 +104,9 @@ title: 附录 B　控件索引
 
 | 主讲节 | Gallery | 类型与程序集 |
 | --- | --- | --- |
-| [13.1 日期选择器](../controls/date-and-time/date-picker.md) | DatePicker | Desktop · `DatePicker`、`RangeDatePicker` |
+| [13.1 日期选择器](../controls/date-and-time/date-picker.md) | DatePicker | Desktop · `DatePicker`、`RangeDatePicker`<br>Shared · `DateTimeRange` |
 | [13.2 内嵌日期面板](../controls/date-and-time/date-viewer.md) | DateViewer | Desktop · `DateViewer`、`RangeDateViewer` |
-| [13.3 时间选择器](../controls/date-and-time/time-picker.md) | TimePicker | Desktop · `TimePicker`、`RangeTimePicker`、`TimeViewCell` |
+| [13.3 时间选择器](../controls/date-and-time/time-picker.md) | TimePicker | Desktop · `TimePicker`、`RangeTimePicker`、`TimeViewCell`、`TimeRange` |
 | [13.4 日历](../controls/date-and-time/calendar.md) | Calendar | Desktop · `Calendar`、`LunarCalendar`、`CalendarRangeBar` |
 
 ## 颜色选择
@@ -118,15 +120,15 @@ title: 附录 B　控件索引
 
 | 主讲节 | Gallery | 类型与程序集 |
 | --- | --- | --- |
-| [15.1 文件选择与拖放](../controls/file-upload/file-selection-and-drop.md) | Upload | Desktop · `Upload`、`UploadDefaultDropArea`、`UploadDropZone`、`UploadTrigger`、`IUploadAdmissionPolicy`、`UploadBatchCompletedEventArgs`<br>Shared · `UploadFileInfo`、`IUploadFileSource` |
-| [15.2 上传任务](../controls/file-upload/upload-tasks.md) | Upload | Shared · `UploadFile`、`IUploadTransport`、`UploadRequest`、`UploadProgress`、`UploadResult`、`UploadFileStatus` |
+| [15.1 文件选择与拖放](../controls/file-upload/file-selection-and-drop.md) | Upload | Desktop · `Upload`、`UploadDefaultDropArea`、`UploadDropZone`、`UploadTrigger`、`IUploadAdmissionPolicy`、`UploadAdmissionResult`<br>Shared · `UploadFileInfo`、`IUploadFileSource` |
+| [15.2 上传任务](../controls/file-upload/upload-tasks.md) | Upload | Shared · `UploadFile`、`IUploadTransport`、`UploadRequest`、`UploadProgress`、`UploadResult`、`UploadFileStatus`、`UploadAttemptResult`、`UploadAttemptStatus` |
 
 ## 表单
 
 | 主讲节 | Gallery | 类型与程序集 |
 | --- | --- | --- |
 | [16.1 字段与布局](../controls/forms/fields-and-layout.md) | Form | Desktop · `Form`、`FormItem`、`FormActionsItem`、`FormItemDecorator`<br>Controls · `AbstractForm`、`AbstractFormItem` |
-| [16.2 字段校验](../controls/forms/validation.md) | Form | Controls · `FormAssertValidator`、`FormNotNullValidator`、`FormStringLengthValidator`、`FormStringNotEmptyValidator`、`FormUrlValidator`、`FormValidatorProvider`、`FormValidateFeedback` |
+| [16.2 字段校验](../controls/forms/validation.md) | Form | Controls · `FormAssertValidator`、`FormNotNullValidator`、`FormStringLengthValidator`、`FormStringNotEmptyValidator`、`FormUrlValidator`、`FormValidatorProvider`、`FormValidateFeedback`、`FormValidateScope` |
 | [16.3 提交与重置](../controls/forms/submit-and-reset.md) | Form | Desktop · `SubmitButton`、`ResetButton` |
 
 ## 文本与图像
@@ -137,7 +139,7 @@ title: 附录 B　控件索引
 | [17.2 长文本](../controls/text-and-images/long-text.md) | 见正文 | Desktop · `MarqueeLabel`、`OverflowTip` |
 | [17.3 图标](../controls/text-and-images/icons.md) | Icon | Controls · `IconPresenter`、`IconTemplatePresenter`<br>Icons · `AntDesignIcon`、`AntDesignIconProvider` |
 | [17.4 异步图像](../controls/text-and-images/async-image.md) | ImagePreviewer | Controls · `AsyncImage` |
-| [17.5 图片预览](../controls/text-and-images/image-preview.md) | ImagePreviewer | Desktop · `ImagePreviewer`、`ImageGroupPreviewer` |
+| [17.5 图片预览](../controls/text-and-images/image-preview.md) | ImagePreviewer | Desktop · `ImagePreviewer`、`ImageGroupPreviewer`<br>Shared · `ImagePreviewItem`、`ImageSwitchMode` |
 | [17.6 头像](../controls/text-and-images/avatar.md) | Avatar | Controls · `Avatar`<br>Desktop · `AvatarGroup` |
 | [17.7 二维码与水印](../controls/text-and-images/qr-and-watermark.md) | QRCode · Watermark | Controls · `Watermark`、`ImageGlyph`、`TextGlyph`<br>Desktop · `QRCode` |
 | [17.8 文本动效](../controls/text-and-images/text-motion.md) | TextEffects | Controls · `TextReveal`、`TextMorph`、`TextShimmer` |
@@ -198,7 +200,7 @@ title: 附录 B　控件索引
 | [22.3 菜单与树浮层](../controls/overlays-and-dialogs/menu-and-tree-flyouts.md) | Menu · TreeView | Desktop · `MenuFlyout`、`TreeViewFlyout`、`MenuFlyoutPresenter`、`TreeViewFlyoutPresenter` |
 | [22.4 气泡确认](../controls/overlays-and-dialogs/popup-confirm.md) | PopupConfirm | Desktop · `PopupConfirm` |
 | [22.5 抽屉](../controls/overlays-and-dialogs/drawer.md) | Drawer | Desktop · `Drawer` |
-| [22.6 对话框与消息框](../controls/overlays-and-dialogs/dialog-and-message-box.md) | Modal | Desktop · `Dialog`、`MessageBox`、`DialogButton`、`DialogButtonBox` |
+| [22.6 对话框与消息框](../controls/overlays-and-dialogs/dialog-and-message-box.md) | Modal | Desktop · `Dialog`、`MessageBox`、`DialogButton`、`DialogButtonBox`、`DialogResult`、`DialogStandardButton`、`MessageBoxKind` |
 
 ## 桌面窗口
 

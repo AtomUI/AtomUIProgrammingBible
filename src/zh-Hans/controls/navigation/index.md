@@ -2,9 +2,9 @@
 title: 导航
 ---
 
-订单工作台里，「打开草稿」「前往配送页」「返回父级」「进入下一步」和「查询下一页」是不同的动作。选控件时先决定由谁持有当前位置，以及激活一个条目后是执行命令、更新选中项，还是请求应用改变状态。
+在工作台里选「发货」会改变页面，点「保存」只执行一条命令，翻页则要用原条件重查。先确定应用需要保存的是节点键、选中页签、步骤序号还是查询页码。下表按这些不同的状态选择入口。
 
-本章示例使用 AtomUI 6.3.5、Avalonia 12.2.1 和 Ant Design 桌面取值。应用启用 `UseDesktopControls()`，示例 AXAML 使用 `xmlns:atom="https://atomui.net"`。Browser 例在单视图内运行。使用 6.3.5 的项目可在 10.2 查旧 `NavMenu` 的迁移对应关系。 [启动与注册](../../fundamentals/startup-and-registration.md) · [6.3.5 导航迁移](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/releases/6.3.5-api-changes.zh-CN.md#导航)
+本章示例使用 AtomUI 6.4.0-preview.1、Avalonia 12.2.2 和 Ant Design 桌面取值。应用启用 `UseDesktopControls()`，示例 AXAML 使用 `xmlns:atom="https://atomui.net"`。Browser 例在单视图内运行。从 6.3.3 或更早版本升级时，可在 10.2 查旧 `NavMenu` 的迁移对应关系。 [启动与注册](../../fundamentals/startup-and-registration.md) · [6.4.0-preview.1 导航迁移](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/docs/releases/6.4.0-preview.1-api-changes.zh-CN.md#layout)
 
 | 读者任务 | 对应小节 |
 | --- | --- |

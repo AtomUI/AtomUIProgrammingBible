@@ -23,6 +23,13 @@ title: 进度
 
 示例把目标值放在根视图 `Screen` 的 `TaskProgress` 上，四个控件分别绑定该值。控件可以对 `Value` 播放过渡，界面的业务状态文字也读取同一个任务值。
 
+想把已完成部分设为绿色、剩余部分保留浅灰色，在同一进度条上设置两种画刷。`StrokeThickness` 控制粗细。分段进度可用 `StepBrushes` 按段给色，计算出的分段值由控件维护。
+
+```xml
+<atom:ProgressBar Minimum="0" Maximum="100" Value="60"
+                  StrokeBrush="#16835E" RailBrush="#E9EDF2" StrokeThickness="8" />
+```
+
 `IsProgressInfoVisible` 控制数值说明是否可见，`ProgressTextFormat` 可调整说明的格式。可测量任务用实际已处理量更新绑定值；总量未知时可使用 `IsIndeterminate` 表示正在处理。设置 `Status="Exception"` 会显示异常取值，业务界面还可提供原因和后续处理说明。
 
 ![四种进度控件共用同一数值，分别呈现线形、分段、环形和带缺口的仪表盘](./images/progress-variants.webp)

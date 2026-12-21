@@ -9,10 +9,10 @@ title: 附录 C　平台与宿主
 | 任务 | 桌面窗口 | Browser 单视图 | 阅读入口 |
 | --- | --- | --- | --- |
 | 启动页面 | `IClassicDesktopStyleApplicationLifetime.MainWindow` | `ISingleViewApplicationLifetime.MainView` | [4.1 宿主职责](../fundamentals/startup-and-registration.md) |
-| 侧栏和页面布局 | 窗口缩放后检查正文留位 | 6.3.5 可以直接打开 `SplitView`，注意嵌入视口宽度 | [8.7 侧栏](../controls/layout-containers/split-view.md) |
-| 验证码和输入法 | 测试真实键盘、组合输入和跨应用粘贴 | 6.3.5 支持 `OtpLineEdit`，粘贴受页面权限影响 | [11.5 验证码输入](../controls/text-and-numeric-input/otp-line-edit.md) |
+| 侧栏和页面布局 | 窗口缩放后检查正文留位 | 6.4.0-preview.1 可以直接打开 `SplitView`，注意嵌入视口宽度 | [8.7 侧栏](../controls/layout-containers/split-view.md) |
+| 验证码和输入法 | 测试真实键盘、组合输入和跨应用粘贴 | 6.4.0-preview.1 支持 `OtpLineEdit`，粘贴受页面权限影响 | [11.5 验证码输入](../controls/text-and-numeric-input/otp-line-edit.md) |
 | 附件 | 文件选择、目录和系统拖放分别测试 | 通过浏览器选择文件，按内容源打开流 | [15.1 文件选择与拖放](../controls/file-upload/file-selection-and-drop.md) |
-| 菜单、提示和树浮层 | 检查原生弹层和显示器工作区 | 使用单视图覆盖层，6.3.5 可使用默认树呈现器 | [22.2 基础弹层](../controls/overlays-and-dialogs/popups-and-flyouts.md) · [22.3 菜单与树浮层](../controls/overlays-and-dialogs/menu-and-tree-flyouts.md) |
+| 菜单、提示和树浮层 | 检查原生弹层和显示器工作区 | 使用单视图覆盖层，6.4.0-preview.1 可使用默认树呈现器 | [22.2 基础弹层](../controls/overlays-and-dialogs/popups-and-flyouts.md) · [22.3 菜单与树浮层](../controls/overlays-and-dialogs/menu-and-tree-flyouts.md) |
 | 预览图片 | 可打开独立预览窗口，检查模态关系和置顶 | 在可见视图内展示覆盖层 | [17.5 图片预览](../controls/text-and-images/image-preview.md) |
 | 弹出确认 | 根据所有者及模态需求选择对话框或消息框 | 留在当前视图的覆盖层 | [22.6 对话框与消息框](../controls/overlays-and-dialogs/dialog-and-message-box.md) |
 | 启动屏 | 可由独立启动窗口交接给主窗口 | 在视图中展示加载和就绪状态 | [23.2 启动屏](../controls/desktop-windows/splash.md) |
@@ -22,7 +22,7 @@ title: 附录 C　平台与宿主
 
 ## 在 macOS 上检查原生窗口
 
-以下操作在 macOS 27.2.1、Apple Silicon、2 倍缩放下以 AtomUI 6.3.5、Avalonia 12.2.1 的桌面应用复验。屏幕坐标只用于判断边界。换显示器后应重新取得工作区。
+本节保留上一稳定版的实测边界。预览版调整了 macOS 实时缩放时的标题栏按钮位置和 Windows 10 顶部边框。升级后需在目标桌面拖动缩放并复查窗口边缘。以下操作在 macOS 27.2.1、Apple Silicon、2 倍缩放下以 AtomUI 6.3.5、Avalonia 12.2.1 的桌面应用复验。屏幕坐标只用于判断边界。换显示器后应重新取得工作区。
 
 1. **锚定与边缘。** 在窗口中央和靠近屏幕右边缘各打开一次菜单、工具提示和带备注框的弹层。三个内容根都位于原生 `PopupRoot` 内。在右侧余量不足时，右置提示移到按钮左侧。检查实际内容矩形位于当前屏幕工作区，关闭备注框后输入焦点回到按钮。参见 [10.1 菜单](../controls/navigation/menu.md)、[22.1 工具提示](../controls/overlays-and-dialogs/tooltip.md)。
 2. **图片预览。** 给单图及图组设置 `IsDialogModal=True`，分别关闭和开启 `IsDialogTopmost`。打开后核对 `Owner` 是发起窗口。单图放大一次，倍率从 1 变为 1.5。图组点下一张，索引从 0 变为 1。通过预览控件将 `IsOpen` 设为 `false`，等窗口关闭后检查原触发控件获得焦点。

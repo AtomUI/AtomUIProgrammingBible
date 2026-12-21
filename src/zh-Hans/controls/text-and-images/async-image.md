@@ -4,7 +4,7 @@ title: 异步图像
 
 ## 17.4 异步图像
 
-用 `AsyncImage` 在固定区域显示包裹照片，并为加载过程和失败准备可读的内容。给显示区约定尺寸，换图时可以保留相同的布局。
+在固定的图像区加载包裹正面图。加载过程中换成侧面图，先前的响应即使晚到也不应覆盖当前图片。`AsyncImage.IsImageLoading`、`IsImageLoaded` 和 `IsImageLoadFailed` 分别适合绑定等待、成功和失败界面。只有失败时才给读者重试入口。
 
 ```xml
 <atom:AsyncImage x:Name="Preview" Height="245" Stretch="Uniform">

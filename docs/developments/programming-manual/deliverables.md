@@ -1,5 +1,19 @@
 # AtomUI 编程手册交付与验收
 
+## 2026-12-21 · 6.4.0-preview.1 本地联验
+
+本轮对照 AtomUI `v6.4.0-preview.1`，提交 `30eb16d1bfcbda37ad285b98356d87fb1c86ced3`。还原的 21 个同版 AtomUI 包在 nuspec 中均指向该提交。配套 Avalonia 12.2.2，Alibaba 字体包保持 6.3.2。手册和 [Browser 示例库](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0)均在 `release/6.0` 的工作目录中修订，起点分别为 `88ec09463c7ac28bea33ffe870bf4bfcb915261a` 与 `1972e603203788d857bdd3580dc2d655ec9a4aab`。以下首版任务记录保留原版本和原宿主的验证范围。
+
+| 对象 | 本地结果 |
+| --- | --- |
+| [正文](../../../src/zh-Hans/Index.md)与[迁移表](../../../src/zh-Hans/changelog/releases/6-4-0-preview-1.md) | 138 页现行正文与附录、5 页变更入口、42 页逐版记录均有导航。检查 1,182 处本地引用和 207 处可映射到本地源码的仓库引用。按 1024 与 375 像素宽度用 Markdown 渲染后在 Chrome 检查 185 页，142 处图片均加载，代码围栏、示例标记与页面宽度检查通过。 |
+| [桌面工程](../../../samples/README.md) | SDK 10.0.403，19 个项目。打包六个 `1.0.2-preview.1` 本地包，消费端两个 Headless 测试通过。由正文还原安装、核对单、查询、编辑、异步工作台五个阶段，Release 编译通过。另编译手动上传、时间线、进度和自适应布局等片段。 |
+| 升级、知识包与发布 | 6.2.15 样本经 After 转成 v2，保留 `ORD-1001`、办公耗材、Dark 和 Compact。查询 6.3.3 知识包可取得进度条属性，请求 6.4.0-preview.1 时拒绝版本不匹配。`osx-arm64` 的 SelfContained、Trimmed、NativeAot 生成成功，确认 Inter 字体字节在三种制品中。 |
+| Browser | SDK 11.0.100，`dotnet restore AtomUI.ManualExamples.slnx --locked-mode`、Release 构建和 `./scripts/verify-repository.sh` 通过。91 个工程零警告零错误，末次 GroupBox 改动单项复编通过。91 个页面嵌入键及高度与 catalog 一致。下列五项通过本地 HTTP 加载发布目录，均含 `AtomUI.Native.lib.module.js`。 |
+| Chrome 交互与配图 | `Layout_Responsive` 在 720、504、400 DIP 切换完整、紧凑和收起状态，恢复后保留编辑状态。`Form_Basics` 全选退格、空提交、重置。`DataGrid_RowEditing` 拒绝提交、保存原草稿并重试。`Order_Edit` 校验、取消、保存和翻页。`Upload_Queue` 准入 3、拒绝 3、失败后重试、取消与清空。从这些发布物取得六张 WebP，复核视口及无损编码。 |
+
+本地渲染没有启动或同步 DocsKit、Showcase。仅上述五个 Browser 工程做了发布物交互复验。桌面发布物尚未逐项操作，Windows、Linux 和历史配图未在本轮全量复测。两库提交后再按实际提交登记站点内容身份。
+
 ## 成稿交付物
 
 | 产物 | 位置或身份 | 生产与验收 |
@@ -42,5 +56,5 @@
 - [全书文档审核](tasks/BOOK-02.md#全书文档审核)已通过。独立试读、目标系统实测和站点交付分别按对应记录判定。
 
 - 计划已覆盖定稿目录、已知版本页、早期补证、成稿和交接。基础状态以各卡为准。
-- 6.0.0–6.0.4 的发行依据已由 REL-60-EARLY 补齐。现有 41 个版本页的覆盖与验证边界见 [BOOK-02](tasks/BOOK-02.md#本轮技术核对)。
+- 6.0.0–6.0.4 的发行依据已由 REL-60-EARLY 补齐。首版 41 个稳定版本页的覆盖与验证边界见 [BOOK-02](tasks/BOOK-02.md#本轮技术核对)。
 - 生产候选的实际包、跨系统设备、DocsKit 隔离候选目标、当前 API 快照、站点授权和恢复版本在相应阶段核对。它们各自影响技术验收或上线，同一稿件可先完成不依赖这些结果的工作。

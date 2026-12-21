@@ -16,11 +16,13 @@ var options = new DialogOptions
     Title = "Dispatch handoff",
     PlacementTarget = DialogAnchor,
     DialogHostType = DialogHostType.Overlay,
-    StandardButtons = DialogStandardButtons.Parse("Cancel,Ok"),
+    StandardButtons = DialogStandardButton.Cancel | DialogStandardButton.Ok,
     DefaultStandardButton = DialogStandardButton.Ok
 };
 var result = await Dialog.ShowDialogModalAsync(note, null, options);
 ```
+
+若直接持有 `Dialog` 实例，可用 `var result = await dialog.OpenAsync();` 取得 `DialogResult`，按 `IsAccepted`、`IsRejected` 与 `Reason` 判断关闭原因，业务返回值从 `Value` 读。上例使用静态模态方法，取回的是返回值本身。
 
 `DialogButtonBox` 布置标准或自定义 `DialogButton`，应用用返回值读取决策。`BeforeCloseAsync` 可在真正关闭前执行检查。示例在第一次接受时等待并返回 `false`，提示封签仍需检查；再次点击后返回 `true`，对话框完成关闭并返回结果。等待期间用 `IsConfirmLoading` 表示确认还在处理，取消路径直接放行。
 
@@ -32,7 +34,7 @@ var result = await Dialog.ShowDialogModalAsync(note, null, options);
 
 ### 使用标准消息框
 
-用 `MessageBoxOptions.Style` 指定确认样式，用 `OkButtonText` 和 `CancelButtonText` 表达业务动作。示例用 `ShowMessageBoxModalAsync` 等待结果，设置 `HostType = DialogHostType.Overlay`。对于原生窗口，使用 `HostType = DialogHostType.Window`，在对应平台验证所有者、关闭结果和触发位置的焦点归还。
+设置 `Type = MessageBoxKind.Confirm` 选择确认图标，并显式设置 `StandardButtons = DialogStandardButton.Ok | DialogStandardButton.Cancel` 提供两个动作。默认只有 Ok。可用 `OkButtonType` 设主按钮外观，`IsIconVisible` 单独控制图标。用 `OkButtonText` 和 `CancelButtonText` 表达业务动作。示例用 `ShowMessageBoxModalAsync` 等待结果，设置 `HostType = DialogHostType.Overlay`。对于原生窗口，使用 `HostType = DialogHostType.Window`，在对应平台验证所有者、关闭结果和触发位置的焦点归还。
 
 ### 在线操作
 

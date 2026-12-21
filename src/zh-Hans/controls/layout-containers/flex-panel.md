@@ -21,10 +21,10 @@ title: 弹性布局
 | `Flex.Basis`、`Flex.Grow`、`Flex.Shrink` | 子项在主轴上的基础尺寸、分配剩余空间时的权重，以及空间不足时的收缩权重。Grow 分配的是余量。 |
 | `JustifyContent`、`AlignItems`、`AlignContent` | 分别控制行内主轴对齐、同一行的交叉轴对齐、多行整体的交叉轴布局。 |
 
-宽度改变后，先核对行数，再核对各行内的宽度。`Grow` 在所属行内分配空间，因此换行后单独一项可以占满下一行。在横向没有上限的容器里，应先给 FlexPanel 有限宽度。 [FlexPanel 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Controls/FlexPanel/FlexPanel.cs)
+宽度改变后，先核对行数，再核对各行内的宽度。`Grow` 在所属行内分配空间，因此换行后单独一项可以占满下一行。在横向没有上限的容器里，应先给 FlexPanel 有限宽度。 [FlexPanel 源码](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Controls/FlexPanel/FlexPanel.cs)
 
 ![三个弹性项目在宽容器内排成一行，第三项分到更多剩余空间](./images/flex-wrap-wide.webp)
 
 ![窄容器中前两项在第一行，第三项换行](./images/flex-wrap-narrow.webp)
 
-用同一个在线示例来回切换宽度，并比对示例中的行数读数。 [响应式断点与在线示例](./breakpoints.md)
+把三个 144 DIP 的基础宽度和两个 8 DIP 的间距相加，至少需要 448 DIP 才能保持一行。选择 Compact 时可用 504 DIP，仍为一行。选择 Narrow 时只剩 400 DIP，最后一项换到第二行。 [响应式断点与在线示例](./breakpoints.md)

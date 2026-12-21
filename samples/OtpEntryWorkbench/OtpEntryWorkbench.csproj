@@ -7,9 +7,9 @@
         <IsPackable>false</IsPackable>
     </PropertyGroup>
     <ItemGroup>
-        <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
-        <PackageReference Include="AtomUI.Desktop.Controls.Themes.AntDesign" Version="6.3.5" />
-        <PackageReference Include="AtomUI.Generator" Version="6.3.5" PrivateAssets="all" />
+        <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+        <PackageReference Include="AtomUI.Desktop.Controls.Themes.AntDesign" Version="6.4.0-preview.1" />
+        <PackageReference Include="AtomUI.Generator" Version="6.4.0-preview.1" PrivateAssets="all" />
         <PackageReference Include="AtomUI.Fonts.AlibabaSans" Version="6.3.2" />
     </ItemGroup>
 </Project>

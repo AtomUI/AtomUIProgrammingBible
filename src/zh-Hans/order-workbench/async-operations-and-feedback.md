@@ -4,7 +4,7 @@ title: 异步操作与反馈
 
 从[第 31 章的订单编辑工作台](./order-editing.md)继续，把即时保存改成异步保存。当请求还在执行时，重复点击只发出一次保存。保存失败后，用户可以保留草稿并重试；删除订单前会先确认。最后，用启动屏把订单数据交给主窗口。
 
-本章沿用 `AtomUIQuickStart`、`net10.0`、Avalonia 12.2.1 和 AtomUI 6.3.5 的 Ant Design 取值。三笔合成订单保留在进程内，重启会重新生成初始数据。
+本章沿用 `AtomUIQuickStart`、`net10.0`、Avalonia 12.2.2 和 AtomUI 6.4.0-preview.1 的 Ant Design 取值。三笔合成订单保留在进程内，重启会重新生成初始数据。
 
 ## 32.1 防止重复提交
 
@@ -114,7 +114,7 @@ public MainWindow(IEnumerable<Order> orders)
 </atom:DataGridTemplateColumn>
 ```
 
-使用消息框（`MessageBox`）显示目标订单号和名称。`ShowMessageBoxModalAsync()` 以当前 AtomUI `Window` 为宿主，等待用户作出决定。只有 `DialogCode.Accepted` 才调用删除服务。取消后订单列表和页码保持不变。
+使用消息框（`MessageBox`）显示目标订单号和名称。`ShowMessageBoxModalAsync()` 以当前 AtomUI `Window` 为宿主，等待用户作出决定。显式组合 `Ok` 和 `Cancel` 两个按钮。`MessageBoxKind.Confirm` 选择提示类型，只有模态方法返回 `DialogCode.Accepted` 才调用删除服务。取消后订单列表和页码保持不变。
 
 > [!CAUTION]
 > 删除以对话框中显示的订单为准。确认后，该订单会从本次运行的工作台移除。先核对订单号，再按「删除」。
@@ -279,10 +279,11 @@ public partial class MainWindow
                 options: new MessageBoxOptions
                 {
                     Title = "删除订单",
-                    Style = MessageBoxStyle.Confirm,
+                    Type = MessageBoxKind.Confirm,
+                    StandardButtons = DialogStandardButton.Ok | DialogStandardButton.Cancel,
                     OkButtonText = "删除",
                     CancelButtonText = "取消",
-                    OkButtonStyle = MessageBoxOkButtonStyle.Default
+                    OkButtonType = ButtonType.Default
                 },
                 topLevel: this,
                 cancellationToken: token);
@@ -339,7 +340,7 @@ public partial class MainWindow
     private void ShowMessage(string text, MessageType type)
     {
         _messages ??= new WindowMessageManager(this);
-        _messages.Show(new Message(text, type));
+        _messages.Show(new Message(text) { Type = type });
     }
 
     private void StopOrderOperations()

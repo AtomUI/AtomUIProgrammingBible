@@ -2,9 +2,9 @@
 title: 文本与图像
 ---
 
-在订单和仓库界面中，文本说明当前状态，图标帮助识别操作，图像提供查看细节的入口，二维码和水印分别用于编码内容与标识区域。本章用可复现的样本展示这些控件的默认行为和常用设置。
+订单号需要能选择和复制，包裹照片要区分正在加载、加载失败和可以预览。若同时提供图标、二维码或动效，还要让用户在图像未加载、扫描失败或关闭动效时，照样能读到订单号和状态。
 
-示例使用 AtomUI 6.3.5、Avalonia 12.2.1 和 Ant Design 桌面取值。桌面控件组的注册也会启用公共控件组。AXAML 使用 `xmlns:atom="https://atomui.net"`，Ant Design 图标使用 `xmlns:antdicons="https://atomui.net/icons/antdesign"`。 [启动与注册](../../fundamentals/startup-and-registration.md)
+示例使用 AtomUI 6.4.0-preview.1、Avalonia 12.2.2 和 Ant Design 桌面取值。桌面控件组的注册也会启用公共控件组。AXAML 使用 `xmlns:atom="https://atomui.net"`，Ant Design 图标使用 `xmlns:antdicons="https://atomui.net/icons/antdesign"`。 [启动与注册](../../fundamentals/startup-and-registration.md)
 
 | 读者任务 | 对应小节 |
 | --- | --- |

@@ -4,11 +4,11 @@ title: 行详情与顺序
 
 ## 20.6 行详情与顺序
 
-把装货说明放到父行下方，就能在保持表格上下文时查看更多内容。用 `RowDetailsTemplate` 显示详情，设 `RowDetailsVisibilityMode="Collapsed"` 并提供 `DataGridDetailExpanderColumn`，由用户展开指定行。
+先展开首行核对装货说明，收起后再把第三笔订单移到首行。重新展开时按父行键核对，避免把同一位置的新订单当成旧订单。表格是否允许用户调整行顺序由 `IsUserRowReorderingEnabled` 控制。用 `RowDetailsTemplate` 显示详情，设 `RowDetailsVisibilityMode="Collapsed"` 并提供 `DataGridDetailExpanderColumn`，由用户展开指定行。
 
 ```xml
 <atom:DataGrid x:DataType="local:OrderRow" RowDetailsVisibilityMode="Collapsed"
-               CanUserReorderRows="True">
+               IsUserRowReorderingEnabled="True">
     <atom:DataGrid.Columns>
         <atom:DataGridRowReorderColumn />
         <atom:DataGridDetailExpanderColumn />

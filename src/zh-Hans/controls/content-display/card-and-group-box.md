@@ -25,13 +25,13 @@ title: 卡片与分组框
 </atom:Card>
 ```
 
-示例在正文中另放一张 `IsInnerMode="True"` 的说明卡，`ToggleNotes` 切换其可见性。正文需要按网格划分时，可放入 `CardGridContent`，再用 `CardGridItem` 指定单元格。需要多个页签时，正文可使用 `CardTabsContent`。`Cover` 可承载图片等封面内容。
+示例在正文中另放一张 `IsInnerMode="True"` 的说明卡，`ToggleNotes` 切换其可见性。正文需要按网格划分时，可放入 `CardGridContent`，子项用 `Grid.Row`、`Grid.Column` 定位，跨格时设置 `Grid.RowSpan` 和 `Grid.ColumnSpan`。需要多个页签时，正文可使用 `CardTabsContent`。`Cover` 可承载图片等封面内容。
 
 ![订单卡片同时显示标题、附加入口、展开的作业说明和底部审核操作](./images/card-header-and-actions.webp)
 
 ### 为输入分组
 
-将组名放入 `HeaderTitle`，把相互关联的输入放进 `Content`。可用 `HeaderTitlePosition` 选择 `Left`、`Center` 或 `Right`。改变标题位置后，两项核对控件仍属于同一内容区，并保留勾选状态。示例在 AtomUI 6.3.5 中动态移动标题后调用 `InvalidateVisual()`，使边框缺口随标题重新绘制。
+将组名放入 `HeaderTitle`，把相互关联的输入放进 `Content`。可用 `HeaderTitlePosition` 选择 `Left`、`Center` 或 `Right`。改变标题位置后，两项核对控件仍属于同一内容区，并保留勾选状态。默认模板会在标题边界改变时刷新边框缺口。自定义模板时同时检查 `PART_HeaderContent` 和 `PART_Frame`。
 
 ```xml
 <atom:GroupBox HeaderTitle="Seal checks" HeaderTitlePosition="Center">

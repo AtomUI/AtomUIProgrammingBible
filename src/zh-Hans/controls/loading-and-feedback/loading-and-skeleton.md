@@ -19,15 +19,15 @@ title: 加载与占位
 </atom:Spin>
 ```
 
-只需要旋转图形时可以放置 `SpinIndicator`。需要显示区域加载时，由 `Spin` 承载原内容和等待状态，并可通过 `IsMaskBackgroundEnabled`、`IsMaskBlurEnabled` 配置遮罩表现。
+只需要旋转图形时可以放置 `SpinIndicator`。自定义加载图标要随 `Spin` 尺寸预设变化时，清除图标上显式设置的宽高。需要显示区域加载时，由 `Spin` 承载原内容和等待状态，并可通过 `IsMaskBackgroundEnabled`、`IsMaskBlurEnabled` 配置遮罩表现。
 
 ### 布置可替换的骨架
 
-`Skeleton.IsLoading` 切换占位与实际内容，`IsActive` 控制骨架是否播放扫光。可通过 `TitleWidth`、`ParagraphRows` 和 `ParagraphLastLineWidth` 让占位接近实际排版。
+`Skeleton.IsLoading` 切换占位与实际内容，`IsShimmerEnabled` 控制骨架是否播放扫光。可通过 `TitleWidth`、`ParagraphRows` 和 `ParagraphLastLineWidth` 让占位接近实际排版。
 
 ```xml
 <atom:Skeleton x:Name="Placeholder" IsShowAvatar="True" AvatarSize="42"
-               TitleWidth="60%" ParagraphRows="2" ParagraphLastLineWidth="55%" IsActive="True">
+               TitleWidth="60%" ParagraphRows="2" ParagraphLastLineWidth="55%" IsShimmerEnabled="True">
     <StackPanel Spacing="8">
         <TextBlock Text="Dispatch details" />
         <TextBlock Text="Office supplies · Dock B" />

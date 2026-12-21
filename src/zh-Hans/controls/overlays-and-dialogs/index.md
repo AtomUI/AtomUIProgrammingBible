@@ -2,7 +2,9 @@
 title: 浮层与对话框
 ---
 
-当提示、操作或详情需要出现在原页面上方时，先确定它依附哪个目标，以及打开期间页面哪些区域仍可使用。本章使用 AtomUI 6.3.5、Avalonia 12.2.1 和 Ant Design 桌面取值。AXAML 使用 `xmlns:atom="https://atomui.net"`。 [启动与注册](../../fundamentals/startup-and-registration.md)
+把订单备注放在按钮旁，把编辑表单限制在右侧，把删除确认交给模态对话框。三个场景分别需要锚点、局部容器和明确的关闭结果。先确定宿主，再配置位置、遮罩与焦点归还。
+
+本章使用 AtomUI 6.4.0-preview.1、Avalonia 12.2.2 和 Ant Design 桌面取值。AXAML 使用 `xmlns:atom="https://atomui.net"`。 [启动与注册](../../fundamentals/startup-and-registration.md)
 
 ## 按任务选择浮层
 

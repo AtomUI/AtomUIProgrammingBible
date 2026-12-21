@@ -6,7 +6,7 @@ title: 第一个应用
 
 ## 2.1 开发环境
 
-本章示例使用 `.NET 10 SDK`、目标框架 `net10.0`、Avalonia `12.2.1` 和 AtomUI `6.3.5` 的 Ant Design 取值包。从空目录开始时，先按安装指南装好模板和依赖。已有验证项目的读者可直接打开 `AtomUIQuickStart.csproj`。 [安装 Avalonia 和 AtomUI](./installation.md)
+本章示例使用 `.NET 10 SDK`、目标框架 `net10.0`、Avalonia `12.2.2` 和 AtomUI `6.4.0-preview.1` 的 Ant Design 取值包。从空目录开始时，先按安装指南装好模板和依赖。已有验证项目的读者可直接打开 `AtomUIQuickStart.csproj`。 [安装 Avalonia 和 AtomUI](./installation.md)
 
 ## 2.2 创建项目
 
@@ -16,7 +16,7 @@ title: 第一个应用
 
 检查 `Program.cs` 中的 `UseAtomUI` 回调。`UseDesktopControls()` 启用桌面控件，`UseAntDesign()` 选择设计语言，`DaybreakBlue` 决定本例的主题。包引用和注册已在安装指南中完成，发货核对单直接复用这组配置。
 
-此处可用项目目录下的 `dotnet list package --include-transitive` 核对实际依赖。`AtomUI.Desktop.Controls.Themes.AntDesign` 是本例引用的取值包，`AtomUI.Desktop.Controls` 会随它还原。
+此处可用项目目录下的 `dotnet list package --include-transitive` 核对实际依赖。`AtomUI.Desktop.Controls.Themes.AntDesign` 是本例引用的取值包，它会带入 `AtomUI.Desktop.Controls`。两个包和直接引用的 `AtomUI.Generator` 都应解析到 `6.4.0-preview.1`。
 
 ## 2.4 主窗口布局
 

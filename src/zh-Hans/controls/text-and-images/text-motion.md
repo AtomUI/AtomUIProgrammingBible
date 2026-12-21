@@ -4,7 +4,7 @@ title: 文本动效
 
 ## 17.8 文本动效
 
-AtomUI 自 6.3.3 起提供 `TextReveal`、`TextMorph` 和 `TextShimmer`。三者继承 Avalonia 的 `TextBlock`，共用文本排版属性。用标题、短状态和持续工作提示，可以分别看到三种动效的开始和结束。
+标题在进入视口时显现、状态从等待变成完成、同步中持续扫光，是三种不同的触发条件。自 6.3.3 起，可以分别使用 `TextReveal`、`TextMorph` 和 `TextShimmer`。三者共享 Avalonia 文本排版。对随视口触发的标题，`IsViewportReplayEnabled` 决定离开后再次进入时是否重播。
 
 | 控件 | 可见状态 | 如何驱动 |
 | --- | --- | --- |

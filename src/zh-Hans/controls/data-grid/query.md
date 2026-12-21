@@ -15,6 +15,8 @@ var readyNewest = new DataGridQuery(
 Orders.Query = readyNewest;
 ```
 
+表头筛选也可以由代码控制。对支持此条件的字段使用 `Orders.SetFilter(fieldId, values)`，清除时调用 `Orders.ClearFilter(fieldId)`。列的 `FilterValues` 只读。需要自定义匹配时使用 `FilterEvaluator`，处理筛选事件时读取 `DataGridColumnFilterEventArgs`。如果要同时更换排序和分组，像上例一样一次提交完整查询。
+
 表格的 `Query` 是正在请求的查询，`AppliedQuery` 是当前已应用到表格的数据所对应的查询。可监听 `QueryChanged` 记录新的查询意图，再用 `AppliedQuery` 和 `LoadState` 辨认数据是否已换成结果。构造新查询时也可用 `WithSorts`、`WithFilters` 或 `WithGroups` 保留其余条件。
 
 | 设置 | 数据源处理 |

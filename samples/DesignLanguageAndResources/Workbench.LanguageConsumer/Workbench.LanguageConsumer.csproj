@@ -6,10 +6,10 @@
     </PropertyGroup>
     <ItemGroup>
         <Compile Include="../../DraftSaveWorkbench/Workbench.Consumer/DraftViewModel.cs" Link="DraftViewModel.cs" />
-        <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
-        <PackageReference Include="AtomUI.Generator" Version="6.3.5" PrivateAssets="all" />
-        <PackageReference Include="Workbench.Extensions.Controls.Themes.Harbor" Version="1.0.1" />
-        <PackageReference Include="Workbench.Extensions.Resources" Version="1.0.1" />
-        <PackageReference Include="Workbench.Extensions.Resources.I18n.ZhCN" Version="1.0.1" />
+        <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+        <PackageReference Include="AtomUI.Generator" Version="6.4.0-preview.1" PrivateAssets="all" />
+        <PackageReference Include="Workbench.Extensions.Controls.Themes.Harbor" Version="1.0.2-preview.1" />
+        <PackageReference Include="Workbench.Extensions.Resources" Version="1.0.2-preview.1" />
+        <PackageReference Include="Workbench.Extensions.Resources.I18n.ZhCN" Version="1.0.2-preview.1" />
     </ItemGroup>
 </Project>

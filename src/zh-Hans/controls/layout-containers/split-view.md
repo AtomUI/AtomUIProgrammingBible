@@ -4,7 +4,7 @@ title: 侧栏
 
 ## 8.7 侧栏
 
-使用 `AtomUI.Desktop.Controls.SplitView` 把导航栏与正文放在同一个视图内。`Pane` 提供侧栏，默认内容槽提供正文。从 AtomUI 6.3.5 起，该控件可在 Browser 单视图中使用。 [6.3.5 Browser 升级](../../extensions-and-deployment/migration-and-compatibility.md) · [SplitView 源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/SplitView/SplitView.cs)
+侧栏要由用户随时打开，并能覆盖订单列表或让列表让出空间时，使用 `AtomUI.Desktop.Controls.SplitView`。若只想随宿主宽度自动缩短操作入口，请看[自适应面板](./breakpoints.md)。`Pane` 提供侧栏，默认内容槽提供正文。从 AtomUI 6.3.5 起，该控件可在 Browser 单视图中使用。 [6.4.0-preview.1 Browser 升级](../../extensions-and-deployment/migration-and-compatibility.md) · [SplitView 源码](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Desktop.Controls/SplitView/SplitView.cs)
 
 ```xml
 <atom:SplitView x:Name="Sidebar" DisplayMode="Inline" OpenPaneLength="176"

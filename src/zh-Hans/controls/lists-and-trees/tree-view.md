@@ -6,7 +6,7 @@ title: 树视图
 
 仓库路线由分区和站点组成。用 `TreeView` 展示父子关系，由 `TreeViewItem` 承载界面节点。示例从 **Operations** 和 **Returns** 两个根节点开始，仅在展开 Operations 时请求下属站点。
 
-应用升级到 6.3.5 时，加载完成事件从 `Node` 获取数据节点，已回收的行容器 `Target` 可以为空。访问容器前核对其仍关联当前节点。 [6.3.5 迁移指南](https://github.com/AtomUI/AtomUI/blob/v6.3.5/docs/releases/6.3.5-api-changes.zh-CN.md#树与选择器)
+节点加载和容器复用的时机不同。加载完成事件从 `Node` 获取数据节点，已回收的行容器 `Target` 可以为空。访问容器前核对其仍关联当前节点。 [6.4.0-preview.1 迁移指南](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/docs/releases/6.4.0-preview.1-api-changes.zh-CN.md#selection)
 
 ### 绑定节点并区分选中与展开
 
@@ -23,6 +23,8 @@ title: 树视图
     </atom:TreeView.ItemTemplate>
 </atom:TreeView>
 ```
+
+批量勾选时给 `CheckedItems` 传可增删集合，使用 `SetSubtreeChecked(item, true)` 勾选分支，用 `false` 取消。自己维护汇总集合时才使用 `UncheckSubtreeWithoutUpdatingCheckedItems`，并处理返回的变更项。实现 `ITreeItemNode` 时通过 `SetParentNode` 更新父级，离树时清空旧引用。
 
 展开状态决定哪些子项可见，选择状态记录当前项。读取选择时可从 `SelectedItem` 获取节点；需要记住跨多级的初始位置时，可由各级稳定键构成 `TreeNodePath`，交给 `DefaultExpandedPaths` 或 `DefaultSelectedPaths`。默认模板中的 `TreeViewItemDecoration` 根据 `IsShowLine` 绘制节点连线。
 

@@ -51,10 +51,10 @@ private void ReadFailure(object? sender, DataGridEditCommitFailedEventArgs e)
 
 ### 在线操作
 
-每项从重新载入示例后的初始行开始。点 **Edit** 后点击名称文字，全选再输入新值。示例使用 6.3.5 的单元格编辑器，沿用[表单示例](../forms/fields-and-layout.md)的局部焦点设置。保存前核对旧名称已被替换。
+每项从重新载入示例后的初始行开始。点 **Edit** 后点击名称文字，全选后按退格清空名称，像[表单示例](../forms/fields-and-layout.md)一样确认编辑器仍持有焦点。输入新名称，保存前核对旧文本已被替换。
 
 1. 编辑第一行名称为 `Office supplies (rush)`，保存并核对表格显示新名称。
 2. 编辑为 `Cancel this draft`，点击 **Cancel** 并在弹层中确认，表格仍显示 `Office supplies`。
-3. 点击 **Reject next save**，将第一行改为 `Office supplies (retry)` 并保存。核对表格仍显示原名称，失败区保留此次草稿。点击 **Retry draft** 后核对名称更新。
+3. 点击 **Reject next save**，将第一行改为 `Office supplies (retry)` 并保存。核对表格仍显示原名称，失败区保留此次草稿。点击 **Retry draft** 后核对名称更新为 `Office supplies (retry)`，状态显示 `Draft saved.`，失败区消失。
 
 <case-preview version="release/6.0" library="AtomUIManualExamples" key="DataGrid_RowEditing" height="455" source="true" />

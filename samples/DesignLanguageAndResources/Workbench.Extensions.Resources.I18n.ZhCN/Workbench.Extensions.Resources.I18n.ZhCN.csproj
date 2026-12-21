@@ -9,6 +9,6 @@
     </PropertyGroup>
     <ItemGroup>
         <ProjectReference Include="../Workbench.Extensions.Resources/Workbench.Extensions.Resources.csproj" />
-        <PackageReference Include="AtomUI.Generator" Version="6.3.5" PrivateAssets="all" />
+        <PackageReference Include="AtomUI.Generator" Version="6.4.0-preview.1" PrivateAssets="all" />
     </ItemGroup>
 </Project>

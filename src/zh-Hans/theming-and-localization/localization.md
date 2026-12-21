@@ -2,7 +2,7 @@
 title: 本地化
 ---
 
-同一笔 `ORD-1001` 可以在运行中改变界面语言、日期写法和显示方向。订单时间与金额仍来自原始数据。本章使用 AtomUI 6.3.5、Avalonia 12.2.1 和 Ant Design 桌面取值。示例英文使用 Alibaba Sans 6.3.2，样本汉字回退到阿里巴巴普惠体。
+同一笔 `ORD-1001` 可以在运行中改变界面语言、日期写法和显示方向。订单时间与金额仍来自原始数据。本章使用 AtomUI 6.4.0-preview.1、Avalonia 12.2.2 和 Ant Design 桌面取值。示例英文使用 Alibaba Sans 6.3.2，样本汉字回退到阿里巴巴普惠体。
 
 ## 29.1 语言包与回退
 
@@ -11,6 +11,8 @@ title: 本地化
 语言标识使用 BCP 47，例如 `en-GB`、`en-IN`、`zh-CN`。查文案时，框架按请求标签和适用的脚本或结构父级产生候选，例如 `zh-CN` 可检查 `zh-Hans`。本地化资源同时按应用覆盖、静态语言包和模块内置译文的优先级解析，最终再检查 `en-US`。声明支持的非英语语言需要由精确或有效父级译文覆盖。
 
 在线例在 `Localization/Overrides/en-GB.xlf` 只覆盖发货日期的标签。选 `en-GB` 时，`Ship date` 变为 `Dispatch date`，订单标题和备注继续使用英文源文。`zh-CN` 有完整的应用 Catalog 译文。 [第 34 章 34.3 制作资源包](../extensions-and-deployment/design-language-and-resource-packs.md)
+
+用 `AtomUI.LanguagePack.Template` 6.4.0-preview.1 新建项目时，`dotnet new atomui-language-pack` 默认选择同版本的 `AtomUI.Generator`。需要为旧应用生成翻译包时，显式传入 `--atomUIVersion`。更新模板不会改写既有项目里的包引用。
 
 ## 29.2 切换语言
 
@@ -70,4 +72,4 @@ OrderPane.FlowDirection = direction.EffectiveDirection;
 
 *RTL。布局和方向性箭头随订单视图镜像，日期、时刻、金额和当前语言沿用同一份数据。*
 
-浮层用 `PlacementTarget` 指向实际触发按钮，`RequestedPlacement="BottomEdgeAlignedLeft"` 随宿主方向换边。测试双向界面时，实际打开浮层检查对齐、屏幕边缘和关闭入口，并检查图标语义。返回箭头有方向含义，订单号、金额和品牌图形应各自保留合适的呈现。 [基础弹层](../controls/overlays-and-dialogs/popups-and-flyouts.md) · [字体与图标](./fonts-and-icons.md)
+浮层用 `PlacementTarget` 指向实际触发按钮，`Placement="BottomEdgeAlignedLeft"` 随宿主方向换边。测试双向界面时，实际打开浮层检查对齐、屏幕边缘和关闭入口，并检查图标语义。返回箭头有方向含义，订单号、金额和品牌图形应各自保留合适的呈现。 [基础弹层](../controls/overlays-and-dialogs/popups-and-flyouts.md) · [字体与图标](./fonts-and-icons.md)

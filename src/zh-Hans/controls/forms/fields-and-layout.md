@@ -42,7 +42,7 @@ title: 字段与布局
 | `Vertical` | 字段逐行排列，标签在输入框上方，适合较窄的编辑区。 |
 | `Inline` | 字段排在同一行，标签在各自输入控件旁边，适合字段较少的查询区。 |
 
-局部需要改变标签位置时，可给单个 `FormItem` 设置 `Layout="Vertical"` 或 `Layout="Horizontal"`。 [表单布局源码](https://github.com/AtomUI/AtomUI/blob/v6.3.5/src/AtomUI.Desktop.Controls/Form/Form.cs)
+局部需要改变标签位置时，可给单个 `FormItem` 设置 `Layout="Vertical"` 或 `Layout="Horizontal"`。 [表单布局源码](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/src/AtomUI.Desktop.Controls/Form/Form.cs)
 
 ### 装载初始值
 
@@ -63,8 +63,7 @@ OrderForm.Reset();
 
 ### 在线操作
 
-> [!NOTE]
-> 使用 AtomUI 6.3.5 正式包时，鼠标点击可能让装饰框获得键盘焦点。下方示例在当前视图的样式中将 `LineEdit` 的装饰框设为不可聚焦，让全选和退格直接交给编辑器。升级到已修正模板的版本后可移除这条样式。
+点击名称文本，按全选快捷键，再按退格。名称应清空，焦点仍在编辑器。当前示例直接采用 6.4.0-preview.1 的输入框模板。
 
 先核对两个输入框的初值，再改动备注，点击 **Submit** 查看两个字段值。点击 **Reset** 后，名称和备注都恢复到初始值。完整例还包含名称的非空和长度规则。
 

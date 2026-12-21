@@ -4,7 +4,13 @@ title: 跨版本升级
 
 先在应用项目目录运行 `dotnet list package --include-transitive`，记下实际还原的 AtomUI、Avalonia、独立字体包及可选包版本。将它们和目标框架、RID、上一次成功的发布目录一起保留。
 
-**只取高于当前版本、且不高于目标版本的正式版本。** 按数值比较每一段，6.2.10 排在 6.2.9 后面。先按下表找出相关修改，最后用目标包集中还原、重建和发布。需要解读旧数据的转换程序应在旧格式仍可读取时执行。
+升级到稳定版时，取高于起点且不高于目标的正式发行。按数值比较每一段，6.2.10 排在 6.2.9 后面。先按下表找出相关修改，最后用目标包集中还原、重建和发布。需要解读旧数据的转换程序应在旧格式仍可读取时执行。
+
+## 目标为 6.4.0-preview.1
+
+已用 6.3.5 的项目可直接查看[6.4.0-preview.1](./releases/6-4-0-preview-1.md)。更早的项目先查到 6.3.5 为止的稳定版变化，再叠加预览版迁移表。下面的 6.3.3 和 6.3.5 配置只用于相应的历史目标。
+
+[第 36 章](../extensions-and-deployment/migration-and-compatibility.md)的 `Before` 从 6.2.15 读取原始草稿，`After` 直接用 6.4.0-preview.1 写出新版。用 Avalonia 12.2.2 和同版 AtomUI 生成器重建一次。程序升级与数据格式转换分别验证，回退时让旧程序打开旧草稿的副本。
 
 ## 从 6.2.15 升到 6.3.3
 
@@ -47,7 +53,7 @@ app.WithFontAlibabaSans().UseAtomUI(builder =>
 
 ### 转换、验证和恢复
 
-1. 按[第 36 章](../extensions-and-deployment/migration-and-compatibility.md)分别生成 Before 和 After。转换练习只处理草稿。表格查询和伸缩布局在使用这些控件的应用中另验。
+1. [第 36 章](../extensions-and-deployment/migration-and-compatibility.md)给出了旧文件备份、转换与恢复的步骤。当前示例的 After 目标是预览版。若目标为 6.3.3，按本节的历史依赖构建对应应用。转换练习只处理草稿。表格查询和伸缩布局在使用这些控件的应用中另验。
 2. 使用 After 的 `--migrate` 将旧文件转换到**新的文件名**。核对订单号与名称不变，`Dark` 和 `Compact` 分别进入外观和密度。重复执行同一个输出路径应拒绝覆盖。另有自定义主题 XML 时，按 6.3.0 的指南单独转换。
 3. 在消费项目目录执行 `dotnet restore`、`dotnet build -c Release --no-restore`。检查依赖变动后更新锁文件，再用部署目标的 RID 重新发布。按[订单查询](../order-workbench/order-query.md)切换筛选及分页，恢复初始查询，核对 ORD-1001 的行键和名称。
 4. 使用新程序保存更改，退出并重启后检查新版草稿。需要回退时停止写入，保留新文件，另复制旧备份供 Before 打开。升级后新增的业务改动应先核对并单独带回，避免丢失。

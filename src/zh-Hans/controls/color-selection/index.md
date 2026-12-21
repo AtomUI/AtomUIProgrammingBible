@@ -2,7 +2,7 @@
 title: 颜色选择
 ---
 
-给状态标签选择前景色，给卡片设置背景渐变，或在属性面板中提供固定色板时，先确定应用保存的是一个颜色还是一组渐变停靠点。再决定编辑器是随按钮弹出，还是一直显示在页面内。
+状态标签通常保存一个可空的纯色。卡片背景需要保留渐变方向、停靠点和透明度。先选对应的颜色模型，再决定是否需要打开弹层、确认后才写回，或者让属性面板直接反映每次编辑。
 
 | 读者任务 | 对应小节 |
 | --- | --- |
@@ -11,11 +11,11 @@ title: 颜色选择
 
 ## 接入可选包
 
-本章使用 AtomUI 6.3.5、Avalonia 12.2.1 和 Ant Design。给项目添加控件包和配套设计语言取值包。
+本章使用 AtomUI 6.4.0-preview.1、Avalonia 12.2.2 和 Ant Design。给项目添加控件包和配套设计语言取值包。
 
 ```sh
-dotnet add package AtomUI.Desktop.Controls.ColorPicker --version 6.3.5
-dotnet add package AtomUI.Desktop.Controls.ColorPicker.Themes.AntDesign --version 6.3.5
+dotnet add package AtomUI.Desktop.Controls.ColorPicker --version 6.4.0-preview.1
+dotnet add package AtomUI.Desktop.Controls.ColorPicker.Themes.AntDesign --version 6.4.0-preview.1
 ```
 
 在现有 `UseAtomUI` 配置里注册两个入口。两个调用都会接上各自依赖的桌面控件和取值。
@@ -29,4 +29,4 @@ builder.UseDesktopColorPicker();
 builder.UseAntDesign(language => language.AddDesktopColorPicker());
 ```
 
-AXAML 沿用 `xmlns:atom="https://atomui.net"`。Browser 与桌面宿主可共用这套控件和设计语言注册。 [启动与注册](../../fundamentals/startup-and-registration.md) · [ColorPicker 控件包](https://www.nuget.org/packages/AtomUI.Desktop.Controls.ColorPicker/6.3.5) · [Ant Design 取值包](https://www.nuget.org/packages/AtomUI.Desktop.Controls.ColorPicker.Themes.AntDesign/6.3.5)
+AXAML 沿用 `xmlns:atom="https://atomui.net"`。Browser 与桌面宿主可共用这套控件和设计语言注册。 [启动与注册](../../fundamentals/startup-and-registration.md) · [ColorPicker 控件包](https://www.nuget.org/packages/AtomUI.Desktop.Controls.ColorPicker/6.4.0-preview.1) · [Ant Design 取值包](https://www.nuget.org/packages/AtomUI.Desktop.Controls.ColorPicker.Themes.AntDesign/6.4.0-preview.1)

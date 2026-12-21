@@ -2,9 +2,9 @@
 title: 列表与树
 ---
 
-用列表呈现同级选项或记录，用树呈现父子关系。本章围绕仓库复核队列和派送路线，演示怎样读取列表选择、展开行内详情、按需加载子节点，以及在浮层关闭后保留已选路线。
+仓库队列按平面列表选择，派送路线按父子节点展开。给每条记录分配稳定的键，随后试一次跨页选择、一次行回收和一次异步展开。重新看到同一条记录时，应能从业务数据恢复选择和详情。
 
-示例使用 AtomUI 6.3.5、Avalonia 12.2.1 和 Ant Design 桌面取值。AXAML 使用 `xmlns:atom="https://atomui.net"`。 [启动与注册](../../fundamentals/startup-and-registration.md)
+示例使用 AtomUI 6.4.0-preview.1、Avalonia 12.2.2 和 Ant Design 桌面取值。AXAML 使用 `xmlns:atom="https://atomui.net"`。 [启动与注册](../../fundamentals/startup-and-registration.md)
 
 | 读者任务 | 对应小节 |
 | --- | --- |

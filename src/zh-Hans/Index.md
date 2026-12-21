@@ -2,12 +2,12 @@
 title: AtomUI 编程手册
 ---
 
-AtomUI 是面向 Avalonia 桌面应用的开源 .NET 控件库，支持 Windows、macOS 和 Linux。**同一套控件支持多种设计语言，Ant Design 是默认支持且实现最细致的一种。** 本手册适用于 **AtomUI 6.x**。
+AtomUI 是面向 Avalonia 桌面应用的开源 .NET 控件库，支持 Windows、macOS 和 Linux。本手册沿 6.x 系列维护，当前教程和示例使用 **AtomUI 6.4.0-preview.1** 与 **Avalonia 12.2.2**。初次接入从 Ant Design 开始，随后可切换其他设计语言。
 
 ![AtomUI OSS 品牌横幅，展示 AtomUI 标识和跨平台标志](./images/atomui-oss-cover.webp)
 
 - [AtomUI 项目介绍](./get-started/project-overview.md) · 了解 AtomUI 与 Avalonia 的分工，以及各控件包和平台的适用范围。
-- [变更日志](./changelog/index.md) · 按版本查看框架变更和迁移说明。
+- [变更日志](./changelog/index.md) · 已用 6.3.5 的应用请先核对[预览版迁移表](./changelog/releases/6-4-0-preview-1.md)，再按项目使用的控件重编扩展和 AXAML。
 
 ## 一套控件，多种设计语言
 
@@ -17,7 +17,7 @@ AtomUI 将控件实现与设计语言分开。以「保存」按钮为例，切�
 - **设计语言包**定义全局设计令牌的默认值和推导规则，例如如何从主色生成一组状态色。
 - **取值包**连接控件包与设计语言包，为控件的设计令牌提供该语言下的具体取值规则。
 
-Ant Design、PrimeNG 和 Shadcn 各有独立的语言包和取值包。应用可以单独启用其中任一种，也可以启用多种语言并配齐各自的控件取值包，在运行时切换。[设计语言架构](https://github.com/AtomUI/AtomUI/blob/release/6.0/docs/architecture/systems/theming/design-languages.md) · [设计语言包指南](https://github.com/AtomUI/AtomUI/blob/release/6.0/docs/guides/theming/design-language-packages.md)
+Ant Design、PrimeNG 和 Shadcn 各有独立的语言包和取值包。应用可以单独启用其中任一种，也可以启用多种语言并配齐各自的控件取值包，在运行时切换。[设计语言架构](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/docs/architecture/systems/theming/design-languages.md) · [设计语言包指南](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/docs/guides/theming/design-language-packages.md)
 
 ### 默认设计语言 Ant Design
 
@@ -39,7 +39,7 @@ Avalonia 负责窗口宿主、布局、输入和渲染，AtomUI 在其上提供�
 
 ### 按品牌和作用范围定制主题
 
-选定设计语言后，应用可以进一步定制品牌色、明暗和密度。以 Ant Design 为例，设置品牌主色后，由它推导的状态色也会随之更新。应用可以用 `ThemeConfigProvider` 为具体区域设置局部主题，例如让详情面板采用独立的品牌色。[主题定制指南](https://github.com/AtomUI/AtomUI/blob/release/6.0/docs/guides/theming/customization.md)
+选定设计语言后，应用可以进一步定制品牌色、明暗和密度。以 Ant Design 为例，设置品牌主色后，由它推导的状态色也会随之更新。应用可以用 `ThemeConfigProvider` 为具体区域设置局部主题，例如让详情面板采用独立的品牌色。[主题定制指南](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/docs/guides/theming/customization.md)
 
 ### 按需组合控件包
 
@@ -54,7 +54,7 @@ Avalonia 负责窗口宿主、布局、输入和渲染，AtomUI 在其上提供�
 | 在已有 Avalonia 应用中加入控件 | [项目入门](./get-started/index.md)。先核对依赖，再在现有视图中接入一个 AtomUI 控件。 |
 | 用 AI 助手开发 AtomUI 应用 | [AI 支持](./ai-support/index.md)。核对目标版本的控件 API，再编译并在窗口中验证。 |
 | 理解注册、绑定、输入和宿主 | [框架原理](./fundamentals/index.md)。用同一个示例观察启动、取消编辑、滚动接力与弹层。 |
-| 先看控件效果 | [AtomUI Gallery](https://github.com/AtomUI/AtomUI/blob/release/6.0/README.zh-CN.md#体验所有控件)。在桌面演示中查看控件外观和交互。 |
+| 先看控件效果 | [AtomUI Gallery](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/README.zh-CN.md#体验所有控件)。在桌面演示中查看控件外观和交互。 |
 
 ## 查控件和处理问题
 

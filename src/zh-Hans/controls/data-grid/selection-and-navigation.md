@@ -4,7 +4,7 @@ title: 选择与导航
 
 ## 20.4 选择与导航
 
-当前单元格回答「键盘现在在哪一格」，行选择回答「哪些订单参与接下来的操作」。用 `CurrentRowKey` 与 `CurrentColumn` 显示当前格，用 `Selection` 读取选中的业务行。
+先把键盘焦点移到下一列，再单独勾选两笔订单。`CurrentRowKey`、`CurrentColumn` 指出当前格，`Selection` 保存参与批量操作的行。切换筛选条件后，先核对这些行键在新的结果中是否还有效，再执行批量命令。
 
 ```xml
 <atom:DataGrid x:Name="Orders" SelectionMode="Extended"

@@ -4,7 +4,7 @@ title: 工具提示
 
 ## 22.1 工具提示
 
-在 **Seal help** 按钮旁提示封签核对方法。用 AtomUI 的 `ToolTip.Tip` 附加属性提供文字，使用 `Placement` 指定与锚点的相对位置。示例让提示在鼠标停留 400 毫秒后显示，离开锚点后关闭。
+给 **Seal help** 补充封签核对方法。在按钮上设置 `ToolTip.Tip`，通过 `Placement` 选边。本例悬停 400 毫秒后显示提示，离开时关闭。延迟不能为负。禁用按钮仍需要解释时用 `ToolTip.IsShownWhenDisabled`，也要为键盘用户提供可达的说明。
 
 ```xml
 <atom:Button x:Name="SealHelp" Content="Seal help"

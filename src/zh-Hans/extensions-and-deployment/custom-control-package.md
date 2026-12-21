@@ -4,7 +4,7 @@ title: 自定义控件包
 
 本章用订单工作台的草稿保存场景演示如何编写 `DraftSaveBar`，让不同页面复用同一套按钮行为与外观。从公开属性、事件和模板开始，给控件补上 Ant Design 取值，再将两个包安装到独立应用中。最后，在 Headless 窗口里点击一次「保存」，验证计数从 0 变为 1。
 
-示例使用 `net10.0`、AtomUI `6.3.5`、Avalonia `12.2.1`。示例包版本是 `1.0.1`，只提供 Ant Design 取值。在手册仓库的 `samples/DraftSaveWorkbench/` 运行。下面的代码重点展示契约、注册和消费路径，项目配置和完整实现均可从对应文件链接查看。以下命令从示例根目录执行。[获取完整示例](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/DraftSaveWorkbench)
+示例使用 `net10.0`、AtomUI `6.4.0-preview.1`、Avalonia `12.2.2`。生成 Token 资源后，引用枚举的消费代码用 `*TokenKey`。第 34 章的测试用 `SharedTokenKey.ColorPrimary` 核对生效的主色。示例包版本是 `1.0.2-preview.1`，只提供 Ant Design 取值。在手册仓库的 `samples/DraftSaveWorkbench/` 运行。下面的代码重点展示契约、注册和消费路径，项目配置和完整实现均可从对应文件链接查看。以下命令从示例根目录执行。[获取完整示例](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples/DraftSaveWorkbench)
 
 | 项目 | 职责 |
 | --- | --- |
@@ -170,7 +170,7 @@ dotnet pack Workbench.Extensions.Controls -c Release -o ../artifacts/packages
 dotnet pack Workbench.Extensions.Controls.Themes.AntDesign -c Release -o ../artifacts/packages
 ```
 
-看到 `Workbench.Extensions.Controls.1.0.1.nupkg` 和 `Workbench.Extensions.Controls.Themes.AntDesign.1.0.1.nupkg` 后，创建 `Workbench.Consumer/Workbench.Consumer.csproj`。应用只需引用取值包，NuGet 会传递安装控件包。这样可以直接验证打包后交给使用者的制品。 [完整 Workbench.Consumer.csproj](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DraftSaveWorkbench/Workbench.Consumer/Workbench.Consumer.csproj)
+看到 `Workbench.Extensions.Controls.1.0.2-preview.1.nupkg` 和 `Workbench.Extensions.Controls.Themes.AntDesign.1.0.2-preview.1.nupkg` 后，创建 `Workbench.Consumer/Workbench.Consumer.csproj`。应用只需引用取值包，NuGet 会传递安装控件包。这样可以直接验证打包后交给使用者的制品。 [完整 Workbench.Consumer.csproj](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DraftSaveWorkbench/Workbench.Consumer/Workbench.Consumer.csproj)
 
 在 `Workbench.Consumer/App.cs` 登记两个包并显式选择亮色主题。桌面应用有经典桌面生命周期时，由 `App` 创建主窗口。测试通过同一个 `ConfigureAtomUI` 静态方法复用注册。
 
@@ -214,7 +214,7 @@ dotnet run --project Workbench.Consumer -c Release
 
 ### 运行 Headless 回归测试
 
-创建 `Workbench.Consumer.Tests/Workbench.Consumer.Tests.csproj`。这里使用 VSTest，配对 `Avalonia.Headless.XUnit 12.2.1`、`xunit.v3 3.2.2` 和 Visual Studio 适配器 `3.1.5`。`Avalonia.Headless.XUnit` 同时带入对应版本的 `Avalonia.Headless`。 [完整 Workbench.Consumer.Tests.csproj](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DraftSaveWorkbench/Workbench.Consumer.Tests/Workbench.Consumer.Tests.csproj)
+创建 `Workbench.Consumer.Tests/Workbench.Consumer.Tests.csproj`。这里使用 VSTest，配对 `Avalonia.Headless.XUnit 12.2.2`、`xunit.v3 3.2.2` 和 Visual Studio 适配器 `3.1.5`。`Avalonia.Headless.XUnit` 同时带入对应版本的 `Avalonia.Headless`。 [完整 Workbench.Consumer.Tests.csproj](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DraftSaveWorkbench/Workbench.Consumer.Tests/Workbench.Consumer.Tests.csproj)
 
 新建 `Workbench.Consumer.Tests/TestApplication.cs`。程序集特性登记应用构建器和按用例隔离的方式。`UseHeadless` 提供无桌面的窗口与输入后端，`UseAtomUI` 仍注册两个示例包和 Ant Design。 [完整 TestApplication.cs](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/samples/DraftSaveWorkbench/Workbench.Consumer.Tests/TestApplication.cs)
 

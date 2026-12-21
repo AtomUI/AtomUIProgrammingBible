@@ -8,11 +8,11 @@ title: 操作引导
 
 ### 声明步骤与目标
 
-在视图中按阅读顺序添加步骤。在代码隐藏中设置 `Target`，目标应已经挂到同一个顶层视图。可以在单个步骤上覆盖 `Placement`、`IsShowMask` 等设置。
+在视图中按阅读顺序添加步骤。在代码隐藏中设置 `Target`，目标应已经挂到同一个顶层视图。可以在单个步骤上覆盖 `Placement`、`IsMaskVisible` 等设置。
 
 ```xml
-<atom:Tour x:Name="Guide" IsShowMask="True" Placement="BottomLeft"
-           IsDisabledInteraction="True">
+<atom:Tour x:Name="Guide" IsMaskVisible="True" Placement="BottomLeft"
+           IsInteractive="False">
     <atom:TourStep x:Name="FindStep" Title="Find the dispatch order"
                    Description="Use the order key ORD-1001 to locate the dispatch." />
     <atom:TourStep x:Name="ReviewStep" Title="Review the seal"
@@ -32,7 +32,9 @@ SaveStep.Target = SaveTarget;
 
 ### 结束或重放
 
-最后一步的完成按钮与右上角关闭入口都能关闭引导。示例观察 `IsOpen` 回写，并在每次重新启动前调用 `ResetState()`。退出到原页面后，初始目标仍是 **Find order**。
+`IsInteractive="False"` 会阻止操作高亮目标。要在步骤变化时自动滚入目标，可设置 `IsAutoScrollEnabled`。从数据生成引导用 `StepsSource`，说明区用 `DescriptionTemplate`。
+
+最后一步的完成按钮与右上角关闭入口都能关闭引导。只在 `Finished` 记录用户完成，在 `Closed` 清理本次引导，`StepChanged` 则用于同步当前步骤。示例观察 `IsOpen` 回写，并在每次重新启动前调用 `ResetState()`。退出到原页面后，初始目标仍是 **Find order**。
 
 ![操作引导高亮 Review seal，弹层保留步骤说明、上一步和下一步](./images/tour-target-and-navigation.webp)
 

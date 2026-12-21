@@ -2,7 +2,7 @@
 title: 令牌与局部主题
 ---
 
-订单工作台左侧的打包区需要紫色，右侧队列继续使用应用品牌色。把可共用的品牌输入交给应用主题，把打包区的改动限制在它自己的子树，然后打开备注，检查浮层内的按钮和输入焦点。本章 Browser 示例使用 AtomUI 6.3.5、Avalonia 12.2.1、Ant Design 与 Shadcn 桌面取值，英文使用 Alibaba Sans 6.3.2。 [设计语言](./design-languages.md)
+订单工作台左侧的打包区需要紫色，右侧队列继续使用应用品牌色。把可共用的品牌输入交给应用主题，把打包区的改动限制在它自己的子树，然后打开备注，检查浮层内的按钮和输入焦点。本章 Browser 示例使用 AtomUI 6.4.0-preview.1、Avalonia 12.2.2、Ant Design 与 Shadcn 桌面取值，英文使用 Alibaba Sans 6.3.2。 [设计语言](./design-languages.md)
 
 ## 25.1 令牌层级
 
@@ -13,6 +13,8 @@ title: 令牌与局部主题
 | 种子 | `ColorPrimary` | 应用或子树要更换品牌色，且希望相关状态随之推导时。 |
 | 共享令牌 | `ColorPrimaryHover`、`ColorBgContainer`、`ColorBgElevated` | 需要某个派生状态、容器或浮层表面在多个控件之间采用相同取值时。 |
 | 控件令牌 | 按钮的 `ContentFontSize` | 只有一种控件需要调整内容字号等专用值时。控件取值包提供默认值，主题可以在对应控件的令牌域内覆盖。 |
+
+在 C# 中以 `SharedTokenKey.ColorPrimary` 查找共享主色，控件专用键使用相应的 `*TokenKey` 枚举。在 AXAML 中仍写 `{atom:SharedTokenResource ColorPrimary}`。修改控件包后重新生成键并重编资源引用。
 
 `ColorPrimaryHover` 属于派生值。单独替换它可以针对悬停状态，而改动种子会让设计语言重新推导。配置前先确定目标是一个状态、一种控件，还是整段界面。业务 AXAML 可以通过 `SharedTokenResource` 读取当前作用域的共享值，例如样例色块使用 `{atom:SharedTokenResource ColorPrimary}`。将主按钮设为 `ButtonType="Primary"`，其控件主题会负责把有效令牌用于各交互状态。
 
