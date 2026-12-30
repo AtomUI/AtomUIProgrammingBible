@@ -1,8 +1,12 @@
 ---
-title: 手册修订
+title: 附录 F　手册修订
 ---
 
 这里记录正文、示例和图片的修订日期。核对产品版本、依赖和 API 变化，请看[发布记录](./release-notes.md)。
+
+## 2026-12-30
+
+[变更日志](./index.md)补充 6.4.0-preview.2、6.4.0 与 6.4.1 的发布记录，可按版本号和发布日期查阅历史版本。升级项目时，可从[跨版本升级](./upgrade-path.md)选择路线，或在 [API 变更清单](./api/6-4-0.md)中查找旧成员。
 
 ## 2026-12-21
 
@@ -13,7 +17,9 @@ title: 手册修订
 - [发布记录](./release-notes.md)恢复原有横幅，按版本补充新特性、故障表现和升级动作。可从[旧名称](./by-component.md)查到具体替换，或从[跨版本升级](./upgrade-path.md)查主题转换、上传事件和框架目标。
 - [第一个应用](../get-started/first-application.md)附完整的发货核对单。[迁移与兼容性](../extensions-and-deployment/migration-and-compatibility.md)增加 5.1.4 与 6.x 的同窗口对照，和后面的草稿迁移分开操作。
 
-### 新增可操作的对照
+### 示例更新
+
+<!-- docskit:table stack -->
 
 | 练习 | 可以观察什么 |
 | --- | --- |

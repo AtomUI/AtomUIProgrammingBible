@@ -156,7 +156,7 @@ dotnet run -c Release
 
 </details>
 
-**附录**　[A 包与注册](src/zh-Hans/appendices/packages-and-registration.md) · [B 控件索引](src/zh-Hans/appendices/control-index.md) · [C 平台与宿主](src/zh-Hans/appendices/platforms-and-hosts.md) · [D 故障诊断](src/zh-Hans/appendices/troubleshooting.md) · [E 术语与版本](src/zh-Hans/appendices/terms-and-versions.md)
+**附录**　[A 包与注册](src/zh-Hans/appendices/packages-and-registration.md) · [B 控件索引](src/zh-Hans/appendices/control-index.md) · [C 平台与宿主](src/zh-Hans/appendices/platforms-and-hosts.md) · [D 故障诊断](src/zh-Hans/appendices/troubleshooting.md) · [E 术语与版本](src/zh-Hans/appendices/terms-and-versions.md) · [F 手册修订](src/zh-Hans/changelog/manual-revisions.md)
 
 ## 配套示例
 
@@ -185,9 +185,9 @@ dotnet run -c Release
 
 `release/6.0` 分支维护 **AtomUI 6.x** 手册。当前教程按 [AtomUI 6.4.0-preview.1 预览版](src/zh-Hans/changelog/releases/6-4-0-preview-1.md) 与 Avalonia **12.2.2** 编写。桌面示例使用 .NET 10，Browser 使用 .NET 11。迁移练习保留 6.2.15 起点，AgentDocs 用 6.3.3 历史知识包演示版本校验。
 
-跨多个版本升级时，先看[升级路线](src/zh-Hans/changelog/upgrade-path.md)。如果旧属性无法编译，可以用原名称查[变更索引](src/zh-Hans/changelog/by-component.md)。
+[变更日志](src/zh-Hans/changelog/index.md)列出最近三个正式版的详细变化。跨多个版本升级时，先看[升级路线](src/zh-Hans/changelog/upgrade-path.md)。如果旧属性无法编译，可以用原名称查[变更索引](src/zh-Hans/changelog/by-component.md)。
 
-[变更日志](src/zh-Hans/changelog/index.md) · [发布记录](src/zh-Hans/changelog/release-notes.md) · [手册修订](src/zh-Hans/changelog/manual-revisions.md) · [5.x 历史手册](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/5.0/src/zh_CN/index.md)
+[版本一览](src/zh-Hans/changelog/release-notes.md) · [5.x 历史手册](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/5.0/src/zh_CN/index.md)
 
 ## 相关项目
 

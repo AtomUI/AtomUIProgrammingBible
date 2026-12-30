@@ -1,10 +1,12 @@
 ---
-title: 6.4.0-preview.1
+title: AtomUI 6.4.0-preview.1 · 自适应布局与控件 API 迁移
 ---
 
 从 [6.3.5](./6-3-5.md) 升级 · 2026-12-20（北京时间） · Avalonia `12.2.2`
 
 预览版 · 运行库提供 `net8.0`、`net10.0` 和 `net11.0` 资产
+
+[迁移指南](../guides/6-4-0-preview-1.md) · [API 变更清单](../api/6-4-0-preview-1.md) · [程序集与兼容性对照](../api/assemblies.md) · [English](https://github.com/AtomUI/AtomUI/blob/v6.4.1/docs/releases/6.4.0-preview.1-api-changes.md)
 
 ## 先确定升级范围
 
@@ -23,6 +25,8 @@ title: 6.4.0-preview.1
 
 ### 旧故障是否已修复
 
+<!-- docskit:table stack -->
+
 | 6.3.5 应用里观察到的现象 | 本版可以复验的结果 |
 | --- | --- |
 | 从固定亮色切为跟随系统，再切系统外观，窗口仍是亮色 | 主题跟随新外观变化，无需重启（[#567](https://github.com/AtomUI/AtomUI/issues/567)） |
@@ -35,6 +39,8 @@ title: 6.4.0-preview.1
 ## 按现有代码定位改动
 
 ### 主题、主键与异步结果
+
+<!-- docskit:table stack -->
 
 | 在 6.3.5 中查找 | 迁到预览版 |
 | --- | --- |
@@ -72,6 +78,8 @@ return true;
 
 ### 文本、数字、颜色和时间
 
+<!-- docskit:table stack -->
+
 | 旧用法 | 修改及需要保留的行为 |
 | --- | --- |
 | `IsAllowClear`、`IsEnableRevealButton` | 编辑器用 `IsClearButtonEnabled` 和 `IsRevealButtonEnabled`，同步改属性字段和样式。`Rate.IsAllowClear` 保留。颜色控件的 `IsClearEnabled` 也迁到 `IsClearButtonEnabled`。[输入框](../../controls/text-and-numeric-input/text-input.md) |
@@ -98,6 +106,8 @@ var end = range?.End;
 - `ComboBox` 区分 `SelectionCommitted` 与 `SelectionChanged`。`CheckBoxGroup` 使用 `PART_ItemsPresenter`，将 `CheckedItems` 设为 null 会清空选择。单选组绑定 `CheckedItem`。选项按钮组把 `OptionCheckedChanged` 与 `CheckedOption` 替换为 `OptionChecked` 和 `OptionCheckedEventArgs.Option`。
 
 ### 表格、列表和分页
+
+<!-- docskit:table stack -->
 
 | 旧入口 | 预览版写法 |
 | --- | --- |
@@ -126,6 +136,8 @@ var tour = new Tour { IsInteractive = false };
 
 ### 模板与展示控件
 
+<!-- docskit:table stack -->
+
 | 领域 | 迁移动作 |
 | --- | --- |
 | 按钮与徽标 | `UnCheckedIcon`、`IconOnyPadding` 改为 `UncheckedIcon`、`IconOnlyPadding`。虚线按钮用 `Variant="Dashed"`。徽标设置 `IsBadgeVisible`，实际显示读取 `IsEffectiveBadgeVisible`。悬浮链接的 `Href` 改为 `NavigateUri` |
@@ -153,6 +165,6 @@ var tour = new Tour { IsInteractive = false };
 
 ## 版本依据
 
-[发行日志](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/CHANGELOG.zh-CN.md#640-preview1) · [完整迁移指南](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/docs/releases/6.4.0-preview.1-api-changes.zh-CN.md) · [桌面控件包](https://www.nuget.org/packages/AtomUI.Desktop.Controls/6.4.0-preview.1) · [包内提交 30eb16d1b](https://github.com/AtomUI/AtomUI/commit/30eb16d1bfcbda37ad285b98356d87fb1c86ced3) · [Upload.cs](https://github.com/AtomUI/AtomUI/blob/30eb16d1bfcbda37ad285b98356d87fb1c86ced3/src/AtomUI.Desktop.Controls/Upload/Upload.cs)
+[发行日志](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/CHANGELOG.zh-CN.md#640-preview1) · [框架迁移原文](https://github.com/AtomUI/AtomUI/blob/v6.4.0-preview.1/docs/releases/6.4.0-preview.1-api-changes.zh-CN.md) · [桌面控件包](https://www.nuget.org/packages/AtomUI.Desktop.Controls/6.4.0-preview.1) · [包内提交 30eb16d1b](https://github.com/AtomUI/AtomUI/commit/30eb16d1bfcbda37ad285b98356d87fb1c86ced3) · [Upload.cs](https://github.com/AtomUI/AtomUI/blob/30eb16d1bfcbda37ad285b98356d87fb1c86ced3/src/AtomUI.Desktop.Controls/Upload/Upload.cs)
 
-上一版 [6.3.5](./6-3-5.md) · [全部发布记录](../release-notes.md) · [按组件查找](../by-component.md) · [升级路线](../upgrade-path.md)
+上一个正式版 [6.3.5](./6-3-5.md) · [变更日志](../index.md) · 下一预览版 [6.4.0-preview.2](./6-4-0-preview-2.md)

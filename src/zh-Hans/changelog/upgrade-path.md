@@ -13,16 +13,33 @@ dotnet list package --include-transitive
 
 记录 AtomUI 主包、可选控件、主题、生成器、静态语言包、独立字体、Avalonia 及其平台包的实际版本。保留能工作的旧发布目录、锁文件、原始主题和业务数据，尤其要保留能解读旧整数令牌的程序集。
 
+<!-- docskit:table stack -->
+
 | 起点与目标 | 阅读顺序 |
 | --- | --- |
+| 6.4.0 → 6.4.1 | 先查 [6.4.1 模板与注册类型](./guides/6-4-1.md)，重编译应用和相关扩展。 |
+| 6.3.5 → 6.4.1 | 按[两次正式发布的合并步骤](#从-635-升到-641)核对，不必安装预览版。 |
+| 6.4.0-preview.1 或 6.4.0-preview.2 → 6.4.1 | 先按[起点选择 6.4.0 的检查范围](./guides/6-4-0.md)，再处理 [6.4.1](./guides/6-4-1.md) 的注册类型和模板变化。 |
 | 6.3.5 → 预览版 | 直接按[预览版迁移表](./releases/6-4-0-preview-1.md)检查代码和部署方式 |
 | 6.2.15 → 6.4.0-preview.1 | 先看下面七个版本的合并动作，再按实际控件打开单版详情 |
 | 6.2.15 → 6.3.3 | 见[历史工作台示例](#从-6215-升到-633)，可对照启动和 Flex 的具体代码 |
 | 5.x → 6.x | 先用[两个独立窗口工程](../extensions-and-deployment/migration-and-compatibility.md#从-5x-迁移)核对包和注册，再恢复业务页面 |
 
+## 从 6.3.5 升到 6.4.1
+
+以使用文件上传、自定义主题和独立插件的桌面应用为例。先看 [6.4.0](./guides/6-4-0.md) 的接口变化，再检查 [6.4.1](./guides/6-4-1.md) 的生成代码和控件模板。安装包和发布操作可合并到目标版本。
+
+1. 备份主题及业务数据。若主题用整数存储资源键，先用原枚举还原名称，再迁移到 `SharedTokenKey` 等资源键。
+2. 把 `BatchCompleted` 迁到 `AdmissionCompleted`。分别记录准入结果与每次传输的状态。用 `IsAutoUploadEnabled` 控制自动上传。
+3. 检查自定义语义部件路由。一条路径最多使用一次 `>>`。核对窗口断点指示器和嵌套表格的样式。
+4. 将控件、主题、语言包和生成器统一到 `6.4.1`，Avalonia 使用 `12.2.2`。独立字体包保持 `6.3.2`。重新生成注册代码，构建插件、主题、应用和 AXAML。使用裁剪或 NativeAOT 时重新发布。
+5. 从发布目录启动，确认插件和主题正常加载。选择允许和拒绝的文件各一份，让获准文件失败后再重试。准入计数应保持不变，传输状态应反映重试结果。若需回退，先保存新增数据，再使用升级前的程序与备份副本核验。
+
 ## 目标为 6.4.0-preview.1
 
 以 6.2.15 桌面订单应用为例。项目用 DataGrid、导航、上传和自定义主题，目标为 [6.4.0-preview.1](./releases/6-4-0-preview-1.md)。下表即使跳过中间安装也适用。如果已经是 6.3.3，就从 6.3.4 开始。未安装某个可选包、也没有实现相关扩展时，可以跳过对应操作。
+
+<!-- docskit:table stack -->
 
 | 首次影响 | 怎样判断项目是否命中 | 在最终版本做什么 |
 | --- | --- | --- |
@@ -41,6 +58,8 @@ dotnet list package --include-transitive
 3. **订单草稿**　[第 36 章](../extensions-and-deployment/migration-and-compatibility.md)的 `samples/MigrationAndCompatibility/Before` 读取 6.2.15 示例文件，`After` 对应 6.4.0-preview.1。它的 `--migrate` 只将示例 JSON 的 `algorithms` 改成明暗与密度，不能代替主题 XML 转换器。
 
 ### 同一接口连续改名时选最终写法
+
+<!-- docskit:table stack -->
 
 | 查找位置 | 6.3.4 | 6.3.5 | 6.4.0-preview.1 |
 | --- | --- | --- | --- |
@@ -69,6 +88,8 @@ dotnet build -c Release --no-restore
 下面保留历史目标的完整对照。假设订单工作台使用 Ant Design、DataGrid、Flex 和 Alibaba Sans。目标是让同一订单在升级后仍能显示、筛选、保存和重新打开。
 
 ![按 6.3.0 到 6.3.3 逐版核对，在目标工程统一重建，备份副本供回退](./images/upgrade-route.svg)
+
+<!-- docskit:table stack -->
 
 | 经过版本 | 本项目的必要动作 | 成功现象 |
 | --- | --- | --- |
@@ -129,6 +150,8 @@ app.WithFontAlibabaSans().UseAtomUI(builder =>
 
 ### 6.0 系列
 
+<!-- docskit:table stack -->
+
 | 经过的版本 | 项目特征与动作 |
 | --- | --- |
 | [6.0.0](./releases/6-0-0.md) | **从 5.x 接入**　核对桌面包、可选包和应用初始化。 |
@@ -142,6 +165,8 @@ app.WithFontAlibabaSans().UseAtomUI(builder =>
 | [6.0.8](./releases/6-0-8.md) | **预览图片和上传按钮**　先区分图源与文件输入，再按最终目标选择类型。 |
 
 ### 6.1 系列
+
+<!-- docskit:table stack -->
 
 | 经过的版本 | 项目特征与动作 |
 | --- | --- |
@@ -157,6 +182,8 @@ app.WithFontAlibabaSans().UseAtomUI(builder =>
 | [6.1.9](./releases/6-1-9.md) | **固定 SDK 8 的构建机**　安装 .NET 10 SDK 并更新任务路径。 |
 
 ### 6.2 系列
+
+<!-- docskit:table stack -->
 
 | 经过的版本 | 项目特征与动作 |
 | --- | --- |
@@ -179,6 +206,8 @@ app.WithFontAlibabaSans().UseAtomUI(builder =>
 
 ### 6.3 系列
 
+<!-- docskit:table stack -->
+
 | 经过的版本 | 项目特征与动作 |
 | --- | --- |
 | [6.3.0](./releases/6-3-0.md) | **旧算法或主题 XML**　先备份主题和偏好，再登记语言与取值。 |
@@ -187,3 +216,12 @@ app.WithFontAlibabaSans().UseAtomUI(builder =>
 | [6.3.3](./releases/6-3-3.md) | **局部主题或生成登记**　对齐到 12.2.1 或最终配套版本，处理适配诊断。 |
 | [6.3.4](./releases/6-3-4.md) | **旧导航、按钮令牌**　替换导航宿主，按原版本还原整数键。 |
 | [6.3.5](./releases/6-3-5.md) | **文件上传和集合视图**　改用只读队列和视图翻页，Browser 同步更新静态资源。 |
+
+### 6.4 系列
+
+<!-- docskit:table stack -->
+
+| 经过的版本 | 项目特征与动作 |
+| --- | --- |
+| [6.4.0](./releases/6-4-0.md) | 迁移上传事件、日期范围和主题资源键，检查表单、页签和键盘交互。 |
+| [6.4.1](./releases/6-4-1.md) | 重建注册代码与扩展，检查自定义部件路径和替换模板。 |

@@ -156,7 +156,7 @@ Expand a section to browse its chapters. The AI chapters follow Getting Started 
 
 </details>
 
-**Appendices**　[A Packages and registration](src/zh-Hans/appendices/packages-and-registration.md) · [B Control index](src/zh-Hans/appendices/control-index.md) · [C Platforms and hosts](src/zh-Hans/appendices/platforms-and-hosts.md) · [D Troubleshooting](src/zh-Hans/appendices/troubleshooting.md) · [E Terms and versions](src/zh-Hans/appendices/terms-and-versions.md)
+**Appendices**　[A Packages and registration](src/zh-Hans/appendices/packages-and-registration.md) · [B Control index](src/zh-Hans/appendices/control-index.md) · [C Platforms and hosts](src/zh-Hans/appendices/platforms-and-hosts.md) · [D Troubleshooting](src/zh-Hans/appendices/troubleshooting.md) · [E Terms and versions](src/zh-Hans/appendices/terms-and-versions.md) · [F Manual revisions](src/zh-Hans/changelog/manual-revisions.md)
 
 ## Example code
 
@@ -185,9 +185,9 @@ Expand a section to browse its chapters. The AI chapters follow Getting Started 
 
 The `release/6.0` branch covers **AtomUI 6.x**. The tutorials target the [AtomUI 6.4.0-preview.1 preview](src/zh-Hans/changelog/releases/6-4-0-preview-1.md) and Avalonia **12.2.2**. Desktop samples use .NET 10 and browser examples use .NET 11. The migration exercise starts at 6.2.15. The AgentDocs exercise uses a 6.3.3 bundle to demonstrate version checks.
 
-Upgrading an application? Start with the [upgrade path](src/zh-Hans/changelog/upgrade-path.md). If a property no longer compiles, look up its old name in the [change index](src/zh-Hans/changelog/by-component.md).
+Read the [changelog](src/zh-Hans/changelog/index.md) for the three most recent stable releases. If you are upgrading across releases, follow the [upgrade path](src/zh-Hans/changelog/upgrade-path.md). If a property no longer compiles, look up its old name in the [change index](src/zh-Hans/changelog/by-component.md).
 
-[Changelog](src/zh-Hans/changelog/index.md) · [Release notes](src/zh-Hans/changelog/release-notes.md) · [Manual revisions](src/zh-Hans/changelog/manual-revisions.md) · [5.x manual](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/5.0/src/zh_CN/index.md)
+[All releases](src/zh-Hans/changelog/release-notes.md) · [5.x manual](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/5.0/src/zh_CN/index.md)
 
 ## Related projects
 

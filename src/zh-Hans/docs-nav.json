@@ -9,215 +9,419 @@
             "path": "changelog",
             "items": [
                 {
-                    "text": "概述",
+                    "text": "近期发布",
                     "isIndex": true
                 },
                 {
-                    "text": "跨版本升级",
-                    "path": "upgrade-path.md"
-                },
-                {
-                    "text": "发布记录",
-                    "path": "release-notes.md"
-                },
-                {
-                    "text": "变更索引",
-                    "path": "by-component.md"
-                },
-                {
-                    "text": "手册修订",
-                    "path": "manual-revisions.md"
-                },
-                {
-                    "text": "6.4 预览版",
+                    "text": "历史版本",
                     "items": [
                         {
-                            "text": "6.4.0-preview.1",
-                            "path": "releases/6-4-0-preview-1.md"
+                            "text": "版本一览",
+                            "path": "release-notes.md"
+                        },
+                        {
+                            "text": "6.4 系列",
+                            "items": [
+                                {
+                                    "text": "6.4.1",
+                                    "path": "releases/6-4-1.md"
+                                },
+                                {
+                                    "text": "6.4.0",
+                                    "path": "releases/6-4-0.md"
+                                },
+                                {
+                                    "text": "6.4.0-preview.2",
+                                    "path": "releases/6-4-0-preview-2.md"
+                                },
+                                {
+                                    "text": "6.4.0-preview.1",
+                                    "path": "releases/6-4-0-preview-1.md"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "6.3 系列",
+                            "items": [
+                                {
+                                    "text": "6.3.5",
+                                    "path": "releases/6-3-5.md"
+                                },
+                                {
+                                    "text": "6.3.4",
+                                    "path": "releases/6-3-4.md"
+                                },
+                                {
+                                    "text": "6.3.3",
+                                    "path": "releases/6-3-3.md"
+                                },
+                                {
+                                    "text": "6.3.2",
+                                    "path": "releases/6-3-2.md"
+                                },
+                                {
+                                    "text": "6.3.1",
+                                    "path": "releases/6-3-1.md"
+                                },
+                                {
+                                    "text": "6.3.0",
+                                    "path": "releases/6-3-0.md"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "6.2 系列",
+                            "items": [
+                                {
+                                    "text": "6.2.15",
+                                    "path": "releases/6-2-15.md"
+                                },
+                                {
+                                    "text": "6.2.14",
+                                    "path": "releases/6-2-14.md"
+                                },
+                                {
+                                    "text": "6.2.13",
+                                    "path": "releases/6-2-13.md"
+                                },
+                                {
+                                    "text": "6.2.12",
+                                    "path": "releases/6-2-12.md"
+                                },
+                                {
+                                    "text": "6.2.11",
+                                    "path": "releases/6-2-11.md"
+                                },
+                                {
+                                    "text": "6.2.10",
+                                    "path": "releases/6-2-10.md"
+                                },
+                                {
+                                    "text": "6.2.9",
+                                    "path": "releases/6-2-9.md"
+                                },
+                                {
+                                    "text": "6.2.8",
+                                    "path": "releases/6-2-8.md"
+                                },
+                                {
+                                    "text": "6.2.7",
+                                    "path": "releases/6-2-7.md"
+                                },
+                                {
+                                    "text": "6.2.6",
+                                    "path": "releases/6-2-6.md"
+                                },
+                                {
+                                    "text": "6.2.5",
+                                    "path": "releases/6-2-5.md"
+                                },
+                                {
+                                    "text": "6.2.4",
+                                    "path": "releases/6-2-4.md"
+                                },
+                                {
+                                    "text": "6.2.3",
+                                    "path": "releases/6-2-3.md"
+                                },
+                                {
+                                    "text": "6.2.2",
+                                    "path": "releases/6-2-2.md"
+                                },
+                                {
+                                    "text": "6.2.1",
+                                    "path": "releases/6-2-1.md"
+                                },
+                                {
+                                    "text": "6.2.0",
+                                    "path": "releases/6-2-0.md"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "6.1 系列",
+                            "items": [
+                                {
+                                    "text": "6.1.9",
+                                    "path": "releases/6-1-9.md"
+                                },
+                                {
+                                    "text": "6.1.8",
+                                    "path": "releases/6-1-8.md"
+                                },
+                                {
+                                    "text": "6.1.7",
+                                    "path": "releases/6-1-7.md"
+                                },
+                                {
+                                    "text": "6.1.6",
+                                    "path": "releases/6-1-6.md"
+                                },
+                                {
+                                    "text": "6.1.5",
+                                    "path": "releases/6-1-5.md"
+                                },
+                                {
+                                    "text": "6.1.4",
+                                    "path": "releases/6-1-4.md"
+                                },
+                                {
+                                    "text": "6.1.3",
+                                    "path": "releases/6-1-3.md"
+                                },
+                                {
+                                    "text": "6.1.2",
+                                    "path": "releases/6-1-2.md"
+                                },
+                                {
+                                    "text": "6.1.1",
+                                    "path": "releases/6-1-1.md"
+                                },
+                                {
+                                    "text": "6.1.0",
+                                    "path": "releases/6-1-0.md"
+                                }
+                            ]
+                        },
+                        {
+                            "text": "6.0 系列",
+                            "items": [
+                                {
+                                    "text": "6.0.8",
+                                    "path": "releases/6-0-8.md"
+                                },
+                                {
+                                    "text": "6.0.7",
+                                    "path": "releases/6-0-7.md"
+                                },
+                                {
+                                    "text": "6.0.6",
+                                    "path": "releases/6-0-6.md"
+                                },
+                                {
+                                    "text": "6.0.5",
+                                    "path": "releases/6-0-5.md"
+                                },
+                                {
+                                    "text": "6.0.4",
+                                    "path": "releases/6-0-4.md"
+                                },
+                                {
+                                    "text": "6.0.3",
+                                    "path": "releases/6-0-3.md"
+                                },
+                                {
+                                    "text": "6.0.2",
+                                    "path": "releases/6-0-2.md"
+                                },
+                                {
+                                    "text": "6.0.1",
+                                    "path": "releases/6-0-1.md"
+                                },
+                                {
+                                    "text": "6.0.0",
+                                    "path": "releases/6-0-0.md"
+                                }
+                            ]
                         }
                     ]
                 },
                 {
-                    "text": "6.3 系列",
+                    "text": "迁移资料",
                     "items": [
                         {
-                            "text": "6.3.5",
-                            "path": "releases/6-3-5.md"
+                            "text": "跨版本升级",
+                            "path": "upgrade-path.md"
                         },
                         {
-                            "text": "6.3.4",
-                            "path": "releases/6-3-4.md"
+                            "text": "变更索引",
+                            "path": "by-component.md"
                         },
                         {
-                            "text": "6.3.3",
-                            "path": "releases/6-3-3.md"
+                            "text": "API 变更清单",
+                            "items": [
+                                {
+                                    "text": "6.4.1",
+                                    "path": "api/6-4-1.md"
+                                },
+                                {
+                                    "text": "6.4.0",
+                                    "path": "api/6-4-0.md"
+                                },
+                                {
+                                    "text": "6.4.0-preview.2",
+                                    "path": "api/6-4-0-preview-2.md"
+                                },
+                                {
+                                    "text": "6.4.0-preview.1",
+                                    "path": "api/6-4-0-preview-1.md"
+                                }
+                            ]
                         },
                         {
-                            "text": "6.3.2",
-                            "path": "releases/6-3-2.md"
+                            "text": "程序集对照",
+                            "path": "api/assemblies.md"
                         },
                         {
-                            "text": "6.3.1",
-                            "path": "releases/6-3-1.md"
+                            "text": "6.4 迁移指南",
+                            "items": [
+                                {
+                                    "text": "6.4.1",
+                                    "path": "guides/6-4-1.md"
+                                },
+                                {
+                                    "text": "6.4.0",
+                                    "path": "guides/6-4-0.md"
+                                },
+                                {
+                                    "text": "6.4.0-preview.2",
+                                    "path": "guides/6-4-0-preview-2.md"
+                                },
+                                {
+                                    "text": "6.4.0-preview.1",
+                                    "path": "guides/6-4-0-preview-1.md"
+                                }
+                            ]
                         },
                         {
-                            "text": "6.3.0",
-                            "path": "releases/6-3-0.md"
-                        }
-                    ]
-                },
-                {
-                    "text": "6.2 系列",
-                    "items": [
-                        {
-                            "text": "6.2.15",
-                            "path": "releases/6-2-15.md"
+                            "text": "6.3 迁移指南",
+                            "items": [
+                                {
+                                    "text": "6.3.5",
+                                    "path": "guides/6-3-5.md"
+                                },
+                                {
+                                    "text": "6.3.4",
+                                    "path": "guides/6-3-4.md"
+                                },
+                                {
+                                    "text": "6.3.3",
+                                    "path": "guides/6-3-3.md"
+                                },
+                                {
+                                    "text": "6.3.2",
+                                    "path": "guides/6-3-2.md"
+                                },
+                                {
+                                    "text": "6.3.1",
+                                    "path": "guides/6-3-1.md"
+                                },
+                                {
+                                    "text": "6.3.0",
+                                    "path": "guides/6-3-0.md"
+                                }
+                            ]
                         },
                         {
-                            "text": "6.2.14",
-                            "path": "releases/6-2-14.md"
+                            "text": "6.2 迁移指南",
+                            "items": [
+                                {
+                                    "text": "6.2.15",
+                                    "path": "guides/6-2-15.md"
+                                },
+                                {
+                                    "text": "6.2.14",
+                                    "path": "guides/6-2-14.md"
+                                },
+                                {
+                                    "text": "6.2.13",
+                                    "path": "guides/6-2-13.md"
+                                },
+                                {
+                                    "text": "6.2.12",
+                                    "path": "guides/6-2-12.md"
+                                },
+                                {
+                                    "text": "6.2.11",
+                                    "path": "guides/6-2-11.md"
+                                },
+                                {
+                                    "text": "6.2.10",
+                                    "path": "guides/6-2-10.md"
+                                },
+                                {
+                                    "text": "6.2.9",
+                                    "path": "guides/6-2-9.md"
+                                },
+                                {
+                                    "text": "6.2.8",
+                                    "path": "guides/6-2-8.md"
+                                },
+                                {
+                                    "text": "6.2.7",
+                                    "path": "guides/6-2-7.md"
+                                },
+                                {
+                                    "text": "6.2.6",
+                                    "path": "guides/6-2-6.md"
+                                },
+                                {
+                                    "text": "6.2.5",
+                                    "path": "guides/6-2-5.md"
+                                },
+                                {
+                                    "text": "6.2.4",
+                                    "path": "guides/6-2-4.md"
+                                },
+                                {
+                                    "text": "6.2.3",
+                                    "path": "guides/6-2-3.md"
+                                },
+                                {
+                                    "text": "6.2.2",
+                                    "path": "guides/6-2-2.md"
+                                },
+                                {
+                                    "text": "6.2.1",
+                                    "path": "guides/6-2-1.md"
+                                },
+                                {
+                                    "text": "6.2.0",
+                                    "path": "guides/6-2-0.md"
+                                }
+                            ]
                         },
                         {
-                            "text": "6.2.13",
-                            "path": "releases/6-2-13.md"
+                            "text": "6.1 迁移指南",
+                            "items": [
+                                {
+                                    "text": "6.1.9",
+                                    "path": "guides/6-1-9.md"
+                                },
+                                {
+                                    "text": "6.1.8",
+                                    "path": "guides/6-1-8.md"
+                                },
+                                {
+                                    "text": "6.1.6",
+                                    "path": "guides/6-1-6.md"
+                                },
+                                {
+                                    "text": "6.1.4",
+                                    "path": "guides/6-1-4.md"
+                                },
+                                {
+                                    "text": "6.1.3",
+                                    "path": "guides/6-1-3.md"
+                                },
+                                {
+                                    "text": "6.1.1",
+                                    "path": "guides/6-1-1.md"
+                                },
+                                {
+                                    "text": "6.1.0",
+                                    "path": "guides/6-1-0.md"
+                                }
+                            ]
                         },
                         {
-                            "text": "6.2.12",
-                            "path": "releases/6-2-12.md"
-                        },
-                        {
-                            "text": "6.2.11",
-                            "path": "releases/6-2-11.md"
-                        },
-                        {
-                            "text": "6.2.10",
-                            "path": "releases/6-2-10.md"
-                        },
-                        {
-                            "text": "6.2.9",
-                            "path": "releases/6-2-9.md"
-                        },
-                        {
-                            "text": "6.2.8",
-                            "path": "releases/6-2-8.md"
-                        },
-                        {
-                            "text": "6.2.7",
-                            "path": "releases/6-2-7.md"
-                        },
-                        {
-                            "text": "6.2.6",
-                            "path": "releases/6-2-6.md"
-                        },
-                        {
-                            "text": "6.2.5",
-                            "path": "releases/6-2-5.md"
-                        },
-                        {
-                            "text": "6.2.4",
-                            "path": "releases/6-2-4.md"
-                        },
-                        {
-                            "text": "6.2.3",
-                            "path": "releases/6-2-3.md"
-                        },
-                        {
-                            "text": "6.2.2",
-                            "path": "releases/6-2-2.md"
-                        },
-                        {
-                            "text": "6.2.1",
-                            "path": "releases/6-2-1.md"
-                        },
-                        {
-                            "text": "6.2.0",
-                            "path": "releases/6-2-0.md"
-                        }
-                    ]
-                },
-                {
-                    "text": "6.1 系列",
-                    "items": [
-                        {
-                            "text": "6.1.9",
-                            "path": "releases/6-1-9.md"
-                        },
-                        {
-                            "text": "6.1.8",
-                            "path": "releases/6-1-8.md"
-                        },
-                        {
-                            "text": "6.1.7",
-                            "path": "releases/6-1-7.md"
-                        },
-                        {
-                            "text": "6.1.6",
-                            "path": "releases/6-1-6.md"
-                        },
-                        {
-                            "text": "6.1.5",
-                            "path": "releases/6-1-5.md"
-                        },
-                        {
-                            "text": "6.1.4",
-                            "path": "releases/6-1-4.md"
-                        },
-                        {
-                            "text": "6.1.3",
-                            "path": "releases/6-1-3.md"
-                        },
-                        {
-                            "text": "6.1.2",
-                            "path": "releases/6-1-2.md"
-                        },
-                        {
-                            "text": "6.1.1",
-                            "path": "releases/6-1-1.md"
-                        },
-                        {
-                            "text": "6.1.0",
-                            "path": "releases/6-1-0.md"
-                        }
-                    ]
-                },
-                {
-                    "text": "6.0 系列",
-                    "items": [
-                        {
-                            "text": "6.0.8",
-                            "path": "releases/6-0-8.md"
-                        },
-                        {
-                            "text": "6.0.7",
-                            "path": "releases/6-0-7.md"
-                        },
-                        {
-                            "text": "6.0.6",
-                            "path": "releases/6-0-6.md"
-                        },
-                        {
-                            "text": "6.0.5",
-                            "path": "releases/6-0-5.md"
-                        },
-                        {
-                            "text": "6.0.4",
-                            "path": "releases/6-0-4.md"
-                        },
-                        {
-                            "text": "6.0.3",
-                            "path": "releases/6-0-3.md"
-                        },
-                        {
-                            "text": "6.0.2",
-                            "path": "releases/6-0-2.md"
-                        },
-                        {
-                            "text": "6.0.1",
-                            "path": "releases/6-0-1.md"
-                        },
-                        {
-                            "text": "6.0.0",
-                            "path": "releases/6-0-0.md"
+                            "text": "6.0 迁移指南",
+                            "items": [
+                                {
+                                    "text": "6.0.8",
+                                    "path": "guides/6-0-8.md"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -891,27 +1095,30 @@
         },
         {
             "text": "附录",
-            "path": "appendices",
             "items": [
                 {
                     "text": "A　包与注册",
-                    "path": "packages-and-registration.md"
+                    "path": "appendices/packages-and-registration.md"
                 },
                 {
                     "text": "B　控件索引",
-                    "path": "control-index.md"
+                    "path": "appendices/control-index.md"
                 },
                 {
                     "text": "C　平台与宿主",
-                    "path": "platforms-and-hosts.md"
+                    "path": "appendices/platforms-and-hosts.md"
                 },
                 {
                     "text": "D　故障诊断",
-                    "path": "troubleshooting.md"
+                    "path": "appendices/troubleshooting.md"
                 },
                 {
                     "text": "E　术语与版本",
-                    "path": "terms-and-versions.md"
+                    "path": "appendices/terms-and-versions.md"
+                },
+                {
+                    "text": "F　手册修订",
+                    "path": "changelog/manual-revisions.md"
                 }
             ]
         }

@@ -4,6 +4,18 @@ title: 变更索引
 
 用页内查找输入旧属性、事件、包名或错误号。先看[常见迁移](#常见迁移)里同一控件先后发生的变化，再按自己的目标版本选用对应写法。只想查现行控件用法，直接打开[附录 B](../appendices/control-index.md)。按安装版本查阅请看[发布记录](./release-notes.md)。
 
+## 从 6.3.5 起的正式版
+
+<!-- docskit:table stack -->
+
+| 查找内容 | 变更版本与迁移入口 |
+| --- | --- |
+| `ATOMUIGEN027`、`SelectorRoute` | [6.4.1 语义部件样式](./guides/6-4-1.md#生成语义部件样式)说明如何按实际父子关系替换多余的 `>>`。 |
+| `ControlPackageGroup_*` | [6.4.1 注册类型对照](./api/6-4-1.md#生成的注册类型)可按程序集名查找新旧标识。 |
+| `PART_DropIndicator`、`PART_MediaQueryIndicator` | [6.4.1 模板调整](./guides/6-4-1.md)列出行模板、列头和窗口断点的变化。 |
+| `BatchCompleted`、`AutoUpload`、`SharedTokenKind`、`IsAllowClear` | [6.4.0 变更清单](./api/6-4-0.md)按起点提供重命名和需核对项。 |
+| `TabItemData.IsClosable`、`Motion.Preference`、`SelectedRange` | 见 [6.4.0 迁移指南](./guides/6-4-0.md)，按项目当前版本核对权限、动效和范围绑定。 |
+
 ## 从 6.3.5 迁到预览版
 
 本节的目标版本均为 [6.4.0-preview.1](./releases/6-4-0-preview-1.md)。按领域打开对应的小节，或在下方搜索旧成员。
@@ -61,6 +73,8 @@ title: 变更索引
 
 ### 从故障找修复版本
 
+<!-- docskit:table stack -->
+
 | 现场症状 | 从哪里查 |
 | --- | --- |
 | 空表点表头崩溃，或 Tags 改了调用方的选项集合 | [6.0.7](./releases/6-0-7.md) |
@@ -71,6 +85,8 @@ title: 变更索引
 | 从固定外观改为跟随系统仍不更新，菜单锚点移除或缓存页签重开时崩溃 | [6.4.0-preview.1](./releases/6-4-0-preview-1.md) [#567](https://github.com/AtomUI/AtomUI/issues/567)、[#569](https://github.com/AtomUI/AtomUI/issues/569)、[#573](https://github.com/AtomUI/AtomUI/issues/573) |
 
 ### 同一控件跨过多次变更
+
+<!-- docskit:table stack -->
 
 | 控件或模块 | 先后关系 |
 | --- | --- |
@@ -86,6 +102,8 @@ title: 变更索引
 下面按使用场景分组，同组内按版本从早到晚排列。对照项目里的名称和症状，点击对应的版本号查看改动原因、迁移代码与验证方法。
 
 ### 启动、包与构建
+
+<!-- docskit:table stack -->
 
 | 版本 | 搜索旧名称，查看替换方式 |
 | --- | --- |
@@ -108,6 +126,8 @@ title: 变更索引
 
 ### 主题、字体、语言与动效
 
+<!-- docskit:table stack -->
+
 | 版本 | 搜索旧名称，查看替换方式 |
 | --- | --- |
 | [6.1.2](./releases/6-1-2.md) | `ThemePreference`<br>保存 Light、Dark 或 System 选择。 |
@@ -129,6 +149,8 @@ title: 变更索引
 | [6.3.4](./releases/6-3-4.md) | `ColorFit`、`ButtonTokenKey.TextHoverBg`<br>需要原色时选 Preserve。迁移按钮和引导的整数键。 |
 
 ### 布局、窗口与浮层
+
+<!-- docskit:table stack -->
 
 | 版本 | 搜索旧名称，查看替换方式 |
 | --- | --- |
@@ -156,6 +178,8 @@ title: 变更索引
 
 ### 导航、按钮与内容展示
 
+<!-- docskit:table stack -->
+
 | 版本 | 搜索旧名称，查看替换方式 |
 | --- | --- |
 | [6.0.4](./releases/6-0-4.md) | `NavMenu`、`Pagination`、`PageSizeOptions`<br>清空菜单的 SelectedItem，分页选项使用正整数。 |
@@ -178,6 +202,8 @@ title: 变更索引
 
 ### 输入、日期、表单与上传
 
+<!-- docskit:table stack -->
+
 | 版本 | 搜索旧名称，查看替换方式 |
 | --- | --- |
 | [6.0.7](./releases/6-0-7.md) | `DatePicker`、`Select`、`OptionsSource`<br>按粒度选日期，Tags 新建词由应用决定是否保存。 |
@@ -198,6 +224,8 @@ title: 变更索引
 | [6.3.5](./releases/6-3-5.md) | `InputBatchCompleted`、`UploadTaskAboutToScheduling`<br>用 BatchCompleted 和 AdmissionPolicy，按最终目标选择事件名。 |
 
 ### 列表、树与表格
+
+<!-- docskit:table stack -->
 
 | 版本 | 搜索旧名称，查看替换方式 |
 | --- | --- |

@@ -1,18 +1,31 @@
 ---
-title: 发布记录
+title: 版本一览
 ---
-
-![更新日志](./images/changelog.png)
 
 想查某个问题在哪一版修复，可以在本页搜索控件名或症状，点击版本号查看完整说明。日期为 NuGet 桌面包发布日（北京时间）。若一次跨过多版，请按[升级路线](./upgrade-path.md)合并操作。旧成员名可从[变更索引](./by-component.md)反查。
 
+## AtomUI 6.4 系列
+
+<!-- docskit:table stack -->
+
+| 版本、发布日期与依赖 | 主要变化与升级建议 |
+| --- | --- |
+| **[6.4.1](./releases/6-4-1.md)**<br>2026-12-28<br>Avalonia 12.2.2 | 小窗口下可滚动查看弹层内容，修复日期和时间选择器首次打开时的样式问题。请重编译扩展并[检查自定义模板](./guides/6-4-1.md)。 |
+| **[6.4.0](./releases/6-4-0.md)**<br>2026-12-24<br>Avalonia 12.2.2 | 支持自适应布局、多日期选择和整页展开行明细。请按[当前安装版本](./guides/6-4-0.md)迁移上传、输入和表格代码。 |
+
 ## AtomUI 6.4 预览版
+
+**[6.4.0-preview.2](./releases/6-4-0-preview-2.md)**　2026-12-22 · Avalonia 12.2.2
+
+新增页签右键菜单和批量关闭操作。需要继承宿主的关闭权限时，请省略 `TabItemData.IsClosable` 赋值。
 
 **[6.4.0-preview.1](./releases/6-4-0-preview-1.md)**　2026-12-20 · Avalonia 12.2.2
 
 新增按可用空间收起操作区的 AdaptiveLayout。修复主题跟随系统失效（[#567](https://github.com/AtomUI/AtomUI/issues/567)）、移除菜单锚点崩溃（[#569](https://github.com/AtomUI/AtomUI/issues/569)）和部分缓存页签崩溃（[#573](https://github.com/AtomUI/AtomUI/issues/573)）。本版与 6.3.5 有二进制不兼容，升级时先核对输入、选择、表格和主题键，再重建应用、AXAML 与扩展。以下四组均为稳定版。
 
 ## AtomUI 6.3 系列
+
+<!-- docskit:table stack -->
 
 | 版本、发布日期与依赖 | 主要变化与升级建议 |
 | --- | --- |
@@ -24,6 +37,8 @@ title: 发布记录
 | **[6.3.0](./releases/6-3-0.md)**<br>2026-11-24<br>Avalonia 12.1.6 | **支持三种设计语言，控件包、语言和取值包分开注册**<br>先备份主题 XML，再拆分算法并重建主题包。 |
 
 ## AtomUI 6.2 系列
+
+<!-- docskit:table stack -->
 
 | 版本、发布日期与依赖 | 主要变化与升级建议 |
 | --- | --- |
@@ -46,6 +61,8 @@ title: 发布记录
 
 ## AtomUI 6.1 系列
 
+<!-- docskit:table stack -->
+
 | 版本、发布日期与依赖 | 主要变化与升级建议 |
 | --- | --- |
 | **[6.1.9](./releases/6-1-9.md)**<br>2026-09-11<br>Avalonia 12.1.2 | **生成任务改由 .NET 10 宿主执行，修复表格单选和排序回收**<br>更新构建机 SDK，应用仍可面向 .NET 8。 |
@@ -60,6 +77,8 @@ title: 发布记录
 | **[6.1.0](./releases/6-1-0.md)**<br>2026-07-20<br>Avalonia 12.1.0 | **对话框统一为异步会话，步骤导航交由应用确认**<br>等待关闭结果后再修改步骤。 |
 
 ## AtomUI 6.0 系列
+
+<!-- docskit:table stack -->
 
 | 版本、发布日期与依赖 | 主要变化与升级建议 |
 | --- | --- |

@@ -7,7 +7,7 @@ AtomUI 是面向 Avalonia 桌面应用的开源 .NET 控件库，支持 Windows�
 ![AtomUI OSS 品牌横幅，展示 AtomUI 标识和跨平台标志](./images/atomui-oss-cover.webp)
 
 - [AtomUI 项目介绍](./get-started/project-overview.md) · 了解 AtomUI 与 Avalonia 的分工，以及各控件包和平台的适用范围。
-- [变更日志](./changelog/index.md) · 已用 6.3.5 的应用请先核对[预览版迁移表](./changelog/releases/6-4-0-preview-1.md)，再按项目使用的控件重编扩展和 AXAML。
+- [变更日志](./changelog/index.md) · 查看最近三个正式版的功能、修复与升级须知，按版本号查阅历史记录。
 
 ## 一套控件，多种设计语言
 
@@ -60,7 +60,7 @@ Avalonia 负责窗口宿主、布局、输入和渲染，AtomUI 在其上提供�
 
 - [控件索引](./appendices/control-index.md)按中文用法、.NET 类型或 Gallery 名称查找示例。[包与注册](./appendices/packages-and-registration.md)列出配套取值包和注册入口。
 - 输入候选较多时，先比较[选择控件](./controls/selection/index.md)。要让用户确认或保留页面上下文时，比较[浮层与对话框](./controls/overlays-and-dialogs/index.md)。
-- 在不同系统部署时，查[平台与宿主](./appendices/platforms-and-hosts.md)和[故障诊断](./appendices/troubleshooting.md)。旧项目可以从[术语与版本](./appendices/terms-and-versions.md)进入[跨版本升级](./changelog/upgrade-path.md)。
+- 在不同系统部署时，查[平台与宿主](./appendices/platforms-and-hosts.md)和[故障诊断](./appendices/troubleshooting.md)。维护旧项目时，先在[术语与版本](./appendices/terms-and-versions.md)核对依赖，再按[跨版本升级](./changelog/upgrade-path.md)选择迁移路线。
 
 ## 开源与社区
 

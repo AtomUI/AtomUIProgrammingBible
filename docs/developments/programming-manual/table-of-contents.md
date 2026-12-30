@@ -1,13 +1,13 @@
 # AtomUI 编程手册目录
 
-AtomUI 6.0 系列（6.x）简体中文首版。全书含六篇正文和 AI 支持专题，合计 38 章、182 节，另有独立变更日志和五个附录。
+AtomUI 6.0 系列（6.x）简体中文首版。全书含六篇正文和 AI 支持专题，合计 38 章、182 节，另有独立变更日志和六个附录。
 
 ## 首页入口
 
 | 入口 | 读者可以做什么 |
 | --- | --- |
 | [AtomUI 项目介绍](#第-1-章-项目概览) | 从第 1 章开篇了解项目定位、与 Avalonia 的关系、设计语言和平台范围。 |
-| [变更日志](#变更日志) | 查看版本记录与跨版本升级路线。 |
+| [变更日志](#变更日志) | 查阅近期发布、历史版本与迁移资料。 |
 | [第一个应用](#第-2-章-第一个应用) | 从空项目开始创建并运行桌面应用。 |
 | [接入已有项目](#第-3-章-接入已有项目) | 在现有 Avalonia 应用中启用 AtomUI。 |
 | [AI 支持](#ai-支持) | 使用 AI 助手开发 AtomUI 应用，或为桌面应用开发 AI 会话界面。 |
@@ -15,13 +15,9 @@ AtomUI 6.0 系列（6.x）简体中文首版。全书含六篇正文和 AI 支�
 
 ## 变更日志
 
-- [变更日志首页](../../../src/zh-Hans/changelog/index.md)
-- [跨版本升级](../../../src/zh-Hans/changelog/upgrade-path.md)
-- [发布记录](../../../src/zh-Hans/changelog/release-notes.md)
-- [变更索引](../../../src/zh-Hans/changelog/by-component.md)
-- [手册修订](../../../src/zh-Hans/changelog/manual-revisions.md)
-
-各版本的升级说明从发布记录和跨版本升级入口进入，已收录 6.0.0 至 6.3.5 共 41 个稳定版，另有 6.4.0-preview.1 预览版。
+- [近期发布](../../../src/zh-Hans/changelog/index.md)　直接展开最近三个正式版的详细变更。页尾按版本号和发布日期列出历史版本。
+- 历史版本　从[版本一览](../../../src/zh-Hans/changelog/release-notes.md)或系列目录进入单版说明。
+- 迁移资料　按项目的起点和目标选择[跨版本升级](../../../src/zh-Hans/changelog/upgrade-path.md)路线，或从[变更索引](../../../src/zh-Hans/changelog/by-component.md)反查旧成员、诊断号和行为变化。各版迁移指南和 API 变更清单提供新旧用法对照。
 
 ## 第一篇 项目入门
 
@@ -370,3 +366,9 @@ AtomUI 6.0 系列（6.x）简体中文首版。全书含六篇正文和 AI 支�
 [阅读附录 E](../../../src/zh-Hans/appendices/terms-and-versions.md)
 
 查术语、配套 Avalonia 版本、历史手册和迁移入口。
+
+### 附录 F 手册修订
+
+[阅读附录 F](../../../src/zh-Hans/changelog/manual-revisions.md)
+
+按修订日期查阅教程勘误、示例变更和配套依赖的调整。
