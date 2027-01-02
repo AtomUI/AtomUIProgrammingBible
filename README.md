@@ -183,7 +183,7 @@ Expand a section to browse its chapters. The AI chapters follow Getting Started 
 
 ## Versions and upgrades
 
-The `release/6.0` branch covers **AtomUI 6.x**. The tutorials target the [AtomUI 6.4.0-preview.1 preview](src/zh-Hans/changelog/releases/6-4-0-preview-1.md) and Avalonia **12.2.2**. Desktop samples use .NET 10 and browser examples use .NET 11. The migration exercise starts at 6.2.15. The AgentDocs exercise uses a 6.3.3 bundle to demonstrate version checks.
+The `release/6.0` branch covers **AtomUI 6.x**. The tutorials target the [AtomUI 6.4.0-preview.1 preview](src/zh-Hans/changelog/releases/6-4-0-preview-1.md) and Avalonia **12.2.2**. Desktop samples use .NET 10. The live examples use AtomUI 6.4.2 on .NET 11. Click **Run** to start an example. The migration exercise starts at 6.2.15. The AgentDocs exercise uses a 6.3.3 bundle to demonstrate version checks.
 
 Read the [changelog](src/zh-Hans/changelog/index.md) for the three most recent stable releases. If you are upgrading across releases, follow the [upgrade path](src/zh-Hans/changelog/upgrade-path.md). If a property no longer compiles, look up its old name in the [change index](src/zh-Hans/changelog/by-component.md).
 

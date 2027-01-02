@@ -183,7 +183,7 @@ dotnet run -c Release
 
 ## 版本与升级
 
-`release/6.0` 分支维护 **AtomUI 6.x** 手册。当前教程按 [AtomUI 6.4.0-preview.1 预览版](src/zh-Hans/changelog/releases/6-4-0-preview-1.md) 与 Avalonia **12.2.2** 编写。桌面示例使用 .NET 10，Browser 使用 .NET 11。迁移练习保留 6.2.15 起点，AgentDocs 用 6.3.3 历史知识包演示版本校验。
+`release/6.0` 分支维护 **AtomUI 6.x** 手册。当前教程按 [AtomUI 6.4.0-preview.1 预览版](src/zh-Hans/changelog/releases/6-4-0-preview-1.md) 与 Avalonia **12.2.2** 编写。桌面示例使用 .NET 10。手册在线示例使用 AtomUI 6.4.2 和 .NET 11，点击 **运行** 后启动。迁移练习保留 6.2.15 起点，AgentDocs 用 6.3.3 历史知识包演示版本校验。
 
 [变更日志](src/zh-Hans/changelog/index.md)列出最近三个正式版的详细变化。跨多个版本升级时，先看[升级路线](src/zh-Hans/changelog/upgrade-path.md)。如果旧属性无法编译，可以用原名称查[变更索引](src/zh-Hans/changelog/by-component.md)。
 

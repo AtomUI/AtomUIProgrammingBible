@@ -4,7 +4,7 @@ title: 按钮
 
 ## 9.1 按钮
 
-用户在订单草稿上点两次保存时，应用应当能判断第二次是否允许执行。用 `AtomUI.Desktop.Controls.Button` 呈现主操作，把忙碌状态同时交给 `IsLoading` 和命令的 `CanExecute`。示例在切换 Ant Design 和 Shadcn 时共用这一条命令和一个计数器。
+同一份草稿有两个保存入口。读者点击 **Save draft** 或 **SimpleButton**，都应看到同一个计数器增加。进入忙碌状态后，两个入口都必须停止执行。下面用 Ant Design 演示如何把 `IsLoading` 和命令的 `CanExecute` 连接到同一份状态。
 
 ### 设置颜色与变体
 
@@ -26,28 +26,38 @@ title: 按钮
 
 ![常用按钮预设与具备自定义模板的 SimpleButton](./images/button-variants.webp)
 
-### 切换设计语言并执行同一命令
+### 用同一条命令阻止重复保存
 
-在示例的 Browser 启动配置中登记两种语言各自的桌面取值。操作时，拿到应用的主题管理器并等待选择提交。
+在 `MainView.axaml` 中，两个按钮的 `Command` 都绑定到 `Save`。主按钮还绑定了 `IsLoading`，用来告诉读者当前任务正在进行。另一个入口没有加载动画，也要遵守同一个执行条件。下面仅展示命令绑定，完整的 `SimpleButton` 模板见示例源码。
 
-```csharp
-builder.UseDesktopControls();
-builder.UseAntDesign(language => language.AddDesktopControls());
-builder.UseShadcn(language => language.AddDesktopControls());
+```xml
+<atom:Button ButtonType="Primary" Content="Save draft"
+             Command="{Binding Save}" IsLoading="{Binding IsBusy}" />
+<common:SimpleButton Content="SimpleButton" Command="{Binding Save}" />
 ```
 
+在 `MainView.axaml.cs` 中，`SaveState` 持有同一个 `SaveCommand` 实例。`IsBusy` 变化时，先通知属性变化，再通过 `CanExecuteChanged` 让两个按钮重新查询命令。下面是命令中的判断和执行逻辑。
+
 ```csharp
-var selection = ThemeSelection.Of<ShadcnLanguage>().WithAppearance(ThemeAppearance.Light);
-var result = await Application.Current!.GetThemeManager()!.ApplyAsync(selection);
+public bool CanExecute(object? parameter) => !owner.IsBusy;
+
+public void Execute(object? parameter)
+{
+    if (CanExecute(parameter))
+    {
+        owner.SetCount(owner.Count + 1);
+    }
+}
 ```
 
-1. 在 Ant Design 亮色下点击 Save draft，读数应为 Saved: 1。切换 Shadcn 并等待状态文字显示新主题，先观察计数保持 1。
-2. 点击同一个 Save draft，读数变为 2。对比切换前后的主按钮填色。此例的 Ant Design 主按钮为蓝色，Shadcn 主按钮为深色。
-3. 点击 Toggle loading，再尝试激活保存。等待期间保留计数。退出加载后命令重新可用，点 Reset 恢复到 0。
+1. 点击示例右上角的 **运行**。看到按钮后点击 **Save draft**，计数从 0 变为 1。
+2. 点击 **Toggle loading**。主按钮显示加载状态，**SimpleButton** 变淡。尝试点击两个保存入口，再用 Tab 浏览可操作的按钮，计数应保持 1。焦点仍在 **Toggle loading** 时，按 Enter 会切换忙碌状态。
+3. 再点一次 **Toggle loading** 解除忙碌，然后点击 **SimpleButton**。计数变为 2，说明两个入口使用同一份状态。
+4. 点击 **Reset**。计数归零，保存命令重新可用。
 
-保存状态对象通过 `INotifyPropertyChanged` 更新读数，忙碌状态变化时由命令发出 `CanExecuteChanged`。真实异步保存可把忙碌状态设在等待边界，并在 `finally` 中释放。
+![解除忙碌后通过 SimpleButton 再保存一次，两个入口共用的计数器显示 Saved: 2](./images/button-save-after.webp)
 
-![在同一个保存命令切换到 Shadcn 亮色后，再点击一次得到 Saved: 2](./images/button-save-after.webp)
+真实的异步保存可以在开始时设置忙碌状态，在 `finally` 中释放。要验证改变设计语言时如何保留原命令和草稿，见[24.3 切换主题](../../theming-and-localization/design-languages.md#243-切换主题)。
 
 ### 只调整按钮的内容部件
 

@@ -2,7 +2,7 @@
 title: 令牌与局部主题
 ---
 
-订单工作台左侧的打包区需要紫色，右侧队列继续使用应用品牌色。把可共用的品牌输入交给应用主题，把打包区的改动限制在它自己的子树，然后打开备注，检查浮层内的按钮和输入焦点。本章 Browser 示例使用 AtomUI 6.4.0-preview.1、Avalonia 12.2.2、Ant Design 与 Shadcn 桌面取值，英文使用 Alibaba Sans 6.3.2。 [设计语言](./design-languages.md)
+订单工作台左侧的打包区需要紫色，右侧队列继续使用应用品牌色。把可共用的品牌输入交给应用主题，把打包区的改动限制在它自己的子树，然后打开备注，检查浮层内的按钮和输入焦点。本章 Browser 示例使用 AtomUI 6.4.2、Avalonia 12.2.2、Ant Design 桌面取值，英文使用 Alibaba Sans 6.3.2。 [设计语言](./design-languages.md)
 
 ## 25.1 令牌层级
 
@@ -20,7 +20,7 @@ title: 令牌与局部主题
 
 ## 25.2 品牌色
 
-在登记 Ant Design 及桌面取值后，用 `ThemeSelection.WithSeed(...)` 提交品牌色。下面的选择将工作台的初始主题设为亮色和蓝色品牌。
+在登记 Ant Design 及桌面取值后，用 `ThemeSelection.WithSeed(...)` 提交品牌色。下面的选择让工作台跟随系统明暗，初始品牌色为蓝色。
 
 ```csharp
 using AtomUI.DesignLanguages.AntDesign;
@@ -29,7 +29,7 @@ using AtomUI.Theme.DesignTokens;
 
 var initial = ThemeSelection.Of<AntDesignLanguage>()
     .WithoutTheme()
-    .WithAppearance(ThemeAppearance.Light)
+    .FollowSystemAppearance()
     .WithSeed(nameof(DesignToken.ColorPrimary), "#2458D3");
 
 builder.WithInitialTheme(initial);
@@ -39,7 +39,7 @@ builder.WithInitialTheme(initial);
 
 ## 25.3 局部主题
 
-先点 **Toggle global brand**，观察左右按钮一起变化。再点 **Use local purple**，左边改用紫色，右边继续取应用值。切换 **Use local Shadcn** 可以更换左侧的设计语言及按钮外观。点 **Clear override** 恢复左侧对应用品牌的继承。
+先点 **Toggle global brand**，左右按钮一起变成绿色。再点 **Use local purple**，左侧打包区变为紫色，右侧队列继续使用绿色。再次切换全局品牌色，右侧恢复蓝色，左侧应保持紫色。最后点 **Clear override**，左侧重新继承应用品牌色。
 
 <case-preview version="release/6.0" library="AtomUIManualExamples" key="Theme_ScopedOverride" height="440" source="true" />
 
@@ -55,7 +55,6 @@ builder.WithInitialTheme(initial);
 ```
 
 ```csharp
-using AtomUI.DesignLanguages.Shadcn;
 using AtomUI.Theme;
 using AtomUI.Theme.Configuration;
 using AtomUI.Theme.DesignTokens;
@@ -65,19 +64,11 @@ PackingTheme.Config = new ThemeConfigBuilder()
     .WithToken(nameof(DesignToken.ColorPrimary), "#7D3C98")
     .Build();
 
-// 在相同位置改用 Shadcn。应用启动时需登记 Shadcn 桌面取值。
-PackingTheme.Config = new ThemeConfigBuilder()
-    .WithInherit(false)
-    .WithLanguage("Shadcn")
-    .WithStyle(ShadcnStyles.Nova)
-    .WithAppearance(ThemeAppearance.Light)
-    .Build();
-
 // 恢复沿父作用域解析。
 PackingTheme.Config = null;
 ```
 
-默认配置在父作用域的有效配置上叠加本地值，未赋值的轴各自继承。`WithInherit(false)` 从语言默认值重新解析风格、明暗和密度，保留父语言和界面形态作为起点，再应用显式的本地语言及其他设置。示例在换到 Shadcn 时用这条路径取得它自己的默认品牌色。更新时用新建的 `ThemeConfig` 替换属性值。需要反馈提交结果时，监听 Provider 的 `ThemeChanged` 和 `ThemeChangeFailed`。
+局部配置只覆盖 `ColorPrimary`。密度、明暗和其余未设置的值继续从父作用域继承。更新时用新建的 `ThemeConfig` 替换属性值，清除时将 `Config` 设为 `null`。需要区分配置已提交与配置失败时，监听 Provider 的 `ThemeChanged` 和 `ThemeChangeFailed`。
 
 ## 25.4 局部覆盖范围
 

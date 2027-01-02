@@ -4,6 +4,14 @@ title: 附录 F　手册修订
 
 这里记录正文、示例和图片的修订日期。核对产品版本、依赖和 API 变化，请看[发布记录](./release-notes.md)。
 
+## 2027-01-02
+
+手册中的 91 个在线示例使用 AtomUI 6.4.2。滚动到示例时先显示静态预览，点击 **运行** 后才能操作。含示例的正文页在网络条件允许时会提前缓存基础库。查看源码不会启动示例。
+
+- [按钮](../controls/buttons-and-commands/button.md)改为从两个入口保存草稿，检查忙碌时能否阻止重复保存。[局部主题](../theming-and-localization/tokens-and-scoped-theming.md)和[语义部件](../theming-and-localization/semantic-parts-and-templates.md)在 Ant Design 下对照修改前后的效果。
+- [设计语言](../theming-and-localization/design-languages.md)补充首次选择时的加载过程，以及保存、恢复和清除外观偏好的操作。重新运行可分别核对草稿计数和主题。
+- [搜索框](../controls/text-and-numeric-input/search-edit.md)补充按键与点击的请求计数。[文件选择与拖放](../controls/file-upload/file-selection-and-drop.md)说明样例文件的字节数和准入结果。
+
 ## 2026-12-30
 
 [变更日志](./index.md)补充 6.4.0-preview.2、6.4.0 与 6.4.1 的发布记录，可按版本号和发布日期查阅历史版本。升级项目时，可从[跨版本升级](./upgrade-path.md)选择路线，或在 [API 变更清单](./api/6-4-0.md)中查找旧成员。

@@ -37,7 +37,7 @@ title: 文件选择与拖放
 
 程序持有文件内容源时，可把 `UploadFileInfo` 列表传给 `AddFilesAsync`。浏览器里的 Add sample batch 用的就是这条入口。它可显式传入批量数据，仍受类型、业务规则与容量约束。在代码中等待 `Attachments.AddFilesAsync(files)`，返回的类型是 `UploadAdmissionResult`。在当前调用里读取 `AcceptedFiles` 和 `RejectedItems` 即可。文件选择器和拖放也会触发 `AdmissionCompleted`，因此示例统一从事件参数更新统计。两条路径不要重复计数。
 
-从空队列点击 **Add sample batch**，核对 `Added: 3` 和 `Rejected: 3`。此时输入批次已完成，队列里的三个文件仍可处于不同的传输状态。cover.png 因类型被拒，oversize.txt 因大小被拒，spare.txt 则超出剩余容量。此时队列已满。若要改用自己的文件，先点 **Reset queue**。等队列清空后，用 **Choose files** 选择一份不超过 256 字节的本地 TXT，或把它拖到示例的放置区。Browser 示例设置 `PreferFileDialogPolyfill`，让嵌入页通过 HTML 文件输入取得选择结果。任务进度与重试见 [上传任务](./upload-tasks.md)。
+从空队列点击 **Add sample batch**，核对 `Added: 3` 和 `Rejected: 3`。此时输入批次已完成，队列里的三个文件仍可处于不同的传输状态。示例按 UTF-8 编码后的字节数检查大小。`cover.png` 因类型被拒，`oversize.txt` 有 257 字节，恰好超过上限 1 字节，`spare.txt` 则超出剩余容量。此时队列已满。若要改用自己的文件，先点 **Reset queue**。等队列清空后，用 **Choose files** 选择一份不超过 256 字节的本地 TXT，或把它拖到示例的放置区。Browser 示例设置 `PreferFileDialogPolyfill`，让嵌入页通过 HTML 文件输入取得选择结果。任务进度与重试见 [上传任务](./upload-tasks.md)。
 
 ![上传示例的拖放区、文件选择按钮和 TXT、容量及大小限制](./images/upload-drop-target.webp)
 

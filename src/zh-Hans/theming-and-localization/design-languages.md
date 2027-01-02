@@ -16,19 +16,17 @@ title: 设计语言
 
 ## 24.2 启用设计语言
 
-本章 Browser 示例统一使用 AtomUI 6.4.0-preview.1 的控件、生成工具和三种桌面取值包，配合 Avalonia 12.2.2 与 Alibaba Sans 6.3.2。选择三种语言共同发布的版本可使生成工具保持一致，并通过锁文件固定依赖。
+本章 Browser 示例统一使用 AtomUI 6.4.2 的控件、生成工具和三种桌面取值包，配合 Avalonia 12.2.2 与 Alibaba Sans 6.3.2。选择三种语言共同发布的版本可使生成工具保持一致，并通过锁文件固定依赖。
 
-将以下入口接到 [已有的应用注册](../fundamentals/startup-and-registration.md)。调用 `UseDesktopControls()` 启用控件包，再登记可选的设计语言及每种语言的桌面取值。`WithInitialTheme(...)` 决定首次打开工作台时采用的选择。示例先显式选择 Ant Design 的语言默认主题、固定亮色和默认密度，方便逐项做对照。
+### 先启用 Ant Design
+
+本章专门演示切换设计语言。普通在线示例只引用并注册 Ant Design。下面的 `UseAtomUI` 回调启用桌面控件、Ant Design 及其取值，使用系统明暗和默认密度。
 
 ```csharp
 using AtomUI;
 using AtomUI.DesignLanguages.AntDesign;
-using AtomUI.DesignLanguages.PrimeNG;
-using AtomUI.DesignLanguages.Shadcn;
 using AtomUI.Desktop.Controls;
 using AtomUI.Desktop.Controls.Themes.AntDesign;
-using AtomUI.Desktop.Controls.Themes.PrimeNG;
-using AtomUI.Desktop.Controls.Themes.Shadcn;
 using AtomUI.Fonts.AlibabaSans;
 using AtomUI.Theme;
 using AtomUI.Theme.Languages;
@@ -38,21 +36,28 @@ static void ConfigureAtomUI(IAtomUIBuilder builder)
     builder.WithDefaultFontFamily(AlibabaSansFontConstants.FontFamily);
     builder.UseDesktopControls();
     builder.UseAntDesign(language => language.AddDesktopControls());
-    builder.UsePrimeNG(language => language.AddDesktopControls());
-    builder.UseShadcn(language => language.AddDesktopControls());
-
     builder.WithInitialTheme(ThemeSelection.Of<AntDesignLanguage>()
         .WithoutTheme()
-        .WithAppearance(ThemeAppearance.Light)
+        .FollowSystemAppearance()
         .WithDensity(DesignDensity.Default));
 }
 ```
 
-将 `ConfigureAtomUI` 交给 `AppBuilder.UseAtomUI(...)`。本章单视图入口先调用 `WithFontAlibabaSans()` 注册字体集合。应用如果还显示原生启动屏，字体也要在首帧前可用。 [启动屏字体登记](../controls/desktop-windows/splash.md)
+在 [应用入口](../fundamentals/startup-and-registration.md) 调用 `WithFontAlibabaSans()` 注册字体集合，再把 `ConfigureAtomUI` 交给 `UseAtomUI(...)`。
+
+### 首次选择时再准备可选语言
+
+选择器可以先显示语言名。首次点击 **Shadcn** 时，示例才需要对应的设计语言、通用控件取值和桌面控件取值三个程序集。选择 **PrimeNG** 走相同的步骤，两个选择互不触发。
+
+1. 以构建清单中的文件名和摘要取得需要的资源。可用的缓存会被复用，各个示例在自己的实例中装载程序集。
+2. 在应用完成初始化且主题管理器空闲时，通过 `Application.Current!.GetAtomUI().LoadPackages(...)` 追加目标语言与取值。注册完成后，`IThemeManager.Languages` 中才会出现该语言。
+3. 在 UI 线程应用选择。以实际生效的主题刷新界面。同一实例切回已启用的语言时不再注册。
+
+浏览器工程要避免生成的启动代码直接引用尚未加载的取值包。展开示例源码，对照启动注册、选择处理和浏览器入口。单独设置 `WithInitialTheme` 只会决定初始选择，不能延迟已写进启动回调的注册操作。
 
 ## 24.3 切换主题
 
-打开示例后，保留 **Light** 和 **Default density**，在 Ant Design 下点一次 **Save draft**。切换 **Shadcn** 后，计数仍显示 `Saved: 1`。再点同一个保存按钮，结果为 `Saved: 2`。**PrimeNG** 也使用当前草稿及同一条保存命令。
+点击示例右上角的 **运行**，选择 **Light** 和 **Default density**，在 Ant Design 下点一次 **Save draft**。选择 **Shadcn** 后等待主题读数改变，确认仍显示 `Saved: 1`，再次保存得到 `Saved: 2`。再选择 **PrimeNG**，核对订单编号和计数没有变化。首次加载失败时，保留原主题和计数，恢复连接后重新选择。
 
 <case-preview version="release/6.0" library="AtomUIManualExamples" key="Theme_DesignLanguages" height="450" source="true" />
 
@@ -86,11 +91,15 @@ if (result.Status is ThemeTransitionStatus.Committed or ThemeTransitionStatus.No
 
 ### 恢复用户偏好
 
-在示例中选 **Daybreak Blue** 和 **Dark**，点击 **Save preference**。切换到另一个主题后点击 **Restore preference**，观察原主题、明暗和密度被恢复。浏览器允许该示例使用本地存储时，重新加载也会恢复上一次保存的偏好。存储受限时，可在当前页面保存和恢复。计数属于本次打开页面中的草稿。
+在示例中选择 **PrimeNG** 和 **Dark**，点击 **Save preference**。切回 **Ant Design**，再点击 **Restore preference**。观察设计语言、外观和密度恢复，计数保持当前值。
+
+在手册中停止并重新运行这个示例。初始状态仍为 Ant Design，计数回到 0。点击 **Restore preference**，确认重新启用 PrimeNG 和深色外观，计数仍为 0。点击 **Clear preference** 会删除保存的选择，当前外观保持不变。再点恢复，页面应提示先保存偏好。
+
+手册和官网运行页只在当前页面的同一预览位置保留这份偏好。离开页面或移除预览后，保存的选择随之清除。直接运行独立浏览器工程时，示例会尝试使用浏览器本地存储。无法使用存储时，偏好只在当前实例内有效。
 
 如果 `ThemeSelection` 携带种子回调，调用 `IThemeManager.ResolveSelection(selection)` 解析。静态解析适用于纯值配置。解析用于取得结果，真正切换界面仍需等待 `ApplyAsync`。自定义主题管理器也要实现此方法。
 
-应用可保存 `CurrentSelection` 中用户选择的语言标识、具名主题标识、风格、明暗策略和密度。恢复时使用稳定标识校验选项，避免用本地化显示名做键。启动时将有效偏好传给 `WithInitialTheme(...)`；应用已在运行时，可用相同选择调用 `ApplyAsync(...)`。遇到旧版本留下的不可用值时，回到应用有把握启用的默认选择。
+示例只保存语言标识、具名主题标识、明暗策略和密度。恢复时先校验稳定标识，再按需装载缺少的语言，最后应用选择。不可用的旧值不会覆盖当前主题。计数属于本次打开的草稿，不属于主题偏好。
 
 ## 24.4 明暗与密度
 
@@ -103,4 +112,4 @@ if (result.Status is ThemeTransitionStatus.Committed or ThemeTransitionStatus.No
 
 界面生成风格与密度选项时，从 `IThemeManager.Languages` 中读取所选语言的 `Styles` 和 `Densities`。具名主题也可以固定部分轴值，最终生效的明暗、风格和密度从 `CurrentTheme.Variant` 读取。需要在同一页面的特定区域覆盖主题或令牌时，可以在原主题之上应用控件范围内的设置。
 
-先选 **Light**，再选 **System**，然后改变系统明暗。6.4.0-preview.1 的主题管理器会在运行时切换到跟随模式后接收平台变化。示例只订阅 `ThemeChanged` 来刷新读数，卸载时解除订阅。保存偏好时记录 `FollowSystem`，否则下次启动会固定到上次看到的颜色。
+先选 **Light**，再选 **System**，然后改变系统明暗。6.4.2 的主题管理器会在运行时切换到跟随模式后接收平台变化。示例只订阅 `ThemeChanged` 来刷新读数，卸载时解除订阅。保存偏好时记录 `FollowSystem`，避免恢复偏好时把跟随系统误存为当时的固定颜色。
